@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2024-2025学年天津部分区·九上期末·英语·试卷</title>
+<style>
+@page {
+  size: A4;
+  margin: 15mm 14mm 16mm 14mm;
+  @bottom-center {
+    content: "— 第 " counter(page) " 页（共 " counter(pages) " 页） —";
+    font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+    font-size: 9pt;
+    color: #555;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  background: #f3f5f8;
+  color: #111;
+  font-family: "Times New Roman", "Songti SC", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+  font-size: 10.5pt;
+  line-height: 1.68;
+}
+.top-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #dbe2ea;
+  padding: 8px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+}
+.tb-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a365d;
+}
+.tb-badge {
+  background: #eef4ff;
+  color: #1a365d;
+  border: 1px solid #bfdbfe;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.tb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.tb-btn {
+  appearance: none;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #1e293b;
+  border-radius: 7px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tb-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+.tb-btn.primary { background: #1a365d; color: #fff; border-color: #1a365d; }
+.tb-btn.primary:hover { background: #264a7e; }
+.tb-score {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f5132;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 4px 10px;
+  border-radius: 7px;
+  display: none;
+}
+
+.paper-sheet {
+  max-width: 210mm;
+  margin: 18px auto 36px;
+  background: #fff;
+  padding: 18mm 16mm 20mm;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+  border-radius: 4px;
+}
+.exam-header {
+  text-align: center;
+  border-bottom: 2px solid #111;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+.exam-title { font-size: 15.5pt; font-weight: 700; letter-spacing: 0.5px; margin: 0 0 3px; }
+.exam-sub { font-size: 13.5pt; font-weight: 700; letter-spacing: 3px; margin: 0 0 6px; }
+.exam-meta { font-size: 9.5pt; color: #333; margin: 0; }
+.exam-notice {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #1a365d;
+  padding: 7px 11px;
+  font-size: 9.2pt;
+  color: #334155;
+  margin: 0 0 12px;
+  border-radius: 3px;
+}
+.part-banner {
+  text-align: center;
+  font-size: 11.5pt;
+  font-weight: 700;
+  margin: 14px 0 8px;
+  padding: 4px 0;
+  background: #f1f5f9;
+  border-top: 1px solid #cbd5e1;
+  border-bottom: 1px solid #cbd5e1;
+}
+.sec-title { font-size: 11pt; font-weight: 700; margin: 12px 0 4px; color: #111; }
+.sec-note { font-size: 9.2pt; color: #475569; margin: 0 0 8px; }
+.sub-instr { font-size: 9.5pt; font-weight: 600; color: #1e293b; margin: 8px 0 5px; }
+
+/* Listening Audio Player Bar */
+.audio-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 10px;
+  padding: 7px 12px;
+  background: #eef4ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-size: 12.5px;
+  color: #1a365d;
+}
+.audio-play-btn {
+  appearance: none;
+  border: none;
+  background: #1a365d;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.audio-play-btn:hover { background: #264a7e; }
+.audio-bar audio {
+  height: 30px;
+  flex: 1;
+  min-width: 210px;
+}
+.audio-speed {
+  display: flex;
+  gap: 4px;
+}
+.spd-btn {
+  border: 1px solid #93c5fd;
+  background: #fff;
+  color: #1a365d;
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.spd-btn.active { background: #1a365d; color: #fff; border-color: #1a365d; }
+
+.passage-label { text-align: center; font-weight: 700; font-size: 11pt; margin: 10px 0 4px; }
+.passage-card {
+  background: #fcfdff;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 9px 13px;
+  margin: 5px 0 9px;
+  text-align: justify;
+}
+.passage-card p { margin: 0 0 6px; text-indent: 2em; }
+.passage-card p:last-child { margin-bottom: 0; }
+.passage-card.dialogue p { text-indent: 0; margin-bottom: 3px; }
+.p-blank {
+  display: inline-block;
+  min-width: 44px;
+  text-align: center;
+  border-bottom: 1px solid #334155;
+  font-weight: 700;
+  font-size: 9.5pt;
+  color: #1a365d;
+  margin: 0 2px;
+}
+.p-blank-fl {
+  display: inline-block;
+  min-width: 46px;
+  text-align: center;
+  border-bottom: 1px solid #334155;
+  font-size: 9.2pt;
+  color: #1a365d;
+  margin-right: 2px;
+}
+.box-options {
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  padding: 7px 12px;
+  margin: 6px 0 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px 14px;
+  font-size: 9.8pt;
+  background: #fff;
+}
+
+.q-block { margin: 5px 0 8px; padding: 2px 0; page-break-inside: avoid; }
+.q-head { display: flex; align-items: baseline; gap: 5px; }
+.q-num {
+  font-weight: 700;
+  color: #111;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+}
+.q-num:hover { color: #1a365d; }
+.q-stem { flex: 1; }
+.fig-wrap { margin: 4px 0 5px 22px; }
+.fig-wrap img { max-width: 100%; height: auto; display: block; border: 1px solid #e5e7eb; border-radius: 3px; }
+.opts-grid { display: grid; gap: 3px 14px; margin: 3px 0 2px 22px; }
+.opts-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.opts-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.opts-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.opts-grid.cols-1 { grid-template-columns: 1fr; }
+.opt-item {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.12s, border-color 0.12s;
+}
+.opt-item:hover { background: #f1f5f9; }
+.opt-item.selected { background: #eef4ff; border-color: #93c5fd; color: #1a365d; font-weight: 600; }
+.opt-item.correct { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; font-weight: 700; }
+.opt-item.wrong { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+.opt-lbl { font-weight: 700; flex-shrink: 0; }
+
+.dlg-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 8px 0 10px; }
+.dlg-card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 8px; text-align: center; background: #fff; }
+.dlg-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin-top: 4px; }
+.dlg-pill {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  cursor: pointer;
+  padding: 0;
+}
+.dlg-pill.selected { background: #1a365d; color: #fff; border-color: #1a365d; }
+.dlg-pill.correct { background: #059669; color: #fff; border-color: #059669; }
+.dlg-pill.wrong { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+.blank {
+  display: inline-block;
+  min-width: 82px;
+  height: 26px;
+  border-bottom: 1.2px solid #111;
+  vertical-align: baseline;
+  margin: 0 3px;
+}
+.blank-long {
+  display: inline-block;
+  min-width: 170px;
+  height: 26px;
+  border-bottom: 1.2px solid #111;
+  vertical-align: baseline;
+  margin: 0 3px;
+}
+.cloze-fl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 20px; margin: 8px 0 10px; }
+.cloze-fl-item { display: flex; align-items: baseline; gap: 4px; }
+.cloze-fl-item .blank { min-width: 120px; }
+
+.writing-box { margin-top: 8px; }
+.writing-fix { font-family: "Times New Roman", serif; font-size: 10.5pt; margin: 4px 0; color: #111; }
+.writing-fix.right { text-align: right; }
+.ans-area {
+  position: relative;
+  width: 100%;
+  min-height: 260px;
+  margin: 6px 0;
+  border: 1px dashed #cbd5e1;
+  border-radius: 4px;
+  background: #fff;
+  padding: 4px 8px;
+}
+.ans-line { height: 28px; border-bottom: 1px solid #cbd5e1; }
+
+.sol-drawer {
+  display: none;
+  margin: 5px 0 4px 22px;
+  padding: 7px 11px;
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-left: 3px solid #1a365d;
+  border-radius: 5px;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.6;
+  color: #1e293b;
+}
+.sol-drawer.open { display: block; }
+.sol-ans-pill {
+  display: inline-block;
+  background: #eef4ff;
+  color: #1a365d;
+  border: 1px solid #bfdbfe;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 4px;
+  margin-right: 6px;
+  font-size: 9.2pt;
+}
+.sol-tag {
+  display: inline-block;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  font-size: 8.5pt;
+  padding: 0px 6px;
+  border-radius: 4px;
+  margin-right: 4px;
+}
+.sol-script {
+  margin-top: 5px;
+  padding: 6px 9px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-family: "Times New Roman", "Songti SC", serif;
+  font-size: 9.5pt;
+  white-space: pre-wrap;
+  color: #334155;
+}
+.sol-essay {
+  margin-top: 6px;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-family: "Times New Roman", "Songti SC", serif;
+  white-space: pre-wrap;
+  line-height: 1.65;
+}
+
+@media print {
+  body { background: #fff; }
+  .top-toolbar, .sol-drawer, .audio-bar { display: none !important; }
+  .paper-sheet { margin: 0; padding: 0; box-shadow: none; max-width: none; }
+  .opt-item { border-color: transparent !important; background: transparent !important; }
+  .dlg-card { border-color: #94a3b8; }
+  .dlg-pill { display: none; }
+  .ans-area { border: none; }
+}
+
+/* ===== Pro Tablet Stylus Handwriting System ===== */
+.ans-area {
+  position: relative;
+}
+.hw-wrap {
+  position: relative;
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(7.4mm - 0.8px),
+    rgba(203, 213, 225, 0.72) calc(7.4mm - 0.8px),
+    rgba(203, 213, 225, 0.72) 7.4mm
+  );
+  overflow: hidden;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+.hw-wrap:hover {
+  border-color: #cbd5e1;
+}
+.hw-wrap.hw-active {
+  border-color: #3b82f6;
+  background-color: rgba(248, 250, 252, 0.55);
+  box-shadow: 0 0 0 2.5px rgba(59, 130, 246, 0.14);
+}
+.hw-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.hw-canvas.touch-draw {
+  touch-action: none;
+}
+.ans-area.hw-ready .ans-line {
+  display: none;
+}
+
+/* Inline Fill-in-the-Blank Handwriting Pad */
+.hw-blank-wrap {
+  position: relative;
+  display: inline-block;
+  min-width: 112px;
+  height: 34px;
+  margin: -20px 4px -2px 4px;
+  vertical-align: baseline;
+  border-bottom: 1.1px solid #111827;
+  border-radius: 4px 4px 0 0;
+  background: transparent;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+.hw-blank-wrap.hw-blank-long {
+  min-width: 210px;
+}
+.hw-blank-wrap:hover {
+  background: rgba(239, 246, 255, 0.55);
+}
+.hw-blank-wrap.hw-active {
+  background: rgba(239, 246, 255, 0.85);
+  border-bottom-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.22);
+}
+.hw-blank-wrap .hw-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Floating Pro Stylus Dock (Shown ONLY when a pad is active) */
+#hw-floating-dock {
+  position: fixed;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-size: 12px;
+  color: #334155;
+  user-select: none;
+  -webkit-user-select: none;
+  flex-wrap: wrap;
+  max-width: calc(100vw - 24px);
+}
+#hw-floating-dock.visible {
+  display: inline-flex;
+}
+.hw-sep {
+  width: 1px;
+  height: 20px;
+  background: #e2e8f0;
+  margin: 0 2px;
+}
+.hw-swatch-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+/* 3 Square Color Swatches */
+.hw-sq {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1.5px solid rgba(15, 23, 42, 0.16);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.hw-sq:hover { transform: scale(1.08); }
+.hw-sq.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px #2563eb;
+  transform: scale(1.06);
+}
+/* Custom ColorPicker Square */
+.hw-picker-wrap {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1.5px solid rgba(15, 23, 42, 0.18);
+  background: conic-gradient(#ef4444, #f59e0b, #10b981, #3b82f6, #8b5cf6, #ec4899, #ef4444);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.hw-picker-wrap:hover { transform: scale(1.08); }
+.hw-picker-wrap.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px #2563eb;
+}
+.hw-picker-wrap input[type="color"] {
+  position: absolute;
+  inset: -6px;
+  width: 34px;
+  height: 34px;
+  opacity: 0;
+  cursor: pointer;
+}
+.hw-picker-dot {
+  position: absolute;
+  inset: 4px;
+  border-radius: 2px;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.18);
+  pointer-events: none;
+}
+
+.hw-tool-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.hw-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #334155;
+  font-size: 11.5px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.hw-tool-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.hw-tool-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+.hw-tool-btn.active {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+.hw-size-btn {
+  width: 24px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+.hw-size-btn:hover { background: #f1f5f9; }
+.hw-size-btn.active { background: #eff6ff; border-color: #93c5fd; }
+.hw-size-btn span {
+  display: block;
+  border-radius: 50%;
+  background: #334155;
+}
+.hw-size-btn.active span { background: #1d4ed8; }
+
+.hw-act-btn {
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+  font-size: 11.5px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.hw-act-btn:hover { background: #f8fafc; border-color: #94a3b8; color: #0f172a; }
+.hw-act-btn.active { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
+.hw-act-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+.hw-close-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.hw-close-btn:hover { background: #fee2e2; color: #dc2626; }
+#hw-floating-dock .hw-extra {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#hw-floating-dock.expanded .hw-extra {
+  display: inline-flex;
+}
+.hw-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 11.5px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.hw-more-btn:hover { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+.hw-more-btn.active { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; font-weight: 600; }
+.hw-more-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  display: inline-block;
+  border: 1px solid rgba(0,0,0,0.2);
+}
+
+
+@media print {
+  #hw-floating-dock { display: none !important; }
+  .hw-wrap {
+    border: none !important;
+    box-shadow: none !important;
+    background-image: none !important;
+    background-color: transparent !important;
+  }
+  .hw-blank-wrap {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-bottom: 1px solid #111 !important;
+  }
+  /* Preserve user MC selections cleanly when printing for AI grading */
+  .mc-opt.selected {
+    border: 1.2pt solid #1d4ed8 !important;
+    background: #eff6ff !important;
+    border-radius: 4px !important;
+    padding: 0 4px !important;
+  }
+}
+
+/* END_HW_CSS */
+</style>
+</head>
+<body data-year="2024-2025">
+
+<div class="top-toolbar">
+  <div class="tb-left">
+    <span>2024-2025 学年天津部分区·九上期末英语</span>
+    <span class="tb-badge">听力播放 + 交互手写</span>
+  </div>
+  <div class="tb-actions">
+    <span id="tb-score" class="tb-score"></span>
+    <button type="button" class="tb-btn" id="btn-toggle-sol">显示全部解析</button>
+    <button type="button" class="tb-btn" id="btn-grade">自动判分（客观题）</button>
+    <button type="button" class="tb-btn" id="btn-reset">清空作答</button>
+    <button type="button" class="tb-btn primary" onclick="window.print()">打印 / 存为PDF</button>
+  </div>
+</div>
+
+<main class="paper-sheet">
+  <header class="exam-header">
+    <h1 class="exam-title">天津市部分区（武清区）2024～2025 学年度第一学期期末练习</h1>
+    <div class="exam-sub">九年级英语</div>
+    <p class="exam-meta">本试卷分为第Ⅰ卷（选择题）和第Ⅱ卷（非选择题）两部分。试卷满分 120 分，考试时间 100 分钟。</p>
+  </header>
+  
+  <div class="part-banner">第Ⅰ卷（选择题 共80分）</div><div class="sec-title">Ⅰ. 听力理解（每小题 1 分，共 20 分）</div><div class="sec-note">提示：已依据原卷题干与官方参考答案生成高清仿真英文听力音频（点击播放按钮即可播放，支持 0.85x/1.0x/1.15x 倍速与展开听力原文）。</div><div class="sub-instr">A) 在下列每小题内，你将听到一个或两个句子并看到供选择的 A、B、C 三幅图画，找出与你所听句子内容相匹配的图画。</div><div class="audio-bar"><button type="button" class="audio-play-btn" data-label="▶ 播放 Part A（听句选图）">▶ 播放 Part A（听句选图）</button><audio controls preload="none" src="audio/2024-2025_A.mp3"></audio><div class="audio-speed"><button type="button" class="spd-btn" data-rate="0.85">0.85x</button><button type="button" class="spd-btn active" data-rate="1.0">1.0x</button><button type="button" class="spd-btn" data-rate="1.15">1.15x</button></div></div><div class="q-block" data-qnum="1" data-ans="A" data-score="1"><div class="q-head"><span class="q-num">1.</span><div class="q-stem"></div></div><div class="fig-wrap"><img src="data:image/png;base64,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" style="width:470px" alt="Q1"></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span></span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span></span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span></span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：A</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·听句选图</span>官方参考答案：A（数学课本）。<div class="sol-script"><strong>听力原文：</strong>
+Please take out your maths textbook and turn to page twelve.</div></div></div><div class="q-block" data-qnum="2" data-ans="C" data-score="1"><div class="q-head"><span class="q-num">2.</span><div class="q-stem"></div></div><div class="fig-wrap"><img src="data:image/png;base64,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" style="width:470px" alt="Q2"></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span></span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span></span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span></span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：C</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·听句选图</span>官方参考答案：C（长颈鹿）。<div class="sol-script"><strong>听力原文：</strong>
+Look at that tall giraffe eating leaves from the tree.</div></div></div><div class="q-block" data-qnum="3" data-ans="B" data-score="1"><div class="q-head"><span class="q-num">3.</span><div class="q-stem"></div></div><div class="fig-wrap"><img src="data:image/png;base64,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" style="width:470px" alt="Q3"></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span></span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span></span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span></span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：B</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·听句选图</span>官方参考答案：B（京剧人物）。<div class="sol-script"><strong>听力原文：</strong>
+My grandfather loves watching Beijing Opera on television every evening.</div></div></div><div class="q-block" data-qnum="4" data-ans="A" data-score="1"><div class="q-head"><span class="q-num">4.</span><div class="q-stem"></div></div><div class="fig-wrap"><img src="data:image/png;base64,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" style="width:470px" alt="Q4"></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span></span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span></span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span></span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：A</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·听句选图</span>官方参考答案：A（电视机）。<div class="sol-script"><strong>听力原文：</strong>
+We bought a new television set for the living room last weekend.</div></div></div><div class="sub-instr">B) 下面你将听到十组对话，每组对话都有一个问题。根据对话内容，从每组所给的 A、B、C 三个选项中找出能回答所提问题的最佳选项。</div><div class="audio-bar"><button type="button" class="audio-play-btn" data-label="▶ 播放 Part B（短对话）">▶ 播放 Part B（短对话）</button><audio controls preload="none" src="audio/2024-2025_B.mp3"></audio><div class="audio-speed"><button type="button" class="spd-btn" data-rate="0.85">0.85x</button><button type="button" class="spd-btn active" data-rate="1.0">1.0x</button><button type="button" class="spd-btn" data-rate="1.15">1.15x</button></div></div><div class="q-block" data-qnum="5" data-ans="B" data-score="1"><div class="q-head"><span class="q-num">5.</span><div class="q-stem">How often does Mike go to the gym?</div></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Every day.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>Once a week.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>Once a month.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：B</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·短对话理解</span>官方参考答案：B。<div class="sol-script"><strong>听力原文：</strong>
+W: How often do you go to the gym, Mike?
+M: I am quite busy with my homework, so I only go there once a week, usually on Saturday.</div></div></div><div class="q-block" data-qnum="6" data-ans="C" data-score="1"><div class="q-head"><span class="q-num">6.</span><div class="q-stem">Who hurt his leg badly?</div></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>David.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>David’s uncle.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>David’s dad.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：C</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·短对话理解</span>官方参考答案：C。<div class="sol-script"><strong>听力原文：</strong>
+M: David looks worried today. What happened?
+W: His dad fell off the ladder yesterday and hurt his leg badly.</div></div></div><div class="q-block" data-qnum="7" data-ans="A" data-score="1"><div class="q-head"><span class="q-num">7.</span><div class="q-stem">What does Jenny suggest doing this afternoon?</div></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Watching a movie.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>Playing games.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>Going swimming.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：A</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·短对话理解</span>官方参考答案：A。<div class="sol-script"><strong>听力原文：</strong>
+M: What shall we do this afternoon, Jenny?
+W: Why don&#x27;t we go to the cinema and watch a new movie together?</div></div></div><div class="q-block" data-qnum="8" data-ans="B" data-score="1"><div class="q-head"><span class="q-num">8.</span><div class="q-stem">When will the man pick up the woman?</div></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>5:30.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>6:30.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>7:30.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：B</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·短对话理解</span>官方参考答案：B。<div class="sol-script"><strong>听力原文：</strong>
+W: Could you pick me up at five thirty this evening?
+M: Sorry, I have a meeting until six. Let me pick you up at six thirty instead.</div></div></div><div class="q-block" data-qnum="9" data-ans="C" data-score="1"><div class="q-head"><span class="q-num">9.</span><div class="q-stem">Who is the tallest boy in the girl’s class?</div></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Bob.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>Jim.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>Jack.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：C</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·短对话理解</span>官方参考答案：C。<div class="sol-script"><strong>听力原文：</strong>
+M: Is Bob the tallest boy in your class?
+W: No, Jim is taller than Bob, and Jack is even taller than Jim.</div></div></div><div class="q-block" data-qnum="10" data-ans="A" data-score="1"><div class="q-head"><span class="q-num">10.</span><div class="q-stem">Where was Michael born?</div></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Chicago.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>Shanghai.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>London.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：A</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·短对话理解</span>官方参考答案：A（注：原卷印刷作 When，据选项地名实为 Where）。<div class="sol-script"><strong>听力原文：</strong>
+W: Michael, you speak English so well. Were you born in London?
+M: Actually, I was born in Chicago, and I moved to Shanghai three years ago.</div></div></div><div class="q-block" data-qnum="11" data-ans="B" data-score="1"><div class="q-head"><span class="q-num">11.</span><div class="q-stem">What does Lily’s mother do?</div></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>A manager.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>A doctor.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>A nurse.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：B</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·短对话理解</span>官方参考答案：B。<div class="sol-script"><strong>听力原文：</strong>
+M: Lily, does your mother work in a hospital as a nurse?
+W: She works in a hospital, yes, but she is a doctor.</div></div></div><div class="q-block" data-qnum="12" data-ans="B" data-score="1"><div class="q-head"><span class="q-num">12.</span><div class="q-stem">What does the boy often do on the Internet?</div></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>He plays games.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>He reads news.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>He does shopping.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：B</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·短对话理解</span>官方参考答案：B。<div class="sol-script"><strong>听力原文：</strong>
+W: Do you often play computer games on the Internet?
+M: Seldom. I usually use the Internet to read the latest news.</div></div></div><div class="q-block" data-qnum="13" data-ans="A" data-score="1"><div class="q-head"><span class="q-num">13.</span><div class="q-stem">What’s Jane doing at the moment?</div></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Sending a message.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>Washing clothes.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>Cooking a meal.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：A</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·短对话理解</span>官方参考答案：A。<div class="sol-script"><strong>听力原文：</strong>
+M: Where is Jane? Is she cooking dinner in the kitchen?
+W: Not yet. She is sitting on the sofa and sending a message to her friend.</div></div></div><div class="q-block" data-qnum="14" data-ans="B" data-score="1"><div class="q-head"><span class="q-num">14.</span><div class="q-stem">What is the plane stopped by?</div></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>The cloud.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>The storm.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>The sand.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：B</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·短对话理解</span>官方参考答案：B。<div class="sol-script"><strong>听力原文：</strong>
+W: Why hasn&#x27;t our plane taken off yet?
+M: The pilot just announced that the plane is stopped by a heavy storm outside.</div></div></div><div class="sub-instr">C) 听下面长对话或独白，每段长对话或独白后都有几个问题，从题中所给的 A、B、C 三个选项中选出最佳选项。
+听下面一段材料，回答第 15 至第 17 题。</div><div class="audio-bar"><button type="button" class="audio-play-btn" data-label="▶ 播放 Part C（长对话与独白）">▶ 播放 Part C（长对话与独白）</button><audio controls preload="none" src="audio/2024-2025_C.mp3"></audio><div class="audio-speed"><button type="button" class="spd-btn" data-rate="0.85">0.85x</button><button type="button" class="spd-btn active" data-rate="1.0">1.0x</button><button type="button" class="spd-btn" data-rate="1.15">1.15x</button></div></div><div class="q-block" data-qnum="15" data-ans="A" data-score="1"><div class="q-head"><span class="q-num">15.</span><div class="q-stem">Who is Holly?</div></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Jim’s neighbour.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>Jim’s sister.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>Jim’s classmate.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：A</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·长对话与独白理解</span>官方参考答案：A。<div class="sol-script"><strong>听力原文：</strong>
+W: Hi Jim! How is your new term going?
+M: Hi Holly! It is so nice to see my favourite neighbour. Everything is great so far.
+W: What did you do at the beginning of the term?
+M: I joined two school clubs, the music club and the basketball club. They are lots of fun.
+W: That sounds wonderful! Any exciting plans coming up?
+M: Yes! My classmates and I are going to have a big party next week to celebrate our mid-term progress.</div></div></div><div class="q-block" data-qnum="16" data-ans="C" data-score="1"><div class="q-head"><span class="q-num">16.</span><div class="q-stem">What did Jim do at the beginning of the term?</div></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Read a book.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>Watched a match.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>Joined clubs.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：C</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·长对话与独白理解</span>官方参考答案：C。<div class="sol-script"><strong>听力原文：</strong>
+（同第 15–17 题长对话）M: I joined two school clubs, the music club and the basketball club.</div></div></div><div class="q-block" data-qnum="17" data-ans="B" data-score="1"><div class="q-head"><span class="q-num">17.</span><div class="q-stem">When will Jim and his classmates have a big party?</div></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Tomorrow.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>Next week.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>Next month.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：B</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·长对话与独白理解</span>官方参考答案：B。<div class="sol-script"><strong>听力原文：</strong>
+（同第 15–17 题长对话）M: My classmates and I are going to have a big party next week.</div></div></div><div class="sub-instr">听下面一段材料，回答第 18 至第 20 题。</div><div class="q-block" data-qnum="18" data-ans="A" data-score="1"><div class="q-head"><span class="q-num">18.</span><div class="q-stem">Where did the boy have a picnic?</div></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Beside a lake.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>On a hill.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>In a factory.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：A</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·长对话与独白理解</span>官方参考答案：A。<div class="sol-script"><strong>听力原文：</strong>
+Last Sunday, I went for a picnic beside a quiet lake with some of my good friends. The weather was warm and sunny. After lunch, the water looked so cool and inviting that I decided to swim in the lake. However, the water was much deeper than I thought, and my leg suddenly cramped. I shouted for help. Luckily, my friends heard me right away, swam over, and pulled me safely back to the bank. I will never forget how they saved my life.</div></div></div><div class="q-block" data-qnum="19" data-ans="A" data-score="1"><div class="q-head"><span class="q-num">19.</span><div class="q-stem">What did the boy decide to do?</div></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>To swim in the lake.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>To fish in the lake.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>To boat in the lake.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：A</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·长对话与独白理解</span>官方参考答案：A。<div class="sol-script"><strong>听力原文：</strong>
+（同第 18–20 题独白）After lunch, I decided to swim in the lake.</div></div></div><div class="q-block" data-qnum="20" data-ans="B" data-score="1"><div class="q-head"><span class="q-num">20.</span><div class="q-stem">Who saved the boy?</div></div><div class="opts-grid cols-3"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>A driver.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>His friends.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>An old man.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：B</span><span class="sol-tag">语法：听力信息捕捉</span><span class="sol-tag">考点：听力·长对话与独白理解</span>官方参考答案：B。<div class="sol-script"><strong>听力原文：</strong>
+（同第 18–20 题独白）Luckily, my friends heard me right away, swam over, and pulled me safely back to the bank.</div></div></div><div class="sec-title">Ⅱ. 单项选择（每小题 1 分，共 15 分）</div><div class="sec-note">从下列每小题所给的 A、B、C、D 四个选项中，选出可以填入空白处的最佳选项。</div><div class="q-block" data-qnum="21" data-ans="B" data-score="1"><div class="q-head"><span class="q-num">21.</span><div class="q-stem">Sandy is ______ Australian girl and she loves travelling.</div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>a</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>an</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>the</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>/</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：B</span><span class="sol-tag">语法：冠词</span><span class="sol-tag">考点：冠词辨析（a/an/the）</span>考查冠词。Australian 以元音音素 /ɒ/ 开头，泛指“一个澳大利亚女孩”用 an。</div></div><div class="q-block" data-qnum="22" data-ans="D" data-score="1"><div class="q-head"><span class="q-num">22.</span><div class="q-stem">James has lost ______ in computer games and I’m worried about him.</div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>he</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>his</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>her</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>himself</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：D</span><span class="sol-tag">语法：代词</span><span class="sol-tag">考点：人称/物主/反身/不定代词辨析</span>考查反身代词。lose oneself in... 意为“沉迷于……”，主语 James 为男性，故用 himself。</div></div><div class="q-block" data-qnum="23" data-ans="C" data-score="1"><div class="q-head"><span class="q-num">23.</span><div class="q-stem">Mark Twain’s stories are read by ______ people every year.</div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>million</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>two millions</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>millions of</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>million of</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：C</span><span class="sol-tag">语法：数词与量词</span><span class="sol-tag">考点：基数词/序数词与概数表达</span>考查数词。表概数用 millions of（数百万的），前无具体数字。</div></div><div class="q-block" data-qnum="24" data-ans="A" data-score="1"><div class="q-head"><span class="q-num">24.</span><div class="q-stem">The People’s Republic of China was founded ______ 1st October 1949.</div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>on</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>in</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>of</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>at</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：A</span><span class="sol-tag">语法：介词与固定搭配</span><span class="sol-tag">考点：介词辨析与固定介词短语</span>考查时间介词。具体到某一天（1st October 1949）前用介词 on。</div></div><div class="q-block" data-qnum="25" data-ans="C" data-score="1"><div class="q-head"><span class="q-num">25.</span><div class="q-stem">— Is the Grand Canyon one of ______ wonders of the natural world?<br>— Of course.</div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>great</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>greater</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>the greatest</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>greatest</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：C</span><span class="sol-tag">语法：形容词与副词</span><span class="sol-tag">考点：形容词/副词比较级与最高级</span>考查形容词最高级。one of the + 形容词最高级 + 复数名词，意为“最……之一”。</div></div><div class="q-block" data-qnum="26" data-ans="D" data-score="1"><div class="q-head"><span class="q-num">26.</span><div class="q-stem">You will not make so many mistakes if you read the book ______.</div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>simply</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>hardly</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>nearly</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>carefully</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：D</span><span class="sol-tag">语法：形容词与副词</span><span class="sol-tag">考点：形容词/副词词义辨析</span>考查副词词义辨析。如果你仔细（carefully）读书，就不会犯这么多错误。</div></div><div class="q-block" data-qnum="27" data-ans="A" data-score="1"><div class="q-head"><span class="q-num">27.</span><div class="q-stem">We should ______ the waste into different groups in our community.</div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>divide</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>review</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>escape</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>order</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：A</span><span class="sol-tag">语法：动词与短语辨析</span><span class="sol-tag">考点：实词词义与语境辨析</span>考查动词搭配。divide... into... 意为“把……分成……”。</div></div><div class="q-block" data-qnum="28" data-ans="B" data-score="1"><div class="q-head"><span class="q-num">28.</span><div class="q-stem">Bethune invented new tools ______ he could help the wounded soldiers.</div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>if</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>so that</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>after</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>but</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：B</span><span class="sol-tag">语法：状语从句</span><span class="sol-tag">考点：状语从句连词与主将从现</span>考查目的状语从句。so that 意为“以便、为了”，引导目的状语从句。</div></div><div class="q-block" data-qnum="29" data-ans="A" data-score="1"><div class="q-head"><span class="q-num">29.</span><div class="q-stem">In some places, ______ from factories spreads over cities and villages.</div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>pollution</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>wonder</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>memory</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>ability</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：A</span><span class="sol-tag">语法：名词与词汇辨析</span><span class="sol-tag">考点：名词词义与语境辨析</span>考查名词词义辨析。来自工厂的污染（pollution）蔓延到城市和乡村。</div></div><div class="q-block" data-qnum="30" data-ans="B" data-score="1"><div class="q-head"><span class="q-num">30.</span><div class="q-stem">Printing ______ during the Sui and Tang Dynasties.</div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>is invented</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>was invented</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>invents</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>to invent</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：B</span><span class="sol-tag">语法：被动语态</span><span class="sol-tag">考点：时态与被动语态综合</span>考查一般过去时的被动语态。印刷术在隋唐时期“被发明”，用 was invented。</div></div><div class="q-block" data-qnum="31" data-ans="A" data-score="1"><div class="q-head"><span class="q-num">31.</span><div class="q-stem">— Can you tell me ______?<br>— She is in the chess club.</div></div><div class="opts-grid cols-2"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>which club she is in</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>where does she live</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>which club is she in</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>where she lives</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：A</span><span class="sol-tag">语法：宾语从句</span><span class="sol-tag">考点：宾语从句三要素（引导词/陈述语序/时态）</span>考查宾语从句。需用陈述语序，排除 B、C；根据答语“她在象棋俱乐部”，选 A。</div></div><div class="q-block" data-qnum="32" data-ans="B" data-score="1"><div class="q-head"><span class="q-num">32.</span><div class="q-stem">Kate’s parents ______ her when they see the gold medal round her neck.</div></div><div class="opts-grid cols-2"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>get into trouble</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>take pride in</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>take a vacation</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>lay the table</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：B</span><span class="sol-tag">语法：动词与短语辨析</span><span class="sol-tag">考点：高频动词短语辨析</span>考查动词短语。take pride in 意为“为……感到骄傲/自豪”。</div></div><div class="q-block" data-qnum="33" data-ans="D" data-score="1"><div class="q-head"><span class="q-num">33.</span><div class="q-stem">I think a new kind of telephone ______ in the future.</div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>make</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>makes</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>made</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>will be made</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：D</span><span class="sol-tag">语法：被动语态</span><span class="sol-tag">考点：时态与被动语态综合</span>考查一般将来时的被动语态。in the future 提示一般将来时，telephone 与 make 为被动关系，用 will be made。</div></div><div class="q-block" data-qnum="34" data-ans="A" data-score="1"><div class="q-head"><span class="q-num">34.</span><div class="q-stem">The game ______ they like most is Australian football.</div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>that</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>who</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>whom</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>what</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：A</span><span class="sol-tag">语法：定语从句</span><span class="sol-tag">考点：定语从句关系代词（which/that/who）</span>考查定语从句。先行词 The game 指物，在从句中作宾语，关系代词用 that。</div></div><div class="q-block" data-qnum="35" data-ans="C" data-score="1"><div class="q-head"><span class="q-num">35.</span><div class="q-stem">— What a sunny day! Why not have a picnic outside?<br>— ______! Let’s ask the twins to join us.</div></div><div class="opts-grid cols-2"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Good luck</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>Well done</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>Sounds great</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>Best wishes</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：C</span><span class="sol-tag">语法：情景交际</span><span class="sol-tag">考点：日常交际用语应答</span>考查情景交际。对“Why not...?”提议表示赞同，用 Sounds great!（听起来很棒）。</div></div><div class="sec-title">Ⅲ. 完形填空（每小题 1 分，共 10 分）</div><div class="sec-note">阅读下面短文，掌握其大意，然后从各题所给的 A、B、C、D 四个选项中选出最佳选项。</div><div class="passage-card"><p>Jim is studying in a middle school. He has had many dreams __(36)__ he was a little boy. But as time goes by, some new dreams have appeared and some old ones have disappeared. __(37)__, only one dream is still in his mind.</p>
+<p>Jim says that when he was a child, he heard __(38)__ rockets and spaceships. At first, he didn’t know what they were. From his father, he knew that scientists make rockets to carry things into __(39)__, and spaceships are used to carry people through space. From then on, he has had a real interest in space. Every time he sees beautiful stars and the moon in the sky at night, he gets very excited. He is always dreaming that he can __(40)__ to space to look at the earth one day. His mother knows about his dream and often __(41)__ him.</p>
+<p>In school, Jim learned that the first man flew into space in 1961 and later, more astronauts succeeded in travelling into space. Some astronauts even __(42)__ on the moon. He knows not everyone has a __(43)__ to travel into space. More importantly, before he can fly to space, he must be trained.</p>
+<p>Jim knows it’s not __(44)__ to achieve his dream, but he decided to try his best. He says, “I’ve had this dream for many years. It has brought __(45)__ lots of pleasure.”</p></div><div class="q-block" data-qnum="36" data-ans="A" data-score="1"><div class="q-head"><span class="q-num">36.</span><div class="q-stem"></div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>since</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>before</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>so</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>for</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：A</span><span class="sol-tag">语法：状语从句</span><span class="sol-tag">考点：完形·句间逻辑与连词</span>主句为现在完成时 has had，从句为一般过去时，用 since（自从）连接。</div></div><div class="q-block" data-qnum="37" data-ans="B" data-score="1"><div class="q-head"><span class="q-num">37.</span><div class="q-stem"></div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Just</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>However</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>Quickly</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>Suddenly</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：B</span><span class="sol-tag">语法：状语从句</span><span class="sol-tag">考点：完形·句间逻辑与连词</span>前后转折：旧梦想消失、新梦想出现，然而（However）只有一个梦想一直在脑海里。</div></div><div class="q-block" data-qnum="38" data-ans="C" data-score="1"><div class="q-head"><span class="q-num">38.</span><div class="q-stem"></div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>on</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>at</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>about</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>for</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：C</span><span class="sol-tag">语法：动词与短语辨析</span><span class="sol-tag">考点：完形·固定搭配与短语动词</span>固定搭配 hear about 意为“听说”。</div></div><div class="q-block" data-qnum="39" data-ans="B" data-score="1"><div class="q-head"><span class="q-num">39.</span><div class="q-stem"></div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>river</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>space</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>sea</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>mountain</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：B</span><span class="sol-tag">语法：词汇与语境推理</span><span class="sol-tag">考点：完形·上下文语义与复现</span>上下文呼应：制造火箭把东西送入太空（space）。</div></div><div class="q-block" data-qnum="40" data-ans="A" data-score="1"><div class="q-head"><span class="q-num">40.</span><div class="q-stem"></div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>fly</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>drive</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>run</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>jump</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：A</span><span class="sol-tag">语法：动词与短语辨析</span><span class="sol-tag">考点：完形·固定搭配与短语动词</span>搭配 fly to space（飞往太空），与下文 fly to space 呼应。</div></div><div class="q-block" data-qnum="41" data-ans="C" data-score="1"><div class="q-head"><span class="q-num">41.</span><div class="q-stem"></div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>records</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>spreads</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>encourages</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>punishes</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：C</span><span class="sol-tag">语法：词汇与语境推理</span><span class="sol-tag">考点：完形·上下文语义与复现</span>妈妈知道他的梦想并经常鼓励（encourages）他。</div></div><div class="q-block" data-qnum="42" data-ans="D" data-score="1"><div class="q-head"><span class="q-num">42.</span><div class="q-stem"></div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>surfed</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>kicked</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>controlled</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>landed</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：D</span><span class="sol-tag">语法：词汇与语境推理</span><span class="sol-tag">考点：完形·上下文语义与复现</span>land on the moon 意为“登上/着陆月球”。</div></div><div class="q-block" data-qnum="43" data-ans="A" data-score="1"><div class="q-head"><span class="q-num">43.</span><div class="q-stem"></div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>chance</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>exam</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>decision</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>rule</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：A</span><span class="sol-tag">语法：词汇与语境推理</span><span class="sol-tag">考点：完形·上下文语义与复现</span>have a chance to do sth. 意为“有机会做某事”。</div></div><div class="q-block" data-qnum="44" data-ans="D" data-score="1"><div class="q-head"><span class="q-num">44.</span><div class="q-stem"></div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>hard</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>interesting</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>happy</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>easy</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：D</span><span class="sol-tag">语法：词汇与语境推理</span><span class="sol-tag">考点：完形·上下文语义与复现</span>实现梦想并不容易（not easy），但他决定全力以赴。</div></div><div class="q-block" data-qnum="45" data-ans="A" data-score="1"><div class="q-head"><span class="q-num">45.</span><div class="q-stem"></div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>me</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>them</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>her</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>it</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：A</span><span class="sol-tag">语法：词汇与语境推理</span><span class="sol-tag">考点：完形·上下文语义与复现</span>直接引语中主语为 I，故“带给我（me）很多快乐”。</div></div><div class="sec-title">Ⅳ. 阅读理解（本大题共 15 小题，每小题 2 分，共 30 分）</div><div class="sec-note">阅读下面的材料，从每小题所给的 A、B、C、D 四个选项中选出最佳选项。</div><div class="passage-label">（A）</div><div class="passage-card"><p>I like travelling very much. A few years ago, my husband and I went to New York for holiday with our five-year-old daughter. When we talked about what to do next, my daughter told us what she wanted to do. “I want to go to the butterfly museum,” said Ella.</p>
+<p>As soon as we walked into the museum, we saw many beautiful butterflies. They all flapped(拍打) their colourful wings(翅膀).</p>
+<p>Ella was jumping up and down, and I knew we had made the right decision to come to the museum. She was very excited to see the butterflies.</p>
+<p>I asked, “How long do butterflies live on average(平均)?”</p>
+<p>The guide said, “About ten days.”</p>
+<p>“What can butterflies do in ten days?” I asked.</p>
+<p>The guide looked at me and said, “They make the world a more beautiful place.”</p>
+<p>“Wow,” I said, “I never thought about butterflies like that. Thank you.”</p>
+<p>After we said goodbye, I thought about what the guide had said. He was right. We all have something to offer the world with the time we have. Like a butterfly, you have your own way of making the world a little better for everyone.</p></div><div class="q-block" data-qnum="46" data-ans="B" data-score="2"><div class="q-head"><span class="q-num">46.</span><div class="q-stem">How old is the writer’s daughter?</div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Three.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>Five.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>Seven.</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>Nine.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：B</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：阅读·细节理解与原文定位</span>细节题。由第一段“our five-year-old daughter”可知选 B。</div></div><div class="q-block" data-qnum="47" data-ans="C" data-score="2"><div class="q-head"><span class="q-num">47.</span><div class="q-stem">Where did the writer’s daughter want to go?</div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>A market.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>A cinema.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>A museum.</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>A station.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：C</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：阅读·细节理解与原文定位</span>细节题。由第一段“I want to go to the butterfly museum”可知选 C。</div></div><div class="q-block" data-qnum="48" data-ans="D" data-score="2"><div class="q-head"><span class="q-num">48.</span><div class="q-stem">How did Ella feel when she saw the butterflies?</div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Sad.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>Worried.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>Tired.</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>Excited.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：D</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：阅读·主旨大意与推理判断</span>细节题。由第三段“She was very excited to see the butterflies.”可知选 D。</div></div><div class="q-block" data-qnum="49" data-ans="B" data-score="2"><div class="q-head"><span class="q-num">49.</span><div class="q-stem">How long do butterflies live on average?</div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>For a week.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>For ten days.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>For a month.</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>For forty days.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：B</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：阅读·细节理解与原文定位</span>细节题。由导游回答“About ten days.”可知选 B。</div></div><div class="q-block" data-qnum="50" data-ans="D" data-score="2"><div class="q-head"><span class="q-num">50.</span><div class="q-stem">What does the passage want to tell us?</div></div><div class="opts-grid cols-2"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>To show a big family.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>To tell us an interesting place.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>To introduce a famous museum.</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>To encourage people to make the world a little better.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：D</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：阅读·细节理解与原文定位</span>主旨题。由末段“you have your own way of making the world a little better for everyone”可知选 D。</div></div><div class="passage-label">（B）</div><div class="passage-card"><p>I’m Amy and I have many hobbies. When I was young, I loved paper cutting. I started to learn it at the age of ten. As I grew up, I became busy and didn’t have much time for it. Later, I stopped doing it.</p>
+<p>However, the news touched my heart and changed my mind. A little girl from Guangdong was practicing lion dance when a lion dance performance(表演) team passed by. As soon as they saw the girl practicing, they started to beat drums and gongs(锣) for her and quickly she did a lion dance in return. People around all cheered for her. Her love for the ancient Chinese culture <u>evoked</u> my strong memories of paper cutting.</p>
+<p>I remembered the happy times of making paper cuttings with my teacher and friends in the club. Our teacher, Mrs Zhang was very talented(有才能的). With a pair of scissors and a piece of paper, she could make lively works. And we learned much from her. We created lots of works, including animals, flowers and things about Chinese history. Every time we held a paper cutting show, our works attracted many visitors.</p>
+<p>The girl in the news encouraged me to go on with paper cutting. I want to be an inheritor(继承者) of the Chinese culture. Together with other inheritors, I hope to pass down(传承) our excellent culture.</p></div><div class="q-block" data-qnum="51" data-ans="D" data-score="2"><div class="q-head"><span class="q-num">51.</span><div class="q-stem">What was Amy’s hobby when she was young?</div></div><div class="opts-grid cols-2"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Playing football.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>Collecting stamps.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>Singing songs.</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>Paper cutting.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：D</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：阅读·细节理解与原文定位</span>细节题。由第一段“When I was young, I loved paper cutting.”可知选 D。</div></div><div class="q-block" data-qnum="52" data-ans="C" data-score="2"><div class="q-head"><span class="q-num">52.</span><div class="q-stem">What did the little girl do after the team began to beat drums and gongs for her?</div></div><div class="opts-grid cols-2"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>She watched them quietly.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>She gave them some gifts.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>She did a lion dance in return.</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>She made a paper cutting.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：C</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：阅读·细节理解与原文定位</span>细节题。由第二段“quickly she did a lion dance in return”可知选 C。</div></div><div class="q-block" data-qnum="53" data-ans="A" data-score="2"><div class="q-head"><span class="q-num">53.</span><div class="q-stem">What does the underlined word “evoked” mean in Paragraph 2?</div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>唤起</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>拿走</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>远离</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>加强</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：A</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：阅读·词义猜测题</span>词义猜测题。结合下文“I remembered the happy times...”可知 evoked 意为“唤起（回忆）”。</div></div><div class="q-block" data-qnum="54" data-ans="D" data-score="2"><div class="q-head"><span class="q-num">54.</span><div class="q-stem">Whom did Amy learn paper cutting from?</div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Her mum.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>Mrs Li.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>Her grandma.</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>Mrs Zhang.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：D</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：阅读·细节理解与原文定位</span>细节题。由第三段“Our teacher, Mrs Zhang... And we learned much from her.”可知选 D。</div></div><div class="q-block" data-qnum="55" data-ans="D" data-score="2"><div class="q-head"><span class="q-num">55.</span><div class="q-stem">Which of the following is TRUE according to the passage?</div></div><div class="opts-grid cols-1"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Amy never stopped paper cutting.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>Amy practiced lion dance every day.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>Amy forgot the happy times of making paper cuttings.</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>Amy wants to be an inheritor of the Chinese culture.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：D</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：阅读·细节理解与原文定位</span>细节判断题。由末段“I want to be an inheritor of the Chinese culture.”可知 D 正确。</div></div><div class="passage-label">（C）</div><div class="passage-card"><p>Thanks to technology, the way people communicate with others has greatly changed. Now we live in a world with mobile phones. Our life has become easier since the invention of the mobile phones.</p>
+<p>I ordered some snacks on my phone yesterday afternoon. Once I got home from work that evening, I saw <u>they</u> were already at my door. So fast! Have you ever thought about how people in the past communicated and did things without mobile phones? Take the post for example. Before phones, if you wanted to keep in touch with someone far away, you needed to send them a letter in the mail. When my mum was in primary school, she used to do this with her “pen pal”. A pen pal is a name for a person you keep in touch with mainly through postal mail. My mum would write to her pen pal every few months, and then, after a little while, her pen pal would write back. Later, once email became a common thing, sending letters in the post was so slow to people. It became known as “snail mail”!</p>
+<p>What if you were at an airport in the time before mobile phones? My dad said that in the 1970s there used to be message boards at some airports. If you needed to exit(离开) the airport and wanted to leave a message for a friend who would be arriving later, you could write them a message and stick it on the message board. Then, your friend could go check the board later and see what you wrote to them!</p>
+<p>So the ways that people use to communicate are becoming easier and quicker.</p></div><div class="q-block" data-qnum="56" data-ans="B" data-score="2"><div class="q-head"><span class="q-num">56.</span><div class="q-stem">How is our life with the invention of the mobile phones according to the writer?</div></div><div class="opts-grid cols-4"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Boring.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>Easy.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>Tiring.</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>Hard.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：B</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：阅读·细节理解与原文定位</span>细节题。由第一段“Our life has become easier since the invention of the mobile phones.”可知选 B。</div></div><div class="q-block" data-qnum="57" data-ans="A" data-score="2"><div class="q-head"><span class="q-num">57.</span><div class="q-stem">What does the underlined word “they” refer to in Paragraph 2?</div></div><div class="opts-grid cols-2"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Some snacks.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>Some books.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>Some phones.</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>Some letters.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：A</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：阅读·词义猜测题</span>指代题。前句“I ordered some snacks on my phone”，故 they 指代 some snacks。</div></div><div class="q-block" data-qnum="58" data-ans="C" data-score="2"><div class="q-head"><span class="q-num">58.</span><div class="q-stem">How did the writer’s mum keep in touch with her pen pal?</div></div><div class="opts-grid cols-2"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>By calling her.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>By using computers.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>By writing letters.</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>By sending messages.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：C</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：阅读·细节理解与原文定位</span>细节题。由第二段“My mum would write to her pen pal every few months”可知选 C。</div></div><div class="q-block" data-qnum="59" data-ans="D" data-score="2"><div class="q-head"><span class="q-num">59.</span><div class="q-stem">Why does the writer use “snail mail” in Paragraph 2?</div></div><div class="opts-grid cols-1"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Because the writer likes writing letters.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>Because the writer likes sending letters.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>Because sending letters in the post is fast.</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>Because sending letters in the post is slow.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：D</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：阅读·细节理解与原文定位</span>推理题。前句提到“sending letters in the post was so slow to people”，故被称为“蜗牛邮件”。</div></div><div class="q-block" data-qnum="60" data-ans="D" data-score="2"><div class="q-head"><span class="q-num">60.</span><div class="q-stem">What does the passage mainly talk about?</div></div><div class="opts-grid cols-1"><div class="opt-item" data-opt="A"><span class="opt-lbl">A.</span><span>Leaving a message is useful.</span></div><div class="opt-item" data-opt="B"><span class="opt-lbl">B.</span><span>Sending letters in the post is popular.</span></div><div class="opt-item" data-opt="C"><span class="opt-lbl">C.</span><span>How to leave a message at the airport.</span></div><div class="opt-item" data-opt="D"><span class="opt-lbl">D.</span><span>The ways that people use to communicate.</span></div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：D</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：阅读·细节理解与原文定位</span>主旨题。首尾呼应，全文围绕人们交流方式的变化展开，选 D。</div></div><div class="sec-title">Ⅴ. 补全对话（每小题 1 分，共 5 分）</div><div class="sec-note">从方框中选择恰当的句子补全对话，选项中有两项是多余的。</div><div class="passage-card dialogue"><p>A: Hi, John. Where have you been?</p>
+<p>B: I’ve been to Australia.</p>
+<p>A: __(61)__</p>
+<p>B: For a few weeks.</p>
+<p>A: __(62)__</p>
+<p>B: The weather was fantastic!</p>
+<p>A: __(63)__</p>
+<p>B: I went to the Great Barrier Reef in the northeast of Australia.</p>
+<p>A: __(64)__</p>
+<p>B: Yes, I didn’t like ants in my clothes.</p>
+<p>A: Poor you. But you did have a wonderful holiday.</p>
+<p>B: __(65)__</p></div><div class="box-options"><div>A. That’s true.</div><div>B. What was the weather like there?</div><div>C. How long did you stay there?</div><div>D. What’s the most popular sport?</div><div>E. Where did you go in Australia?</div><div>F. Do you want to see my photos?</div><div>G. Was there anything that you didn’t like?</div></div><div class="dlg-grid"><div class="dlg-card q-block" data-qnum="61" data-ans="C" data-score="1"><div><span class="q-num">61.</span></div><div class="dlg-pills"><button type="button" class="dlg-pill" data-opt="A">A</button><button type="button" class="dlg-pill" data-opt="B">B</button><button type="button" class="dlg-pill" data-opt="C">C</button><button type="button" class="dlg-pill" data-opt="D">D</button><button type="button" class="dlg-pill" data-opt="E">E</button><button type="button" class="dlg-pill" data-opt="F">F</button><button type="button" class="dlg-pill" data-opt="G">G</button></div></div><div class="dlg-card q-block" data-qnum="62" data-ans="B" data-score="1"><div><span class="q-num">62.</span></div><div class="dlg-pills"><button type="button" class="dlg-pill" data-opt="A">A</button><button type="button" class="dlg-pill" data-opt="B">B</button><button type="button" class="dlg-pill" data-opt="C">C</button><button type="button" class="dlg-pill" data-opt="D">D</button><button type="button" class="dlg-pill" data-opt="E">E</button><button type="button" class="dlg-pill" data-opt="F">F</button><button type="button" class="dlg-pill" data-opt="G">G</button></div></div><div class="dlg-card q-block" data-qnum="63" data-ans="E" data-score="1"><div><span class="q-num">63.</span></div><div class="dlg-pills"><button type="button" class="dlg-pill" data-opt="A">A</button><button type="button" class="dlg-pill" data-opt="B">B</button><button type="button" class="dlg-pill" data-opt="C">C</button><button type="button" class="dlg-pill" data-opt="D">D</button><button type="button" class="dlg-pill" data-opt="E">E</button><button type="button" class="dlg-pill" data-opt="F">F</button><button type="button" class="dlg-pill" data-opt="G">G</button></div></div><div class="dlg-card q-block" data-qnum="64" data-ans="G" data-score="1"><div><span class="q-num">64.</span></div><div class="dlg-pills"><button type="button" class="dlg-pill" data-opt="A">A</button><button type="button" class="dlg-pill" data-opt="B">B</button><button type="button" class="dlg-pill" data-opt="C">C</button><button type="button" class="dlg-pill" data-opt="D">D</button><button type="button" class="dlg-pill" data-opt="E">E</button><button type="button" class="dlg-pill" data-opt="F">F</button><button type="button" class="dlg-pill" data-opt="G">G</button></div></div><div class="dlg-card q-block" data-qnum="65" data-ans="A" data-score="1"><div><span class="q-num">65.</span></div><div class="dlg-pills"><button type="button" class="dlg-pill" data-opt="A">A</button><button type="button" class="dlg-pill" data-opt="B">B</button><button type="button" class="dlg-pill" data-opt="C">C</button><button type="button" class="dlg-pill" data-opt="D">D</button><button type="button" class="dlg-pill" data-opt="E">E</button><button type="button" class="dlg-pill" data-opt="F">F</button><button type="button" class="dlg-pill" data-opt="G">G</button></div></div></div><div class="q-block" data-qnum="61" style="margin:2px 0"><div class="sol-drawer"><span class="sol-ans-pill">第 61 空答案：C</span><span class="sol-tag">语法：情景交际</span><span class="sol-tag">考点：补全对话·上下文问答逻辑</span>答语“For a few weeks.”表时间段，问句用 How long did you stay there?（C）。</div></div><div class="q-block" data-qnum="62" style="margin:2px 0"><div class="sol-drawer"><span class="sol-ans-pill">第 62 空答案：B</span><span class="sol-tag">语法：情景交际</span><span class="sol-tag">考点：补全对话·上下文问答逻辑</span>答语“The weather was fantastic!”回答天气，问句选 B。</div></div><div class="q-block" data-qnum="63" style="margin:2px 0"><div class="sol-drawer"><span class="sol-ans-pill">第 63 空答案：E</span><span class="sol-tag">语法：情景交际</span><span class="sol-tag">考点：补全对话·上下文问答逻辑</span>答语“I went to the Great Barrier Reef...”回答地点，问句选 E。</div></div><div class="q-block" data-qnum="64" style="margin:2px 0"><div class="sol-drawer"><span class="sol-ans-pill">第 64 空答案：G</span><span class="sol-tag">语法：情景交际</span><span class="sol-tag">考点：补全对话·上下文问答逻辑</span>答语“Yes, I didn’t like ants...”为一般疑问句回答且涉及不喜欢的事，选 G。</div></div><div class="q-block" data-qnum="65" style="margin:2px 0"><div class="sol-drawer"><span class="sol-ans-pill">第 65 空答案：A</span><span class="sol-tag">语法：情景交际</span><span class="sol-tag">考点：补全对话·上下文问答逻辑</span>回应“But you did have a wonderful holiday.”表示赞同，选 That’s true.（A）。</div></div><div class="part-banner">第Ⅱ卷（非选择题 共四大题 共40分）</div><div class="sec-title">Ⅵ. 完成句子（每小题 2 分，共 10 分）</div><div class="sec-note">根据所给汉语提示完成句子，每空一词。</div><div class="q-block" data-qnum="66" data-score="2"><div class="q-head"><span class="q-num">66.</span><div class="q-stem">她无论做什么，都不放弃。<br>Whatever she does, she never <span class="blank" data-hw-q="Q66_1"></span> <span class="blank" data-hw-q="Q66_2"></span>.</div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：gives up</span><span class="sol-tag">语法：动词与短语辨析</span><span class="sol-tag">考点：完成句子·教材高频固定短语</span>give up 意为“放弃”，主语 she 为第三人称单数，一般现在时用 gives up。</div></div><div class="q-block" data-qnum="67" data-score="2"><div class="q-head"><span class="q-num">67.</span><div class="q-stem">这些照片将发布在学校的网站上。<br>These photos will be <span class="blank" data-hw-q="Q67_1"></span> <span class="blank" data-hw-q="Q67_2"></span> on the school website.</div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：put up</span><span class="sol-tag">语法：动词与短语辨析</span><span class="sol-tag">考点：完成句子·教材高频固定短语</span>put up 意为“张贴、公布”，被动语态 will be + 过去分词 put up。</div></div><div class="q-block" data-qnum="68" data-score="2"><div class="q-head"><span class="q-num">68.</span><div class="q-stem">李雷在跑步比赛中获得了第一名。<br>Li Lei won the <span class="blank" data-hw-q="Q68_1"></span> <span class="blank" data-hw-q="Q68_2"></span> in the running race.</div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：first place</span><span class="sol-tag">语法：动词与短语辨析</span><span class="sol-tag">考点：完成句子·教材高频固定短语</span>win (the) first place 意为“获得第一名”。</div></div><div class="q-block" data-qnum="69" data-score="2"><div class="q-head"><span class="q-num">69.</span><div class="q-stem">我很高兴能来宣布这次摄影大赛的获奖名单。<br>I am happy to <span class="blank" data-hw-q="Q69_1"></span> <span class="blank" data-hw-q="Q69_2"></span> the winners of the photo competition.</div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：read out</span><span class="sol-tag">语法：动词与短语辨析</span><span class="sol-tag">考点：完成句子·教材高频固定短语</span>read out 意为“宣读、宣布”，to 后接动词原形。</div></div><div class="q-block" data-qnum="70" data-score="2"><div class="q-head"><span class="q-num">70.</span><div class="q-stem">我们把垃圾分为可回收和可丢弃的垃圾。<br>We divide the waste into things to recycle and things to <span class="blank" data-hw-q="Q70_1"></span> <span class="blank" data-hw-q="Q70_2"></span>.</div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：throw away</span><span class="sol-tag">语法：动词与短语辨析</span><span class="sol-tag">考点：完成句子·教材高频固定短语</span>throw away 意为“扔掉、丢弃”。</div></div><div class="sec-title">Ⅶ. 任务型阅读（每小题 1 分，共 5 分）</div><div class="sec-note">阅读下面短文，根据短文内容完成句子。</div><div class="passage-card"><p>Li Shizhen is a medical scientist of the Ming Dynasty(朝). He is famous as a great master(大师) of medicine in China. He put his heart into medicine to save the sick.</p>
+<p>Li Shizhen was born in 1518 in Hubei. Both his grandfather and father were doctors. Li’s grandfather was a country doctor who travelled from place to place with a bag of herbs(药草). Li’s father was also a famous doctor in their local area.</p>
+<p>From childhood, Li Shizhen went to the mountains with his father to pick herbs. He got wide knowledge about animals, plants and medicine. At the age of 33, Li Shizhen became very famous at that time. A few years later, he was invited to work in Beijing. But he left his job and decided to write a book about herbs. He travelled to many places and got much experience.</p>
+<p>He also read hundreds of medical books and collected different kinds of herbs. After 27 years of efforts, Ben Cao Gang Mu(《本草纲目》) was completed in 1578. The book is considered as one of the greatest scientific achievements of the Ming Dynasty.</p></div><div class="q-block" data-qnum="71" data-score="1"><div class="q-head"><span class="q-num">71.</span><div class="q-stem">Li Shizhen is famous as <span class="blank-long" data-hw-q="Q71_1"></span> in China.</div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：a great master of medicine</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：任务型阅读·原句定位与信息提取</span>定位第一段第二句：“He is famous as a great master of medicine in China.”</div></div><div class="q-block" data-qnum="72" data-score="1"><div class="q-head"><span class="q-num">72.</span><div class="q-stem">Li’s grandfather was <span class="blank-long" data-hw-q="Q72_1"></span> who travelled from place to place.</div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：a country doctor</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：任务型阅读·原句定位与信息提取</span>定位第二段第三句：“Li’s grandfather was a country doctor who travelled from place to place...”</div></div><div class="q-block" data-qnum="73" data-score="1"><div class="q-head"><span class="q-num">73.</span><div class="q-stem">Li Shizhen got <span class="blank-long" data-hw-q="Q73_1"></span> about animals, plants and medicine.</div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：wide knowledge</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：任务型阅读·原句定位与信息提取</span>定位第三段第二句：“He got wide knowledge about animals, plants and medicine.”</div></div><div class="q-block" data-qnum="74" data-score="1"><div class="q-head"><span class="q-num">74.</span><div class="q-stem">Li Shizhen travelled to many places and got <span class="blank-long" data-hw-q="Q74_1"></span>.</div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：much experience</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：任务型阅读·原句定位与信息提取</span>定位第三段末句：“He travelled to many places and got much experience.”</div></div><div class="q-block" data-qnum="75" data-score="1"><div class="q-head"><span class="q-num">75.</span><div class="q-stem">After 27 years of efforts, Ben Cao Gang Mu <span class="blank-long" data-hw-q="Q75_1"></span> in 1578.</div></div><div class="sol-drawer"><span class="sol-ans-pill">答案：was completed</span><span class="sol-tag">语法：语篇理解与信息定位</span><span class="sol-tag">考点：任务型阅读·原句定位与信息提取</span>定位第四段第二句：“After 27 years of efforts, Ben Cao Gang Mu was completed in 1578.”</div></div><div class="sec-title">Ⅷ. 综合填空（每小题 1 分，共 10 分）</div><div class="sec-note">根据短文内容及首字母提示，填写所缺单词，使短文意思完整。</div><div class="passage-card"><p>We need to learn to protect ourselves. It’s very easy for us to be infected(传染) in school.</p>
+<p>Last Thursday, I sat next to a girl who was coughing in my classroom. I covered my mouth to protect myself f______(76) the cold. However, when I got home, I had a headache. My mum took my temperature. Sure enough, I had a fever. I was asked to drink as much w______(77) as I could. My dad asked me to stay at home u______(78) I got better. I was feeling down because I had a science test the next day, and I didn’t want to m______(79) it.</p>
+<p>The next day, my dad took me to the doctor’s. The doctor said I had a flu. He advised me to get a lot of r______(80) and take some medicine. While I was at home, I s______(81) most of the day. When I woke up, I tried to study for my science test. However, I couldn’t stay awake long enough to study. At that moment, resting was more i______(82) than studying.</p>
+<p>After being home from school for four days, I f______(83) better and returned to school. My teacher, Mrs White helped m______(84) go over the lesson and gave me the science test that I had missed earlier. The science test was a little difficult for me, b______(85) at least I was feeling healthy enough to take it.</p>
+<p>At last I passed the exam and I was thankful for Mrs White’s help.</p></div><div class="cloze-fl-grid"><div class="q-block" data-qnum="76" data-score="1"><div class="cloze-fl-item"><span class="q-num">76.</span> <strong>f</strong><span class="blank" data-hw-q="Q76"></span></div><div class="sol-drawer"><span class="sol-ans-pill">答案：from</span><span class="sol-tag">语法：词形变化与首字母语境</span><span class="sol-tag">考点：综合填空·首字母词性与语境推理</span>protect oneself from... 意为“保护自己免受……”。</div></div><div class="q-block" data-qnum="77" data-score="1"><div class="cloze-fl-item"><span class="q-num">77.</span> <strong>w</strong><span class="blank" data-hw-q="Q77"></span></div><div class="sol-drawer"><span class="sol-ans-pill">答案：water</span><span class="sol-tag">语法：词形变化与首字母语境</span><span class="sol-tag">考点：综合填空·首字母词性与语境推理</span>发烧后多喝水（drink as much water as I could）。</div></div><div class="q-block" data-qnum="78" data-score="1"><div class="cloze-fl-item"><span class="q-num">78.</span> <strong>u</strong><span class="blank" data-hw-q="Q78"></span></div><div class="sol-drawer"><span class="sol-ans-pill">答案：until</span><span class="sol-tag">语法：词形变化与首字母语境</span><span class="sol-tag">考点：综合填空·首字母词性与语境推理</span>stay at home until I got better（在家待到好转为止）。</div></div><div class="q-block" data-qnum="79" data-score="1"><div class="cloze-fl-item"><span class="q-num">79.</span> <strong>m</strong><span class="blank" data-hw-q="Q79"></span></div><div class="sol-drawer"><span class="sol-ans-pill">答案：miss</span><span class="sol-tag">语法：词形变化与首字母语境</span><span class="sol-tag">考点：综合填空·首字母词性与语境推理</span>不想错过（miss）科学考试，与下文 that I had missed earlier 呼应。</div></div><div class="q-block" data-qnum="80" data-score="1"><div class="cloze-fl-item"><span class="q-num">80.</span> <strong>r</strong><span class="blank" data-hw-q="Q80"></span></div><div class="sol-drawer"><span class="sol-ans-pill">答案：rest</span><span class="sol-tag">语法：词形变化与首字母语境</span><span class="sol-tag">考点：综合填空·首字母词性与语境推理</span>get a lot of rest 意为“充分休息”。</div></div><div class="q-block" data-qnum="81" data-score="1"><div class="cloze-fl-item"><span class="q-num">81.</span> <strong>s</strong><span class="blank" data-hw-q="Q81"></span></div><div class="sol-drawer"><span class="sol-ans-pill">答案：slept</span><span class="sol-tag">语法：词形变化与首字母语境</span><span class="sol-tag">考点：综合填空·首字母词性与语境推理</span>由下文 When I woke up 及过去时态可知填 sleep 的过去式 slept。</div></div><div class="q-block" data-qnum="82" data-score="1"><div class="cloze-fl-item"><span class="q-num">82.</span> <strong>i</strong><span class="blank" data-hw-q="Q82"></span></div><div class="sol-drawer"><span class="sol-ans-pill">答案：important</span><span class="sol-tag">语法：词形变化与首字母语境</span><span class="sol-tag">考点：综合填空·首字母词性与语境推理</span>more important than studying（比学习更重要）。</div></div><div class="q-block" data-qnum="83" data-score="1"><div class="cloze-fl-item"><span class="q-num">83.</span> <strong>f</strong><span class="blank" data-hw-q="Q83"></span></div><div class="sol-drawer"><span class="sol-ans-pill">答案：felt</span><span class="sol-tag">语法：词形变化与首字母语境</span><span class="sol-tag">考点：综合填空·首字母词性与语境推理</span>feel better 意为“感觉好些了”，过去时用 felt。</div></div><div class="q-block" data-qnum="84" data-score="1"><div class="cloze-fl-item"><span class="q-num">84.</span> <strong>m</strong><span class="blank" data-hw-q="Q84"></span></div><div class="sol-drawer"><span class="sol-ans-pill">答案：me</span><span class="sol-tag">语法：词形变化与首字母语境</span><span class="sol-tag">考点：综合填空·首字母词性与语境推理</span>help me go over the lesson（帮我复习功课），动词后用宾格 me。</div></div><div class="q-block" data-qnum="85" data-score="1"><div class="cloze-fl-item"><span class="q-num">85.</span> <strong>b</strong><span class="blank" data-hw-q="Q85"></span></div><div class="sol-drawer"><span class="sol-ans-pill">答案：but</span><span class="sol-tag">语法：词形变化与首字母语境</span><span class="sol-tag">考点：综合填空·首字母词性与语境推理</span>前后转折：考试有点难，但（but）至少身体恢复健康能参加考试了。</div></div></div><div class="sec-title">Ⅸ. 书面表达（共 15 分）</div><div class="q-block" data-qnum="86" data-score="15"><div class="q-head"><span class="q-num">86.</span><div class="q-stem">假如你是李华，去年暑假参观了三星堆博物馆。请你用英语给笔友大卫写一封邮件，向他讲述你的所见所闻。<br>（1）你和父母一起去了三星堆博物馆。<br>（2）博物馆位于四川，你们乘飞机到达。<br>（3）博物馆 8:30 开馆，当天有许多的参观者。<br>（4）你看到了不同种类的展品，最喜欢的是青铜雕像。<br>（5）你认为……<br>参考词汇：Sanxingdui Museum 三星堆博物馆　　bronze figure statue 青铜雕像<br>要求：<br>（1）词数：80～100 个；<br>（2）开头和结尾已给出，不计入总词数；<br>（3）要点齐全，行文连贯，可适当发挥。</div></div><div class="writing-box"><div class="writing-fix">Dear David,
+　　How is everything going? I’d like to tell you my travelling experience.
+　　Last summer holiday, </div><div class="ans-area" data-hw-q="Q86"><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div><div class="ans-line"></div></div><div class="writing-fix right">　　Do you have anything to share? Looking forward to your reply!
+Yours,
+Li Hua</div></div><div class="sol-drawer"><div><span class="sol-ans-pill">范文参考（第五档 13–15 分）</span><span class="sol-tag">语法：书面表达谋篇与时态</span><span class="sol-tag">考点：书面表达·应用文邮件五档写作</span>评分要点：5 个要点齐全（父母同行、四川/乘飞机、8:30开馆/游客多、展品与青铜雕像、个人感悟），一般过去时为主，词数 80–100 词。</div><div class="sol-essay">Dear David,
+　　How is everything going? I’d like to tell you my travelling experience.
+　　Last summer holiday, I visited the Sanxingdui Museum with my parents. The museum is located in Sichuan, and we went there by plane. It opened at 8:30 a.m., and there were already many visitors waiting outside that day. Inside the museum, I saw many different kinds of exhibits. Among them, my favourite was the bronze figure statue because it looked so mysterious and amazing.
+　　I think this trip was really unforgettable. It not only broadened my horizons but also made me feel proud of ancient Chinese culture.
+　　Do you have anything to share? Looking forward to your reply!
+Yours,
+Li Hua</div></div></div>
+</main>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'buqu_en_paper_' + document.body.dataset.year;
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e) { state = {}; }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+  }
+
+  // Audio player controls (play/pause + playback speed)
+  document.querySelectorAll('.audio-bar').forEach(bar => {
+    const audio = bar.querySelector('audio');
+    const playBtn = bar.querySelector('.audio-play-btn');
+    if (audio && playBtn) {
+      playBtn.addEventListener('click', () => {
+        if (audio.paused) {
+          document.querySelectorAll('.audio-bar audio').forEach(a => { if (a !== audio) a.pause(); });
+          audio.play().catch(() => {});
+        } else {
+          audio.pause();
+        }
+      });
+      audio.addEventListener('play', () => { playBtn.textContent = '⏸ 暂停听力'; });
+      audio.addEventListener('pause', () => { playBtn.textContent = playBtn.dataset.label; });
+      audio.addEventListener('ended', () => { playBtn.textContent = playBtn.dataset.label; });
+    }
+    bar.querySelectorAll('.spd-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!audio) return;
+        audio.playbackRate = parseFloat(btn.dataset.rate);
+        bar.querySelectorAll('.spd-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  });
+
+  document.querySelectorAll('.q-num').forEach(el => {
+    el.addEventListener('click', () => {
+      const q = el.closest('.q-block');
+      if (!q) return;
+      const d = q.querySelector('.sol-drawer');
+      if (d) d.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.opt-item').forEach(opt => {
+    const q = opt.closest('.q-block');
+    const qn = q ? q.dataset.qnum : '';
+    const val = opt.dataset.opt;
+    if (state[qn] === val) opt.classList.add('selected');
+    opt.addEventListener('click', () => {
+      q.querySelectorAll('.opt-item').forEach(o => o.classList.remove('selected', 'correct', 'wrong'));
+      opt.classList.add('selected');
+      state[qn] = val;
+      saveState();
+    });
+  });
+
+  document.querySelectorAll('.dlg-pill').forEach(btn => {
+    const card = btn.closest('.dlg-card');
+    const qn = card ? card.dataset.qnum : '';
+    const val = btn.dataset.opt;
+    if (state[qn] === val) btn.classList.add('selected');
+    btn.addEventListener('click', () => {
+      card.querySelectorAll('.dlg-pill').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+      btn.classList.add('selected');
+      state[qn] = val;
+      saveState();
+    });
+  });
+
+  let allOpen = false;
+  const btnAll = document.getElementById('btn-toggle-sol');
+  if (btnAll) {
+    btnAll.addEventListener('click', () => {
+      allOpen = !allOpen;
+      document.querySelectorAll('.sol-drawer').forEach(d => d.classList.toggle('open', allOpen));
+      btnAll.textContent = allOpen ? '隐藏全部解析' : '显示全部解析';
+    });
+  }
+
+  const btnGrade = document.getElementById('btn-grade');
+  const scoreEl = document.getElementById('tb-score');
+  if (btnGrade) {
+    btnGrade.addEventListener('click', () => {
+      let earned = 0, possible = 0, answered = 0;
+      document.querySelectorAll('.q-block[data-ans]').forEach(q => {
+        const ans = (q.dataset.ans || '').trim();
+        const sc = parseFloat(q.dataset.score || '0');
+        const qn = q.dataset.qnum;
+        if (!ans || ans === '待补') return;
+        const opts = q.querySelectorAll('.opt-item');
+        if (opts.length) {
+          possible += sc;
+          const user = state[qn];
+          if (user) answered++;
+          opts.forEach(o => {
+            o.classList.remove('correct', 'wrong');
+            if (o.dataset.opt === ans) o.classList.add('correct');
+            else if (o.dataset.opt === user && user !== ans) o.classList.add('wrong');
+          });
+          if (user === ans) earned += sc;
+        }
+      });
+      document.querySelectorAll('.dlg-card[data-ans]').forEach(card => {
+        const ans = (card.dataset.ans || '').trim();
+        const sc = parseFloat(card.dataset.score || '1');
+        const qn = card.dataset.qnum;
+        possible += sc;
+        const user = state[qn];
+        if (user) answered++;
+        card.querySelectorAll('.dlg-pill').forEach(b => {
+          b.classList.remove('correct', 'wrong');
+          if (b.dataset.opt === ans) b.classList.add('correct');
+          else if (b.dataset.opt === user && user !== ans) b.classList.add('wrong');
+        });
+        if (user === ans) earned += sc;
+      });
+      if (scoreEl) {
+        scoreEl.style.display = 'inline-block';
+        scoreEl.textContent = '客观题得分：' + earned + ' / ' + possible + ' 分（已答 ' + answered + ' 题）';
+      }
+    });
+  }
+
+  const btnReset = document.getElementById('btn-reset');
+  if (btnReset) {
+    btnReset.addEventListener('click', () => {
+      if (!confirm('确认清空本卷客观题作答记录吗？')) return;
+      state = {};
+      saveState();
+      document.querySelectorAll('.opt-item, .dlg-pill').forEach(el => el.classList.remove('selected', 'correct', 'wrong'));
+      if (scoreEl) scoreEl.style.display = 'none';
+    });
+  }
+})();
+</script>
+
+
+<script id="hw-pad-script">
+(function() {
+  const DATA_PREFIX = 'binhai_hw_v2::';
+  const PREF_KEY = 'binhai_hw_prefs_v2';
+
+  // Shared cross-question pen settings
+  const defaultPrefs = {
+    color: '#111827',
+    customColor: '#059669',
+    isCustomColor: false,
+    penType: 'ballpoint', // 'ballpoint' | 'fountain' | 'pencil' | 'highlighter' | 'eraser'
+    sizeTier: 'm',        // 's' | 'm' | 'l'
+    penOnly: true         // palm rejection ON by default
+  };
+  let prefs = Object.assign({}, defaultPrefs);
+  try {
+    const savedP = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
+    prefs = Object.assign(prefs, savedP);
+  } catch (_) {}
+
+  function savePrefs() {
+    try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (_) {}
+  }
+
+  let activePad = null;
+  const allPads = new Map(); // key -> padController
+
+  // Build single global floating dock (hidden until a pad is selected)
+  const dock = document.createElement('div');
+  dock.id = 'hw-floating-dock';
+  dock.setAttribute('role', 'toolbar');
+  dock.setAttribute('aria-label', '手写工具栏');
+  dock.innerHTML = `
+    <div class="hw-extra">
+      <div class="hw-swatch-group">
+        <button type="button" class="hw-sq" data-c="#111827" style="background:#111827" title="黑色"></button>
+        <button type="button" class="hw-sq" data-c="#1d4ed8" style="background:#1d4ed8" title="蓝色"></button>
+        <button type="button" class="hw-sq" data-c="#dc2626" style="background:#dc2626" title="红色"></button>
+        <label class="hw-picker-wrap" title="自定义颜色">
+          <span class="hw-picker-dot"></span>
+          <input type="color" id="hw-color-picker" value="${prefs.customColor}">
+        </label>
+      </div>
+      <span class="hw-sep"></span>
+      <div class="hw-tool-group">
+        <button type="button" class="hw-tool-btn" data-pen="ballpoint" title="中性笔（均匀清晰，适合公式与填空）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+          <span>中性笔</span>
+        </button>
+        <button type="button" class="hw-tool-btn" data-pen="fountain" title="钢笔（压感笔锋，自然书写）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          <span>钢笔</span>
+        </button>
+        <button type="button" class="hw-tool-btn" data-pen="pencil" title="铅笔（石墨质感，适合打草稿与辅助线）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>铅笔</span>
+        </button>
+        <button type="button" class="hw-tool-btn" data-pen="highlighter" title="荧光笔（半透明高亮标记）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+          <span>荧光笔</span>
+        </button>
+        <button type="button" class="hw-tool-btn" data-pen="eraser" title="橡皮擦（支持手写笔尾/双击切换）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+          <span>橡皮</span>
+        </button>
+      </div>
+      <span class="hw-sep"></span>
+      <div class="hw-tool-group">
+        <button type="button" class="hw-size-btn" data-sz="s" title="细"><span style="width:5px;height:5px"></span></button>
+        <button type="button" class="hw-size-btn" data-sz="m" title="中"><span style="width:8px;height:8px"></span></button>
+        <button type="button" class="hw-size-btn" data-sz="l" title="粗"><span style="width:12px;height:12px"></span></button>
+      </div>
+      <span class="hw-sep"></span>
+      <div class="hw-tool-group">
+        <button type="button" class="hw-act-btn" id="hw-btn-undo" title="撤销">撤销</button>
+        <button type="button" class="hw-act-btn" id="hw-btn-redo" title="重做">重做</button>
+        <button type="button" class="hw-act-btn" id="hw-btn-penonly" title="仅笔写模式：手写笔/鼠标书写，手指正常滚动页面（防误触）">仅笔写</button>
+      </div>
+      <span class="hw-sep"></span>
+    </div>
+    <div class="hw-tool-group">
+      <button type="button" class="hw-act-btn" id="hw-btn-grow" title="增加答题区高度">+加高</button>
+      <button type="button" class="hw-act-btn" id="hw-btn-clear" title="清空当前答题区">清空</button>
+      <button type="button" class="hw-more-btn" id="hw-btn-more" title="展开/收起笔具、颜色、橡皮与撤销设置"><span class="hw-more-dot" id="hw-more-dot"></span><span id="hw-more-txt">笔具 ▾</span></button>
+      <button type="button" class="hw-close-btn" id="hw-btn-close" title="收起工具栏">×</button>
+    </div>
+  `;
+  document.body.appendChild(dock);
+
+  const sqBtns = dock.querySelectorAll('.hw-sq');
+  const pickerWrap = dock.querySelector('.hw-picker-wrap');
+  const pickerDot = dock.querySelector('.hw-picker-dot');
+  const colorInput = dock.querySelector('#hw-color-picker');
+  const penBtns = dock.querySelectorAll('.hw-tool-btn');
+  const sizeBtns = dock.querySelectorAll('.hw-size-btn');
+  const undoBtn = dock.querySelector('#hw-btn-undo');
+  const redoBtn = dock.querySelector('#hw-btn-redo');
+  const clearBtn = dock.querySelector('#hw-btn-clear');
+  const growBtn = dock.querySelector('#hw-btn-grow');
+  const penOnlyBtn = dock.querySelector('#hw-btn-penonly');
+  const closeBtn = dock.querySelector('#hw-btn-close');
+  const moreBtn = dock.querySelector('#hw-btn-more');
+  const moreDot = dock.querySelector('#hw-more-dot');
+  const moreTxt = dock.querySelector('#hw-more-txt');
+  let dockExpanded = false;
+
+  function syncDockUI() {
+    sqBtns.forEach(b => {
+      b.classList.toggle('active', !prefs.isCustomColor && prefs.color.toLowerCase() === b.dataset.c.toLowerCase() && prefs.penType !== 'eraser');
+    });
+    pickerWrap.classList.toggle('active', prefs.isCustomColor && prefs.penType !== 'eraser');
+    pickerDot.style.background = prefs.customColor;
+    colorInput.value = prefs.customColor;
+
+    penBtns.forEach(b => b.classList.toggle('active', b.dataset.pen === prefs.penType));
+    sizeBtns.forEach(b => b.classList.toggle('active', b.dataset.sz === prefs.sizeTier));
+
+    penOnlyBtn.classList.toggle('active', prefs.penOnly);
+    penOnlyBtn.textContent = prefs.penOnly ? '仅笔写' : '触控+笔';
+    document.querySelectorAll('.hw-canvas').forEach(c => {
+      c.classList.toggle('touch-draw', !prefs.penOnly);
+    });
+
+    dock.classList.toggle('expanded', dockExpanded);
+    moreBtn.classList.toggle('active', dockExpanded);
+    moreDot.style.background = prefs.penType === 'eraser' ? '#f8fafc' : prefs.color;
+    moreTxt.textContent = dockExpanded ? '收起 ▴' : '笔具 ▾';
+    if (activePad) {
+      undoBtn.disabled = activePad.strokes.length === 0;
+      redoBtn.disabled = activePad.redoStack.length === 0;
+      clearBtn.disabled = activePad.strokes.length === 0;
+      growBtn.style.display = activePad.kind === 'ans' ? '' : 'none';
+    }
+  }
+
+  function positionDock() {
+    if (!activePad || !dock.classList.contains('visible')) return;
+    const rect = activePad.wrap.getBoundingClientRect();
+    const dockRect = dock.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    let top = rect.top - dockRect.height - 10;
+    if (top < 54) {
+      // If pad is near top of viewport, float cleanly below it or pinned at top-center
+      if (rect.bottom + dockRect.height + 14 < vh) {
+        top = rect.bottom + 8;
+      } else {
+        top = 56;
+      }
+    }
+    // Right-align to the active pad so it never overlaps the left "解：" label
+    let left = rect.right - dockRect.width;
+    left = Math.max(10, Math.min(vw - dockRect.width - 10, left));
+    dock.style.top = Math.round(top) + 'px';
+    dock.style.left = Math.round(left) + 'px';
+  }
+
+  function setActivePad(pad) {
+    if (activePad && activePad !== pad) {
+      activePad.wrap.classList.remove('hw-active');
+    }
+    activePad = pad;
+    if (pad) {
+      pad.wrap.classList.add('hw-active');
+      dock.classList.add('visible');
+      syncDockUI();
+      requestAnimationFrame(positionDock);
+    } else {
+      dockExpanded = false;
+      dock.classList.remove('visible', 'expanded');
+    }
+  }
+
+  // Dock event bindings
+  sqBtns.forEach(b => b.addEventListener('click', () => {
+    prefs.color = b.dataset.c;
+    prefs.isCustomColor = false;
+    if (prefs.penType === 'eraser') prefs.penType = 'ballpoint';
+    savePrefs();
+    syncDockUI();
+  }));
+
+  colorInput.addEventListener('input', () => {
+    prefs.customColor = colorInput.value;
+    prefs.color = colorInput.value;
+    prefs.isCustomColor = true;
+    if (prefs.penType === 'eraser') prefs.penType = 'ballpoint';
+    savePrefs();
+    syncDockUI();
+  });
+
+  penBtns.forEach(b => b.addEventListener('click', () => {
+    prefs.penType = b.dataset.pen;
+    savePrefs();
+    syncDockUI();
+  }));
+
+  sizeBtns.forEach(b => b.addEventListener('click', () => {
+    prefs.sizeTier = b.dataset.sz;
+    savePrefs();
+    syncDockUI();
+  }));
+
+  undoBtn.addEventListener('click', () => { if (activePad) { activePad.undo(); syncDockUI(); } });
+  redoBtn.addEventListener('click', () => { if (activePad) { activePad.redo(); syncDockUI(); } });
+  clearBtn.addEventListener('click', () => { if (activePad) { activePad.clear(); syncDockUI(); } });
+  growBtn.addEventListener('click', () => { if (activePad && activePad.kind === 'ans') { activePad.grow(); positionDock(); } });
+  penOnlyBtn.addEventListener('click', () => {
+    prefs.penOnly = !prefs.penOnly;
+    savePrefs();
+    syncDockUI();
+  });
+  moreBtn.addEventListener('click', () => {
+    dockExpanded = !dockExpanded;
+    syncDockUI();
+    requestAnimationFrame(positionDock);
+  });
+  closeBtn.addEventListener('click', () => { dockExpanded = false; setActivePad(null); });
+
+  // Click outside pads & dock hides floating dock
+  document.addEventListener('pointerdown', (e) => {
+    if (!activePad) return;
+    if (dock.contains(e.target)) return;
+    if (e.target.closest('.hw-wrap, .hw-blank-wrap')) return;
+    setActivePad(null);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activePad) setActivePad(null);
+  });
+  window.addEventListener('scroll', positionDock, { passive: true });
+  window.addEventListener('resize', positionDock, { passive: true });
+
+  // Stroke rendering engine supporting all 4 pen types + eraser
+  function getStrokeStyle(penType, sizeTier, pressure, isBlank) {
+    const mult = sizeTier === 's' ? 0.72 : (sizeTier === 'l' ? 1.48 : 1.0);
+    const blankScale = isBlank ? 0.84 : 1.0;
+    const p = (pressure && pressure > 0) ? pressure : 0.5;
+    if (penType === 'eraser') {
+      return { w: Math.round(16 * mult * 10) / 10, alpha: 1.0, eraser: true, cap: 'round' };
+    }
+    if (penType === 'highlighter') {
+      return { w: Math.round(13 * mult * blankScale * 10) / 10, alpha: 0.28, eraser: false, cap: 'square' };
+    }
+    if (penType === 'pencil') {
+      const w = (1.4 + p * 0.9) * mult * blankScale;
+      return { w: Math.round(w * 10) / 10, alpha: 0.68, eraser: false, cap: 'round' };
+    }
+    if (penType === 'fountain') {
+      const w = (0.95 + p * 2.5) * mult * blankScale;
+      return { w: Math.round(w * 10) / 10, alpha: 0.96, eraser: false, cap: 'round' };
+    }
+    // ballpoint (default)
+    const w = (1.65 + p * 0.65) * mult * blankScale;
+    return { w: Math.round(w * 10) / 10, alpha: 1.0, eraser: false, cap: 'round' };
+  }
+
+  function renderStroke(ctx, s) {
+    const pts = s.pts;
+    if (!pts || !pts.length) return;
+    ctx.save();
+    ctx.lineCap = s.cap || 'round';
+    ctx.lineJoin = 'round';
+    ctx.globalAlpha = s.a !== undefined ? s.a : 1.0;
+    if (s.eraser) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = 'rgba(0,0,0,1)';
+    } else {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = s.c || '#111827';
+    }
+    ctx.lineWidth = s.w || 2.0;
+
+    if (pts.length === 1) {
+      ctx.beginPath();
+      ctx.arc(pts[0][0], pts[0][1], ctx.lineWidth / 2, 0, Math.PI * 2);
+      ctx.fillStyle = s.eraser ? 'rgba(0,0,0,1)' : (s.c || '#111827');
+      ctx.fill();
+      ctx.restore();
+      return;
+    }
+
+    // For fountain pen with per-point pressure, draw variable-width segments; otherwise smooth quadratic Bezier
+    if (s.pen === 'fountain' && pts[0].length >= 3) {
+      for (let i = 1; i < pts.length; i++) {
+        const p0 = pts[i - 1], p1 = pts[i];
+        const segW = Math.max(0.8, (s.w || 2.0) * (0.55 + ((p0[2] + p1[2]) / 2) * 0.9));
+        ctx.beginPath();
+        ctx.lineWidth = segW;
+        ctx.moveTo(p0[0], p0[1]);
+        ctx.lineTo(p1[0], p1[1]);
+        ctx.stroke();
+      }
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length - 1; i++) {
+        const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+        const my = (pts[i][1] + pts[i + 1][1]) / 2;
+        ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+      }
+      const last = pts[pts.length - 1];
+      ctx.lineTo(last[0], last[1]);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function loadPadData(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return { h: 0, strokes: [] };
+      const parsed = JSON.parse(raw);
+      return { h: parsed.h || 0, strokes: parsed.strokes || [] };
+    } catch (_) {
+      return { h: 0, strokes: [] };
+    }
+  }
+
+  function savePadData(key, h, strokes) {
+    try {
+      if (!strokes.length && !h) localStorage.removeItem(key);
+      else localStorage.setItem(key, JSON.stringify({ h, strokes }));
+    } catch (_) {}
+  }
+
+  function buildPadKey(el, kind, subIdx) {
+    const qEl = el.closest('[data-qid], [data-qnum]');
+    const docId = (document.title || 'paper').replace(/\s+/g, '');
+    if (qEl) {
+      const qTag = qEl.dataset.qid || (docId + '::q' + qEl.dataset.qnum);
+      return DATA_PREFIX + qTag + '::' + kind + (subIdx > 0 ? '_' + subIdx : '');
+    }
+    return DATA_PREFIX + docId + '::' + kind + '_' + subIdx;
+  }
+
+  function attachPadController(wrap, key, kind, baseHeight, meta) {
+    const saved = loadPadData(key);
+    let padHeight = (kind === 'ans' && saved.h >= baseHeight) ? saved.h : baseHeight;
+    if (kind === 'ans') wrap.style.height = padHeight + 'px';
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'hw-canvas' + (prefs.penOnly ? '' : ' touch-draw');
+    wrap.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+
+    const pad = {
+      key, kind, wrap, canvas, meta,
+      strokes: saved.strokes || [],
+      redoStack: [],
+      resizeAndRedraw() {
+        const rect = wrap.getBoundingClientRect();
+        if (rect.width < 8) return;
+        const h = kind === 'ans' ? padHeight : rect.height;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, rect.width, h);
+        for (const s of pad.strokes) renderStroke(ctx, s);
+      },
+      undo() {
+        if (!pad.strokes.length) return;
+        pad.redoStack.push(pad.strokes.pop());
+        pad.resizeAndRedraw();
+        savePadData(key, padHeight > baseHeight ? padHeight : 0, pad.strokes);
+      },
+      redo() {
+        if (!pad.redoStack.length) return;
+        pad.strokes.push(pad.redoStack.pop());
+        pad.resizeAndRedraw();
+        savePadData(key, padHeight > baseHeight ? padHeight : 0, pad.strokes);
+      },
+      clear() {
+        if (!pad.strokes.length) return;
+        pad.redoStack = [];
+        pad.strokes = [];
+        pad.resizeAndRedraw();
+        savePadData(key, padHeight > baseHeight ? padHeight : 0, pad.strokes);
+      },
+      grow() {
+        padHeight += 112;
+        wrap.style.height = padHeight + 'px';
+        pad.resizeAndRedraw();
+        savePadData(key, padHeight, pad.strokes);
+      },
+      exportPngDataUrl() {
+        if (!pad.strokes.length) return null;
+        const rect = wrap.getBoundingClientRect();
+        const w = Math.max(120, Math.round(rect.width || 300));
+        const h = Math.max(40, Math.round(kind === 'ans' ? padHeight : (rect.height || 40)));
+        const tmp = document.createElement('canvas');
+        const scale = 2;
+        tmp.width = w * scale;
+        tmp.height = h * scale;
+        const tctx = tmp.getContext('2d');
+        tctx.scale(scale, scale);
+        tctx.fillStyle = '#ffffff';
+        tctx.fillRect(0, 0, w, h);
+        for (const s of pad.strokes) renderStroke(tctx, s);
+        return tmp.toDataURL('image/png');
+      }
+    };
+
+    allPads.set(key, pad);
+    requestAnimationFrame(() => pad.resizeAndRedraw());
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => pad.resizeAndRedraw()).observe(wrap);
+    }
+
+    let activePointerId = null;
+    let curStroke = null;
+
+    function shouldDraw(e) {
+      if (e.pointerType === 'pen' || e.pointerType === 'mouse') return true;
+      if (e.pointerType === 'touch') return !prefs.penOnly;
+      return true;
+    }
+
+    function getPos(e) {
+      const r = canvas.getBoundingClientRect();
+      const x = Math.round((e.clientX - r.left) * 10) / 10;
+      const y = Math.round((e.clientY - r.top) * 10) / 10;
+      const p = Math.round(((e.pressure && e.pressure > 0) ? e.pressure : 0.5) * 100) / 100;
+      return [x, y, p];
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      // Clicking/tapping always selects this pad and floats the dock!
+      setActivePad(pad);
+      if (!shouldDraw(e)) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      activePointerId = e.pointerId;
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+
+      const effectivePen = (e.button === 5) ? 'eraser' : prefs.penType;
+      const st = getStrokeStyle(effectivePen, prefs.sizeTier, e.pressure, kind === 'blank');
+      const pt = getPos(e);
+      curStroke = {
+        c: prefs.color,
+        pen: effectivePen,
+        w: st.w,
+        a: st.alpha,
+        cap: st.cap,
+        eraser: st.eraser,
+        pts: [pt]
+      };
+      renderStroke(ctx, curStroke);
+    }, { passive: false });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (activePointerId !== e.pointerId || !curStroke) return;
+      e.preventDefault();
+      const events = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : [e];
+      let added = false;
+      for (const ev of events) {
+        const pt = getPos(ev);
+        const prev = curStroke.pts[curStroke.pts.length - 1];
+        const dx = pt[0] - prev[0], dy = pt[1] - prev[1];
+        if (dx * dx + dy * dy >= 2.0) {
+          curStroke.pts.push(pt);
+          added = true;
+        }
+      }
+      if (!added) return;
+      const n = curStroke.pts.length;
+      if (n >= 2) {
+        ctx.save();
+        ctx.lineCap = curStroke.cap;
+        ctx.lineJoin = 'round';
+        ctx.globalAlpha = curStroke.a;
+        ctx.globalCompositeOperation = curStroke.eraser ? 'destination-out' : 'source-over';
+        ctx.strokeStyle = curStroke.eraser ? 'rgba(0,0,0,1)' : curStroke.c;
+        if (curStroke.pen === 'fountain') {
+          const p0 = curStroke.pts[n - 2], p1 = curStroke.pts[n - 1];
+          ctx.lineWidth = Math.max(0.8, curStroke.w * (0.55 + ((p0[2] + p1[2]) / 2) * 0.9));
+          ctx.beginPath();
+          ctx.moveTo(p0[0], p0[1]);
+          ctx.lineTo(p1[0], p1[1]);
+          ctx.stroke();
+        } else {
+          ctx.lineWidth = curStroke.w;
+          ctx.beginPath();
+          if (n === 2) {
+            ctx.moveTo(curStroke.pts[0][0], curStroke.pts[0][1]);
+            ctx.lineTo(curStroke.pts[1][0], curStroke.pts[1][1]);
+          } else {
+            const p0 = curStroke.pts[n - 3], p1 = curStroke.pts[n - 2], p2 = curStroke.pts[n - 1];
+            ctx.moveTo((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2);
+            ctx.quadraticCurveTo(p1[0], p1[1], (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }, { passive: false });
+
+    // iPadOS Safari Apple Pencil guard
+    canvas.addEventListener('touchstart', (e) => {
+      const t = e.touches && e.touches[0];
+      if (!prefs.penOnly || (t && t.touchType === 'stylus')) e.preventDefault();
+    }, { passive: false });
+    canvas.addEventListener('touchmove', (e) => {
+      const t = e.touches && e.touches[0];
+      if (!prefs.penOnly || (t && t.touchType === 'stylus')) e.preventDefault();
+    }, { passive: false });
+
+    function finishStroke(e) {
+      if (activePointerId !== e.pointerId || !curStroke) return;
+      pad.strokes.push(curStroke);
+      pad.redoStack = [];
+      curStroke = null;
+      activePointerId = null;
+      savePadData(key, padHeight > baseHeight ? padHeight : 0, pad.strokes);
+      syncDockUI();
+    }
+    canvas.addEventListener('pointerup', finishStroke);
+    canvas.addEventListener('pointercancel', finishStroke);
+
+    return pad;
+  }
+
+  // Initialize all 解答题 (.ans-area) and 填空题 (.blank / .blank-long) pads
+  window.initHandwritingPads = function(root) {
+    const scope = root || document;
+
+    // 1. 解答题 .ans-area
+    scope.querySelectorAll('.ans-area:not([data-hw-init="1"])').forEach((ansArea, idx) => {
+      ansArea.dataset.hwInit = '1';
+      const lineCount = ansArea.querySelectorAll('.ans-line').length;
+      const baseHeight = Math.max(112, (lineCount || 6) * 28);
+      const wrap = document.createElement('div');
+      wrap.className = 'hw-wrap';
+      const qEl = ansArea.closest('[data-qid], [data-qnum]');
+      const qnum = qEl ? (qEl.dataset.qid || ('Q' + qEl.dataset.qnum)) : ('ans' + idx);
+      const key = buildPadKey(ansArea, 'ans', 0);
+      ansArea.appendChild(wrap);
+      ansArea.classList.add('hw-ready');
+      attachPadController(wrap, key, 'ans', baseHeight, { qnum, kind: 'solve' });
+    });
+
+    // 2. 填空题与小题空格 (.blank, .blank-long inside questions or student-info)
+    const blankCounters = new Map();
+    scope.querySelectorAll('.blank:not([data-hw-init="1"]), .blank-long:not([data-hw-init="1"])').forEach((sp) => {
+      sp.dataset.hwInit = '1';
+      const qEl = sp.closest('[data-qid], [data-qnum]');
+      const scopeKey = qEl ? (qEl.dataset.qid || ('q' + qEl.dataset.qnum)) : 'hdr';
+      const subIdx = (blankCounters.get(scopeKey) || 0) + 1;
+      blankCounters.set(scopeKey, subIdx);
+
+      const isLong = sp.classList.contains('blank-long');
+      const wrap = document.createElement('span');
+      wrap.className = 'hw-blank-wrap' + (isLong ? ' hw-blank-long' : '');
+      if (sp.style.minWidth) wrap.style.minWidth = sp.style.minWidth;
+      sp.replaceWith(wrap);
+
+      const key = buildPadKey(wrap, 'blank', subIdx);
+      attachPadController(wrap, key, 'blank', 40, { qnum: scopeKey, subIdx, kind: 'blank' });
+    });
+  };
+
+  // AI Grading Export: packages all MC picks + crisp PNGs of all handwritten blanks & 解答题
+  window.exportForAIGrading = function() {
+    const payload = {
+      schema: 'tj_mock_math_ai_grading_v1',
+      title: document.title,
+      exported_at: new Date().toISOString(),
+      mc_selections: [],
+      handwritten_answers: []
+    };
+
+    // Collect MC selections from DOM
+    document.querySelectorAll('[data-qnum], [data-qid]').forEach(qEl => {
+      const sel = qEl.querySelector('.mc-opt.selected, .mc-opt.correct, .mc-opt.wrong');
+      const chosen = qEl.querySelector('.mc-opt.selected');
+      const qid = qEl.dataset.qid || ('Q' + qEl.dataset.qnum);
+      const hasOpts = qEl.querySelectorAll('.mc-opt').length > 0;
+      if (hasOpts) {
+        payload.mc_selections.push({
+          question: qid,
+          selected: chosen ? chosen.dataset.opt : null
+        });
+      }
+    });
+
+    // Collect all handwritten pads that have strokes
+    allPads.forEach((pad) => {
+      if (pad.strokes.length > 0 && document.body.contains(pad.wrap)) {
+        payload.handwritten_answers.push({
+          question: pad.meta.qnum,
+          kind: pad.meta.kind,
+          sub_index: pad.meta.subIdx || null,
+          stroke_count: pad.strokes.length,
+          image_png_data_url: pad.exportPngDataUrl()
+        });
+      }
+    });
+
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const safeTitle = (document.title || '答卷').replace(/[\\/:*?"<>|\s]+/g, '_');
+    a.href = url;
+    a.download = safeTitle + '_AI判分答卷.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  // Inject "导出AI判分包" button into existing top toolbar if present
+  function injectAIExportButton() {
+    const targetBar = document.querySelector('.ix-actions, .top-right');
+    if (targetBar && !document.getElementById('btn-ai-export')) {
+      const btn = document.createElement('button');
+      btn.id = 'btn-ai-export';
+      btn.type = 'button';
+      btn.className = targetBar.classList.contains('ix-actions') ? 'ix-btn' : 'timer-pill';
+      btn.textContent = '导出AI判分包';
+      btn.title = '导出含所有选择题作答与手写笔迹高清PNG的结构化JSON，方便交给AI整卷判分；也可直接点击“打印/存为PDF”导出含手写笔迹的整卷PDF';
+      btn.addEventListener('click', window.exportForAIGrading);
+      targetBar.prepend(btn);
+    }
+  }
+
+  function boot() {
+    window.initHandwritingPads(document);
+    injectAIExportButton();
+    syncDockUI();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+  const mo = new MutationObserver(() => {
+    if (document.querySelector('.ans-area:not([data-hw-init="1"]), .blank:not([data-hw-init="1"]), .blank-long:not([data-hw-init="1"])')) {
+      window.initHandwritingPads(document);
+    }
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+
+</body>
+</html>

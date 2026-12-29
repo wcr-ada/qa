@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>2025-2026学年天津河北区·九上期末·语文·试卷</title>
+<style>
+
+@page {
+  size: A4 portrait;
+  margin: 15mm 15mm 18mm 15mm;
+  @bottom-left {
+    content: "2025-2026学年天津河北区·九上期末·语文试卷";
+    font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+    font-size: 9pt;
+    color: #475569;
+    border-top: 0.6pt solid #cbd5e1;
+    padding-top: 4pt;
+    margin-bottom: 5mm;
+  }
+  @bottom-center {
+    content: "";
+    border-top: 0.6pt solid #cbd5e1;
+    padding-top: 4pt;
+    margin-bottom: 5mm;
+  }
+  @bottom-right {
+    content: "第 " counter(page) " 页 / 共 " counter(pages) " 页";
+    font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+    font-size: 9pt;
+    font-weight: 600;
+    color: #334155;
+    border-top: 0.6pt solid #cbd5e1;
+    padding-top: 4pt;
+    margin-bottom: 5mm;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  background: #f1f5f9;
+  color: #111827;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: 11.5pt;
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+}
+.ix-toolbar {
+  position: sticky; top: 0; z-index: 900;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 10px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.ix-brand { font-weight: 700; font-size: 14px; color: #0f172a; }
+.ix-status { font-size: 13px; color: #334155; background: #f8fafc; padding: 4px 10px; border-radius: 6px; border: 1px solid #e2e8f0; }
+.ix-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.ix-btn {
+  padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1;
+  background: #fff; color: #0f172a; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.ix-btn:hover { background: #f1f5f9; }
+.ix-btn-primary { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.ix-btn-primary:hover { background: #1e40af; }
+
+.paper-sheet {
+  max-width: 820px;
+  margin: 20px auto 40px auto;
+  background: #fff;
+  padding: 36px 46px 48px 46px;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+  border-radius: 4px;
+}
+.exam-header { text-align: center; margin-bottom: 14px; border-bottom: 1.5px solid #111827; padding-bottom: 10px; }
+.exam-title { font-size: 16.5pt; font-weight: 700; letter-spacing: 0.6px; margin-bottom: 4px; }
+.exam-meta { font-size: 10pt; color: #374151; margin-bottom: 8px; }
+.student-info {
+  display: flex; justify-content: center; gap: 22px; font-size: 10.5pt; margin-top: 6px;
+}
+.student-info span { display: inline-block; min-width: 72px; border-bottom: 1px solid #374151; }
+
+.part-banner {
+  text-align: center;
+  font-size: 13pt;
+  font-weight: 700;
+  margin: 18px 0 8px 0;
+  padding: 4px 0;
+  border-top: 1px solid #94a3b8;
+  border-bottom: 1px solid #94a3b8;
+  background: #f8fafc;
+  page-break-after: avoid;
+}
+.sec-title {
+  font-size: 12pt;
+  font-weight: 700;
+  margin: 16px 0 8px 0;
+  color: #111827;
+  page-break-after: avoid;
+}
+.sec-intro {
+  font-size: 10.5pt;
+  color: #374151;
+  margin: 0 0 8px 0;
+}
+.mat-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 3.5px solid #334155;
+  border-radius: 4px;
+  padding: 10px 14px;
+  margin: 10px 0 10px 0;
+  font-size: 11pt;
+  line-height: 1.52;
+}
+.mat-box p { margin: 0 0 6px 0; text-indent: 2em; }
+.mat-box p:last-child { margin-bottom: 0; }
+.mat-box .mat-title { font-weight: 700; text-indent: 0; margin-bottom: 6px; color: #0f172a; }
+.mat-box table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 10.2pt; }
+.mat-box th, .mat-box td { border: 1px solid #94a3b8; padding: 5px 8px; text-align: left; vertical-align: top; }
+.mat-box th { background: #e2e8f0; font-weight: 700; text-align: center; }
+
+.q-item {
+  margin: 0 0 10px 0;
+  padding: 2px 0;
+  border-bottom: none;
+}
+.q-item.q-open {
+  page-break-inside: auto;
+}
+.q-stem { margin-bottom: 4px; text-align: justify; }
+.q-stem p { margin: 3px 0; }
+.q-stem table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 10.2pt; }
+.q-stem th, .q-stem td { border: 1px solid #94a3b8; padding: 4px 8px; }
+.q-stem th { background: #f1f5f9; font-weight: 700; }
+
+.q-num-btn {
+  display: inline;
+  background: transparent;
+  border: none;
+  border-bottom: none;
+  text-decoration: none;
+  padding: 0 3px 0 0;
+  margin: 0;
+  font: inherit;
+  font-weight: 700;
+  color: #111827;
+  cursor: pointer;
+  border-radius: 3px;
+}
+.q-num-btn:hover {
+  background: #e0edff;
+  color: #1d4ed8;
+}
+.q-judge-badge {
+  display: inline-block; margin-left: 4px; font-size: 10pt; font-weight: 700;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+.q-judge-badge.ok { color: #16a34a; }
+.q-judge-badge.bad { color: #dc2626; }
+
+.q-flex {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+}
+.q-left { flex: 1; min-width: 0; }
+.q-right { flex: 0 0 auto; text-align: center; }
+.q-right svg.geo-svg, .q-right img { max-width: none; display: block; }
+.q-fig-below { margin: 6px 0 6px 14px; text-align: center; }
+.q-fig-below img { max-width: 96%; height: auto; border: 0.5px solid #e2e8f0; }
+
+.opts {
+  display: grid;
+  gap: 3px 16px;
+  margin: 4px 0 2px 16px;
+}
+.opts-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.opts-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.opts-1 { grid-template-columns: 1fr; }
+.mc-opt {
+  display: flex; align-items: baseline; gap: 4px;
+  padding: 2px 6px; border-radius: 4px; cursor: pointer; border: 1px solid transparent;
+}
+.mc-opt:hover { background: #f1f5f9; }
+.mc-opt.selected { background: #eff6ff; border-color: #3b82f6; color: #1e3a8a; font-weight: 600; }
+.mc-opt.correct { background: #f0fdf4; border-color: #22c55e; color: #166534; }
+.mc-opt.wrong { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+.opt-letter { font-weight: 600; flex-shrink: 0; }
+
+.blank {
+  display: inline-block; min-width: 68px; border-bottom: 1.1px solid #111827;
+  margin: 0 4px; height: 1.05em; vertical-align: -2px;
+}
+.blank-long {
+  display: inline-block; min-width: 140px; border-bottom: 1.1px solid #111827;
+  margin: 0 4px; height: 1.05em; vertical-align: -2px;
+}
+.ans-area {
+  margin: 6px 0 8px 0;
+  min-height: 110px;
+  position: relative;
+  border-bottom: 0.5px dashed #e2e8f0;
+  page-break-inside: avoid;
+}
+.essay-lines {
+  margin: 8px 0;
+  min-height: 360px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, #cbd5e1 27px, #cbd5e1 28px);
+}
+.sol-panel {
+  display: none;
+  margin: 6px 0 10px 0;
+  padding: 9px 13px;
+  background: #f8fafc;
+  border-left: 3px solid #2563eb;
+  border-radius: 0 6px 6px 0;
+  font-size: 10.5pt;
+  line-height: 1.5;
+}
+.sol-panel.open { display: block; }
+.sol-ans-row { margin-bottom: 5px; }
+.sol-ans-pill {
+  display: inline-block;
+  background: #eef4ff;
+  color: #1a365d;
+  border: 1px solid #bfdbfe;
+  padding: 2px 9px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 10.2pt;
+}
+.sol-body { color: #1e293b; }
+.sol-body p { margin: 3px 0; }
+svg.tex-svg { display: inline-block; overflow: visible; }
+
+@media print {
+  body { background: #fff; font-size: 11.2pt; line-height: 1.46; }
+  .ix-toolbar, .hw-dock { display: none !important; }
+  .paper-sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+  .sol-panel { display: none !important; }
+  .ans-area { border-bottom: none; }
+  .mc-opt { border-color: transparent !important; background: transparent !important; color: #111827 !important; }
+  .mc-opt.selected { border: 1.2px solid #1d4ed8 !important; background: #eff6ff !important; }
+  .mat-box { background: #fafafa; }
+}
+.hw-dock { display: none !important; }
+  .paper-sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+  .sol-panel { display: none !important; }
+  .ans-area { border-bottom: none; }
+  .mc-opt { border-color: transparent !important; background: transparent !important; color: #111827 !important; }
+  .mc-opt.selected { border: 1.2px solid #1d4ed8 !important; background: #eff6ff !important; }
+  .mat-box { background: #fafafa; }
+}
+
+</style>
+</head>
+<body>
+<div class="ix-toolbar">
+  <div class="ix-brand">2025-2026 天津河北区 · 九上期末 · 语文（交互版）</div>
+  <div id="ix-status" class="ix-status">选择题已作答：0 / 11 题</div>
+  <div class="ix-actions">
+    <button type="button" class="ix-btn ix-btn-primary" onclick="gradeMC()">一键判卷</button>
+    <button type="button" id="btn-toggle-all" class="ix-btn" onclick="toggleAllSol()">展开全部解析</button>
+    <button type="button" class="ix-btn" onclick="resetPaper()">重置</button>
+    <button type="button" class="ix-btn" onclick="window.print()">打印 / 存为 PDF</button>
+  </div>
+</div>
+
+<div class="paper-sheet">
+  <div class="exam-header">
+    <div class="exam-title">天津市河北区2025-2026学年九年级上学期期末语文试卷</div>
+    <div class="exam-meta">满分120分 · 考试时间120分钟 · 共24题（第Ⅰ卷11题29分 + 第Ⅱ卷13题91分）</div>
+    <div class="student-info">
+      <div>班级：<span></span></div>
+      <div>姓名：<span></span></div>
+      <div>考号：<span></span></div>
+      <div>成绩：<span></span></div>
+    </div>
+  </div>
+  <div class="sec-title">一、积累与运用（1—5题）</div><div class="sec-intro">本大题共5小题，共11分。</div><div class="q-item" data-qnum="1"><div class="q-stem"><button type="button" id="btn-sol-q1" class="q-num-btn" onclick="toggleSol(1)" title="点击查看/隐藏解析">1.</button><span class="q-judge-badge"></span> 下列词语中加点字的读音完全正确的一项是（　　）</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(1, 'A')"><span class="opt-letter">A.</span><span><span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">汲</span>取（xī）　<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">诓</span>骗（kuāng）　<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">遁</span>词（dùn）　根深<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">蒂</span>固（dì）</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(1, 'B')"><span class="opt-letter">B.</span><span><span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">脊</span>梁（jǐ）　<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">樵</span>夫（qiáo）　星<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">宿</span>（xiù）　<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">锲</span>而不舍（qiè）</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(1, 'C')"><span class="opt-letter">C.</span><span>桑<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">梓</span>（zǐ）　步<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">骤</span>（zhòu）　<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">曲</span>线（qǔ）　<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">孜孜</span>不倦（zī）</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(1, 'D')"><span class="opt-letter">D.</span><span><span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">譬</span>如（pì）　<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">豢</span>养（huàn）　停<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">滞</span>（zhì）　不<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">省</span>人事（shěng）</span></div></div><div id="sol-q1" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：B</span></div><div class="sol-body"><strong>解析：</strong>A项“汲取”读jí；C项“曲线”读qū；D项“不省人事”读xǐng；B项全部正确。故选B。</div></div></div><div class="q-item" data-qnum="2"><div class="q-stem"><button type="button" id="btn-sol-q2" class="q-num-btn" onclick="toggleSol(2)" title="点击查看/隐藏解析">2.</button><span class="q-judge-badge"></span> 下列词语书写无误的一项是（　　）</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(2, 'A')"><span class="opt-letter">A.</span><span>和谐　关键　为民请命　行之有效</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(2, 'B')"><span class="opt-letter">B.</span><span>脂粉　修正　不言而喻　辨伪去忘</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(2, 'C')"><span class="opt-letter">C.</span><span>贯通　鲁钝　前扑后继　持之以恒</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(2, 'D')"><span class="opt-letter">D.</span><span>推敲　流俗　怀古伤今　学识渊薄</span></div></div><div id="sol-q2" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>B项“辨伪去忘”应为“辨伪去妄”；C项“前扑后继”应为“前仆后继”；D项“学识渊薄”应为“学识渊博”。故选A。</div></div></div><div class="q-item" data-qnum="3"><div class="q-stem"><button type="button" id="btn-sol-q3" class="q-num-btn" onclick="toggleSol(3)" title="点击查看/隐藏解析">3.</button><span class="q-judge-badge"></span> 依次填入下面一段文字横线处的词语，最恰当的一项是（　　）<br/>阅读与不阅读，区别出两种________的生活方式或人生方式。这中间是一道_______、一道鸿沟，两边是完全不一样的气象，一面草长莺飞、繁花似锦，一面必定是一望无际令人窒息的荒凉和__________。</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(3, 'A')"><span class="opt-letter">A.</span><span>大相径庭　屏障　寂寥</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(3, 'B')"><span class="opt-letter">B.</span><span>大相径庭　篱笆　喧嚣</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(3, 'C')"><span class="opt-letter">C.</span><span>截然不同　屏障　寂寥</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(3, 'D')"><span class="opt-letter">D.</span><span>截然不同　篱笆　喧嚣</span></div></div><div id="sol-q3" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>第一空“截然不同”形容完全不同，可直接作定语修饰“生活方式”（“大相径庭”多作谓语）；第二空“屏障”与“鸿沟”语意相称；第三空“寂寥”与“荒凉”呼应。故选C。</div></div></div><div class="q-item" data-qnum="4"><div class="q-stem"><button type="button" id="btn-sol-q4" class="q-num-btn" onclick="toggleSol(4)" title="点击查看/隐藏解析">4.</button><span class="q-judge-badge"></span> 下面语段中有语病的一项是（　　）<br/>①汉字是中华文明的标志，是从上古时期传承至今并硕果仅存的文字。②汉字发展演变的历史源远流长，历代学者一直致力于揭开汉字起源之谜。③中国古代文献中有关于汉字起源的种种说法，如“结绳说”“八卦说”“图画说”“书契说”“仓颉造字说”等等。④随着近代中国考古工作的发展，使先后出土的一系列与汉字有关的文物资料，为研究汉字起源提供了重要的线索和依据。</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(4, 'A')"><span class="opt-letter">A.</span><span>第①句</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(4, 'B')"><span class="opt-letter">B.</span><span>第②句</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(4, 'C')"><span class="opt-letter">C.</span><span>第③句</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(4, 'D')"><span class="opt-letter">D.</span><span>第④句</span></div></div><div id="sol-q4" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：D</span></div><div class="sol-body"><strong>解析：</strong>第④句滥用介词“随着……使……”导致句子缺少主语，应删去“使”或“随着”。故选D。</div></div></div><div class="q-item" data-qnum="5"><div class="q-stem"><button type="button" id="btn-sol-q5" class="q-num-btn" onclick="toggleSol(5)" title="点击查看/隐藏解析">5.</button><span class="q-judge-badge"></span> 下面对范仲淹《渔家傲·秋思》一词的赏析，<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">不恰当</span>的一项是（　　）<br/><div style='padding:4px 10px;background:#fafafa;border-left:3px solid #bbb;margin:4px 0;'>塞下秋来风景异，衡阳雁去无留意。四面边声连角起，千嶂里，长烟落日孤城闭。浊酒一杯家万里，燕然未勒归无计。羌管悠悠霜满地，人不寐，将军白发征夫泪。</div></div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(5, 'A')"><span class="opt-letter">A.</span><span>“塞下秋来风景异”交代了地理位置和季节，表现了塞下和内地秋季风光大不相同。</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(5, 'B')"><span class="opt-letter">B.</span><span>“无留意”写大雁到了秋季即向南展翅奋飞，毫无留恋之意。</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(5, 'C')"><span class="opt-letter">C.</span><span>“浊酒一杯家万里”是词人自抒怀抱，他身负重任，防守危城，天长日久，思念故乡。</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(5, 'D')"><span class="opt-letter">D.</span><span>“人不寐，将军白发征夫泪”表现了将士们为国家戍守边疆的豪情壮志。</span></div></div><div id="sol-q5" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：D</span></div><div class="sol-body"><strong>解析：</strong>“人不寐，将军白发征夫泪”抒发的是将士们久戍边关、思念故乡而又壮志难酬的悲凉、苍凉与忧愤之情，并非单纯的“豪情壮志”。故选D。</div></div></div><div class="sec-title">二、现代文阅读（一）（6—8题）</div><div class="sec-intro">本大题共3小题，每小题3分，共9分。</div><div class="q-item" data-qnum="6"><div class="mat-box"><b>阅读下面文字，完成6—8题。</b><br/><div style='text-align:center;font-weight:bold;margin:4px 0;'>熟不拘礼　朱铁志</div>①“熟不拘礼”是典型的中国逻辑，其潜台词是：礼节、礼貌只是生人间的客套，不是朋友、熟人间应有的关系，熟人之间一客套，反而显得生分了。孙隆基研究中国文化的深层结构，曾精辟地指出，中国的人际关系就像中国的饮食文化，是以“生”和“熟”划分的。“生人”是指那些自己密切关系以外的、不可全掏一片心的人；虽然不一定是绝对意义上的“陌生人”，但因为与自己没有太大关系，基本形同陌路。熟人自然是与自己关系密切、特别是有直接利益关系的人。因为利益相关、同舟共济，所以可以免除不必要的繁文缛节，开门见山，直奔主题。生人之间就不然了，因而需要通过周到的礼节、必要的客套察言观色、摸清底细。<br/>②【甲】如果是嘻嘻哈哈、大大咧咧，不用问，准是熟人；如果彼此客客气气、彬彬有礼，肯定是生人。从语词上就不难看出国人对礼貌的态度，熟人之间免除“客套”叫“不拘虚礼”，客气是“客套”，礼貌是“虚礼”，这就是咱们不少中国人内心深处“礼貌”的含义，难怪总有人认为礼貌周到是一种虚伪，而粗鄙简陋是一种实在。<br/>③【乙】问题在于，一方面倡导“熟不拘礼”，另一方面却在真正的陌生人面前更加蛮横无礼，并没有“生而拘礼”。所谓“熟不拘礼”，只是作用于少数亲人、朋友之间，基于亲情、友情的一种特殊行为规范。而施礼于生人的所谓“生”，也不是真正的“生”，而是那些不那么“熟”的熟人而已。至于上下级之间，上对下可以不拘礼，下对上万不可如此，这是尽人皆知的常识和规矩。<br/>④【丙】在我看来，礼貌应该成为一个人的内在素质，是其内在素养的自然流露，不应因人的“生”与“熟”、“尊”与“卑”而有所改变：<u>对熟人是否礼貌能看出一个人礼貌的真假，对生人是否礼貌能看出一个人的教养；对上级是否礼貌能看出一个人的分寸，对下级是否礼貌能看出一个人的胸襟。</u><br/>⑤【丁】如此说来，无论“生”与“熟”，都应该以礼相待，对待熟人如此，对待生人亦如此。</div><div class="q-stem"><button type="button" id="btn-sol-q6" class="q-num-btn" onclick="toggleSol(6)" title="点击查看/隐藏解析">6.</button><span class="q-judge-badge"></span> 下列对选文中心论点的表述，最恰当的一项是（　　）</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(6, 'A')"><span class="opt-letter">A.</span><span>“熟不拘礼”是熟人之间的交往规范，生人之间则需要讲究客套。</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(6, 'B')"><span class="opt-letter">B.</span><span>国人对礼貌的认知存在误区，将“客套”“虚礼”与虚伪画等号。</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(6, 'C')"><span class="opt-letter">C.</span><span>礼貌是内在素养的体现，无论交往对象的亲疏尊卑，都应一视同仁以礼相待。</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(6, 'D')"><span class="opt-letter">D.</span><span>上下级之间的礼节差异，是“熟不拘礼”观念在阶层交往中的具体体现。</span></div></div><div id="sol-q6" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>文章先破“熟不拘礼”的偏颇观念，再于第④⑤段立论：礼貌应成为一个人的内在素养，无论亲疏尊卑，都应以礼相待。故选C。</div></div></div><div class="q-item" data-qnum="7"><div class="q-stem"><button type="button" id="btn-sol-q7" class="q-num-btn" onclick="toggleSol(7)" title="点击查看/隐藏解析">7.</button><span class="q-judge-badge"></span> 下面的句子是从原文中节选的，归还到文中，位置最合适的一项是（　　）<br/><u>这样的观念沉淀日久，逐渐成为一种下意识的习惯。因而我们不难从一个人对待另一个人的态度上看出两人的关系。</u></div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(7, 'A')"><span class="opt-letter">A.</span><span>【甲】</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(7, 'B')"><span class="opt-letter">B.</span><span>【乙】</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(7, 'C')"><span class="opt-letter">C.</span><span>【丙】</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(7, 'D')"><span class="opt-letter">D.</span><span>【丁】</span></div></div><div id="sol-q7" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>“这样的观念”指代第①段按“生”“熟”划分人际关系的观念，“从态度上看出两人的关系”直接引出第②段“如果是嘻嘻哈哈……准是熟人；如果彼此客客气气……肯定是生人”。故应置于【甲】处。故选A。</div></div></div><div class="q-item" data-qnum="8"><div class="q-stem"><button type="button" id="btn-sol-q8" class="q-num-btn" onclick="toggleSol(8)" title="点击查看/隐藏解析">8.</button><span class="q-judge-badge"></span> 下列对选文的综合分析，正确的一项是（　　）</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(8, 'A')"><span class="opt-letter">A.</span><span>第②段中“客套”“虚礼”加引号，是为了强调国人心中对礼貌的尊崇。</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(8, 'B')"><span class="opt-letter">B.</span><span>选文的议论对象只局限于朋友、亲人，并未涉及上下级这类特殊的人际交往。</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(8, 'C')"><span class="opt-letter">C.</span><span>第④段的画线部分以整齐的句式，拆解各维度的礼貌内涵，条理清晰，也增强了论述的气势。</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(8, 'D')"><span class="opt-letter">D.</span><span>选文“先破后立”进行论证，采用了“先总后分”的结构形式。</span></div></div><div id="sol-q8" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>A项引号表特定称谓与批判/否定；B项第③④段均涉及上下级；D项是层进式“破—立—结”，非“先总后分”；C项正确。故选C。</div></div></div><div class="sec-title">三、课内文言文阅读（9—11题）</div><div class="sec-intro">本大题共3小题，每小题3分，共9分。</div><div class="q-item" data-qnum="9"><div class="mat-box"><b>阅读《送东阳马生序》选段，完成9—11题。</b><br/>今诸生学于太学，县官日有廪稍之供，父母岁有裘葛之<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">遗</span>，无冻馁之患矣；坐大厦之下而诵诗书，无奔走之劳矣；有司业、博士为之师，未有问而不告、求而不得者也；凡所宜有之书，皆集于此，不必若<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">余</span>之手录，<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">假</span>诸人而后见也。其业有不精、德有不成者，非天质之卑，则心不若余之专耳，岂他人之过哉？<br/>东阳马生君则，在太学已二年，流辈甚称其贤。余朝京师，生以乡人子<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">谒</span>余，撰长书以为贽，辞甚畅达。与之论辨，言和而色夷。自谓少时用心于学甚劳，是可谓善学者矣。其将归见其亲也，余故道为学之难以告之。谓余勉乡人以学者，余之志也；诋我夸际遇之盛而骄乡人者，岂知予者哉？</div><div class="q-stem"><button type="button" id="btn-sol-q9" class="q-num-btn" onclick="toggleSol(9)" title="点击查看/隐藏解析">9.</button><span class="q-judge-badge"></span> 对下面句子中加点词语解释<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">不正确</span>的一项是（　　）</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(9, 'A')"><span class="opt-letter">A.</span><span>父母岁有裘葛之<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">遗</span>　　遗：遗留</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(9, 'B')"><span class="opt-letter">B.</span><span>不必若<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">余</span>之手录　　余：我</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(9, 'C')"><span class="opt-letter">C.</span><span><span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">假</span>诸人而后见　　假：借</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(9, 'D')"><span class="opt-letter">D.</span><span>生以乡人子<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">谒</span>余　　谒：拜见</span></div></div><div id="sol-q9" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>“裘葛之遗”中的“遗”读wèi，意为“给予、赠送”，非“遗留”。故选A。</div></div></div><div class="q-item" data-qnum="10"><div class="q-stem"><button type="button" id="btn-sol-q10" class="q-num-btn" onclick="toggleSol(10)" title="点击查看/隐藏解析">10.</button><span class="q-judge-badge"></span> 下面句中加点词为通假字的一项是（　　）</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(10, 'A')"><span class="opt-letter">A.</span><span>非天质之<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">卑</span></span></div><div class="mc-opt" data-opt="B" onclick="selectOption(10, 'B')"><span class="opt-letter">B.</span><span><span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">辞</span>甚畅达</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(10, 'C')"><span class="opt-letter">C.</span><span>与之论<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">辨</span></span></div><div class="mc-opt" data-opt="D" onclick="selectOption(10, 'D')"><span class="opt-letter">D.</span><span>言和而色<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">夷</span></span></div></div><div id="sol-q10" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>“论辨”中“辨”同“辩”，辩论。故选C。</div></div></div><div class="q-item" data-qnum="11"><div class="q-stem"><button type="button" id="btn-sol-q11" class="q-num-btn" onclick="toggleSol(11)" title="点击查看/隐藏解析">11.</button><span class="q-judge-badge"></span> 下面对文章的理解分析，不正确的一项是（　　）</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(11, 'A')"><span class="opt-letter">A.</span><span>作者从衣食、居住、师资、书籍等方面，强调太学生拥有优越的学习条件。</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(11, 'B')"><span class="opt-letter">B.</span><span>从“流辈甚称其贤”和“言和而色夷”两处可见马生口碑良好且谦逊有礼。</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(11, 'C')"><span class="opt-letter">C.</span><span>作者认为太学生们在生活俭朴和用心专注方面，普遍不如他当年所为。</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(11, 'D')"><span class="opt-letter">D.</span><span>作者在文末表明，劝勉同乡求学是本心所愿；不了解他的人，才会诋毁他。</span></div></div><div id="sol-q11" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>原文仅指出太学生中“其业有不精、德有不成者，非天质之卑，则心不若余之专耳”，并非指全体太学生“普遍不如”，也未批判他们在生活俭朴方面不如自己。故选C。</div></div></div><div class="sec-title">四、古诗文默写（12题）</div><div class="sec-intro">本大题共1小题，共6分。</div><div class="q-item q-open" data-qnum="12"><div class="q-stem"><button type="button" id="btn-sol-q12" class="q-num-btn" onclick="toggleSol(12)" title="点击查看/隐藏解析">12.</button><span class="q-judge-badge"></span> 请根据原文或提示，将下面古诗文语句补充完整。<br/>（1）生，亦我所欲也；义，亦我所欲也。二者不可得兼，_________。（《孟子·告子上》）<br/>（2）马作的卢飞快，_________。（辛弃疾《破阵子·为陈同甫赋壮词以寄之》）<br/>（3）俗子胸襟谁识我？_________。（秋瑾《满江红》）<br/>（4）_________，蜡炬成灰泪始干。（李商隐《无题》）<br/>（5）借助典故表达思想感情，是古代文人在诗词创作中惯常使用的手法。苏轼在《江城子·密州出猎》中就以“_________，_________”两句自比魏尚，表达了对重获重用、报效朝廷的渴望。</div><div class="ans-area" data-qnum="12" style="min-height:100px;"></div><div id="sol-q12" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：（1）舍生而取义者也<br/>（2）弓如霹雳弦惊<br/>（3）英雄末路当磨折<br/>（4）春蚕到死丝方尽<br/>（5）持节云中，何日遣冯唐</span></div><div class="sol-body"><strong>解析：</strong>（1）舍生而取义者也<br/>（2）弓如霹雳弦惊<br/>（3）英雄末路当磨折<br/>（4）春蚕到死丝方尽<br/>（5）持节云中，何日遣冯唐</div></div></div><div class="sec-title">五、课外文言文阅读（13—15题）</div><div class="sec-intro">本大题共3小题，共8分。</div><div class="q-item q-open" data-qnum="13"><div class="mat-box"><b>阅读下面文言文语段，完成13—15题。</b><br/>太祖微行至田舍，见一村翁，问其生庚。翁告之某年月日时，皆同上。太祖曰：“尔有子乎？”答曰：“否。”“有田产乎？”曰：“否。”“然则何以自给？”曰：“吾恃养蜂耳。”曰：“尔蜂几何？”曰：“十五桶。”太祖默念曰：“我有两京十三省，渠①有蜂十五桶。此年月日相合之符。”太祖又问曰：“尔于蜂，岁割蜜，凡几次？”翁曰：“春夏花多，蜂易采，蜜不难结，我逐月割之。秋以后花渐少，故菊花蜜不尽割，割十之三，留其七，听②蜂自啖为卒岁③计。我乃即春夏所割蜜易④钱帛米粟，量入为出，以糊其口；而蜂亦有余蜜，得不<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">馁</span>。明岁，又复酿蜜。我行年五十，而恃蜂以饱，盖若此。<u>他养蜂者不然，春夏割之，即秋亦尽割之，无余蜜，故蜂多死。</u>今年有蜜，明年无蜜，皆莫我若也。”太祖叹曰：“民犹蜂也，君人者不务⑤休养，竭泽取之⑥，民安得不贫以死？民死，而国无其民，税<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">安</span>从出？是亦不留余蜜之类也。蜂丈人之言，可以传矣，可为养民者法⑦矣。”（节选自《雪涛小说》，有删改）<br/><span style='font-size:9.8pt;color:#444;'>【注释】①渠：第三人称代词，他。②听：听任，任凭。③卒岁：度过一年，年终。④易：交换。⑤务：致力于，从事。⑥竭泽取之：排干池水捕鱼，比喻只图眼前利益，不作长远打算。⑦法：效法，学习。</span></div><div class="q-stem"><button type="button" id="btn-sol-q13" class="q-num-btn" onclick="toggleSol(13)" title="点击查看/隐藏解析">13.</button><span class="q-judge-badge"></span> 解释下列句中加点的词。<br/>①蜂亦有余蜜，得不<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">馁</span>　　馁：___________<br/>②税<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">安</span>从出　　安：___________</div><div class="ans-area" data-qnum="13" style="min-height:60px;"></div><div id="sol-q13" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：①饥饿　②哪里，从哪里</span></div><div class="sol-body"><strong>解析：</strong>①饥饿　②哪里，从哪里</div></div></div><div class="q-item q-open" data-qnum="14"><div class="q-stem"><button type="button" id="btn-sol-q14" class="q-num-btn" onclick="toggleSol(14)" title="点击查看/隐藏解析">14.</button><span class="q-judge-badge"></span> 将文中画线句子翻译成现代汉语。<br/>他养蜂者不然，春夏割之，即秋亦尽割之，无余蜜，故蜂多死。</div><div class="ans-area" data-qnum="14" style="min-height:70px;"></div><div id="sol-q14" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：其他养蜂的人不是这样，春夏割蜜，即使到了秋天也把蜜全部割完，没有剩余的蜜，所以蜜蜂大多饿死了。</span></div><div class="sol-body"><strong>解析：</strong>其他养蜂的人不是这样，春夏割蜜，即使到了秋天也把蜜全部割完，没有剩余的蜜，所以蜜蜂大多饿死了。</div></div></div><div class="q-item q-open" data-qnum="15"><div class="q-stem"><button type="button" id="btn-sol-q15" class="q-num-btn" onclick="toggleSol(15)" title="点击查看/隐藏解析">15.</button><span class="q-judge-badge"></span> 太祖此行的收获是什么？从文中可见他有怎样的特点？</div><div class="ans-area" data-qnum="15" style="min-height:90px;"></div><div id="sol-q15" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：收获：从村翁“留七成秋蜜供蜂越冬”的养蜂之道中，领悟出治国养民的深刻道理——君主应当让百姓休养生息、留有余地，不可竭泽而渔、过度盘剥。<br/>特点：体察民情（微服私访了解民间）；平易近人、虚心求教；善于思考、触类旁通（由养蜂联想到治国养民）；具有民本思想和长远眼光。</span></div><div class="sol-body"><strong>解析：</strong>收获：从村翁“留七成秋蜜供蜂越冬”的养蜂之道中，领悟出治国养民的深刻道理——君主应当让百姓休养生息、留有余地，不可竭泽而渔、过度盘剥。<br/>特点：体察民情（微服私访了解民间）；平易近人、虚心求教；善于思考、触类旁通（由养蜂联想到治国养民）；具有民本思想和长远眼光。</div></div></div><div class="sec-title">六、现代文阅读（二）（16—19题）</div><div class="sec-intro">本大题共4小题，共15分。</div><div class="q-item q-open" data-qnum="16"><div class="mat-box"><b>阅读下面的文章，完成16—19题。</b><br/><div style='text-align:center;font-weight:bold;'>豇豆熟了　明前茶</div>①春天的时候，小姜伟的爸爸在城里承包了一个快递点，妈妈要去帮忙。10岁的姜伟被留在乡村，与爷爷奶奶一同过。<br/>②妈妈心里明白，下一次归来，或许就是6月大忙季节了。瞧着儿子渴盼的眼神，妈妈觉得，应该给他留点蓬勃生长的希望，于是买了30棵豇豆苗，在出发前亲自带着孩子在房前屋后栽下。<br/>③<u>豇豆苗没过几天就站稳了，生机勃勃，藤蔓的小手像好奇的孩子，四处抓挠。</u><br/>④离开前的一个星期天，妈妈带着儿子去给所有的豇豆苗插架。钉好竹架，妈妈教姜伟如何引豇豆的藤蔓上架。她边示范边指导：“瞧，硬扳硬拗是不行的，要顺着它的长势，把它逆时针轻轻盘绕在竹架上。”<br/>⑤最后一根藤蔓也上了架，回过头去看，第一根藤蔓已经像科幻电影里的小怪物，瞬间向前伸展了近一寸。妈妈承诺说：“好好念书，好好帮衬奶奶，等到豇豆开花的时候。不，最多等到嫩豇豆长到一尺多长，妈妈就会回来陪你了。”<br/>⑥<u>豇豆开花了，淡紫、浅粉的蝶形小花，在翠绿的藤蔓间，像星星一样闪烁。</u>姜伟放学归来，总会蹲在架下，瞅着那些小花发呆。他盼着豇豆快点长，盼着妈妈快点回。<br/>⑦<u>不久，细细长长的豇豆垂了下来，像绿色的玉坠。</u>姜伟每天都会去看，记录着它们的生长。奶奶告诉他，豇豆要趁嫩摘，老了就不好吃了。他便学着奶奶的样子，小心翼翼地采摘，把嫩豇豆放进竹篮里。<br/>⑧等放学归来，团匾上的豇豆已被吹干水分，可以做豇豆泡菜了。<br/>⑨姜伟用自己的压岁钱买了若干大号玻璃密封罐。他煮沸了花椒盐水，耐心放凉。像美髯公的飘逸长髯一样的嫩豇豆们一层层紧密地盘绕着，被放进密封罐。接着，他将姜片、泡椒、蒜头与花椒盐水一并注入密封罐，又从爷爷那里讨得一小杯高度白酒，注入罐子里，增香防腐。姜伟用尽全力，盖紧了密封罐的盖子。<br/>⑩密封罐上都贴着白纸，姜伟以稚嫩的笔触画下采摘当天的天气与心情，并标注了日期。<br/>⑪日子一天天过去，豇豆一茬茬成熟，姜伟的密封罐也攒了6个。他每天都会去看那些罐子，想象着妈妈回来时品尝泡菜的样子。<br/>⑫6月，妈妈终于回来了。她放下行李，就直奔房前的豇豆架，看着挂满架的豇豆，又看着姜伟兴奋的模样，眼眶湿润了。<br/>⑬妈妈蹑手蹑脚地打开了最早泡进去的那一罐酸豇豆，尝了一根，她先是被酸出了泪水，接着，又被发酵的醇香惊住了。她久久回味着，鲜中带咸，酸中带涩，涩中又有回甘。这味道，是儿子的等待，是时光的沉淀，更是亲情的醇厚。<br/>⑭“妈妈，好吃吗？”姜伟紧张地问。<br/>⑮妈妈点点头，一把抱住姜伟，哽咽着说：“好吃，太好吃了！这是妈妈吃过的最好吃的酸豇豆。”<br/>⑯夕阳下，豇豆架的影子拉得很长，紧紧地依偎在一起，像他们母子俩。</div><div class="q-stem"><button type="button" id="btn-sol-q16" class="q-num-btn" onclick="toggleSol(16)" title="点击查看/隐藏解析">16.</button><span class="q-judge-badge"></span> 结合全文内容，梳理叙事线索。<br/>妈妈离家前，姜伟渴盼陪伴→豇豆苗生长时，姜伟①__________→豇豆成熟后，姜伟②____________→妈妈归来时，姜伟③____________</div><div class="ans-area" data-qnum="16" style="min-height:80px;"></div><div id="sol-q16" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：①悉心照料、期盼妈妈归来（蹲在架下发呆盼望）<br/>②小心采摘并精心制作6罐豇豆泡菜、记录天气与心情<br/>③兴奋迎接、紧张期待妈妈品尝酸豇豆（终获妈妈赞美与拥抱）</span></div><div class="sol-body"><strong>解析：</strong>①悉心照料、期盼妈妈归来（蹲在架下发呆盼望）<br/>②小心采摘并精心制作6罐豇豆泡菜、记录天气与心情<br/>③兴奋迎接、紧张期待妈妈品尝酸豇豆（终获妈妈赞美与拥抱）</div></div></div><div class="q-item q-open" data-qnum="17"><div class="q-stem"><button type="button" id="btn-sol-q17" class="q-num-btn" onclick="toggleSol(17)" title="点击查看/隐藏解析">17.</button><span class="q-judge-badge"></span> 文中对豇豆的描写多次使用比喻，结合画线句子内容，分析这样处理的精妙之处。</div><div class="ans-area" data-qnum="17" style="min-height:110px;"></div><div id="sol-q17" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：①第③段把豇豆藤蔓比作“好奇的孩子”，生动写出藤蔓生机勃勃、不断攀爬生长的活泼情态，呼应姜伟充满希望的童心；<br/>②第⑥段把淡紫、浅粉的豇豆花比作“闪烁的星星”，写出豇豆花的晶莹美丽，寄托着姜伟对妈妈归来的美好期盼；<br/>③第⑦段把细长的嫩豇豆比作“绿色的玉坠”，写出豇豆的鲜嫩饱满与珍贵，体现姜伟对豇豆的珍视；<br/>④三处比喻依次展现豇豆从发芽、开花到结果的生长过程，既富有童趣和诗意，又以豇豆的蓬勃成长暗衬母子间日益浓厚的思念与亲情。</span></div><div class="sol-body"><strong>解析：</strong>①第③段把豇豆藤蔓比作“好奇的孩子”，生动写出藤蔓生机勃勃、不断攀爬生长的活泼情态，呼应姜伟充满希望的童心；<br/>②第⑥段把淡紫、浅粉的豇豆花比作“闪烁的星星”，写出豇豆花的晶莹美丽，寄托着姜伟对妈妈归来的美好期盼；<br/>③第⑦段把细长的嫩豇豆比作“绿色的玉坠”，写出豇豆的鲜嫩饱满与珍贵，体现姜伟对豇豆的珍视；<br/>④三处比喻依次展现豇豆从发芽、开花到结果的生长过程，既富有童趣和诗意，又以豇豆的蓬勃成长暗衬母子间日益浓厚的思念与亲情。</div></div></div><div class="q-item q-open" data-qnum="18"><div class="q-stem"><button type="button" id="btn-sol-q18" class="q-num-btn" onclick="toggleSol(18)" title="点击查看/隐藏解析">18.</button><span class="q-judge-badge"></span> 文章第⑨段详细描写姜伟制作豇豆泡菜的过程，这一段在全文中有什么作用？</div><div class="ans-area" data-qnum="18" style="min-height:100px;"></div><div id="sol-q18" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：①内容上：通过买罐、煮盐水、盘绕豇豆、加佐料、盖紧盖子等一连串细致动作，表现10岁姜伟的懂事、细心、有耐心和对妈妈深沉的爱；<br/>②结构上：为下文妈妈归来品尝酸豇豆时被酸出泪水、感动哽咽的高潮情节做铺垫，使亲情的醇厚更具说服力。</span></div><div class="sol-body"><strong>解析：</strong>①内容上：通过买罐、煮盐水、盘绕豇豆、加佐料、盖紧盖子等一连串细致动作，表现10岁姜伟的懂事、细心、有耐心和对妈妈深沉的爱；<br/>②结构上：为下文妈妈归来品尝酸豇豆时被酸出泪水、感动哽咽的高潮情节做铺垫，使亲情的醇厚更具说服力。</div></div></div><div class="q-item q-open" data-qnum="19"><div class="q-stem"><button type="button" id="btn-sol-q19" class="q-num-btn" onclick="toggleSol(19)" title="点击查看/隐藏解析">19.</button><span class="q-judge-badge"></span> 文章以“豇豆熟了”为题，有何深意？</div><div class="ans-area" data-qnum="19" style="min-height:100px;"></div><div id="sol-q19" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：①表层含义：指妈妈临行前种下的豇豆经过生长、开花，终于成熟并被姜伟腌制成醇香的酸豇豆；<br/>②深层含义：既指母子约定重逢的时刻到来，象征母子间历经等待与时光沉淀的醇厚亲情；也象征10岁的姜伟在独自等待、照料豇豆、学习做泡菜的过程中变得独立、懂事，“成熟”长大。</span></div><div class="sol-body"><strong>解析：</strong>①表层含义：指妈妈临行前种下的豇豆经过生长、开花，终于成熟并被姜伟腌制成醇香的酸豇豆；<br/>②深层含义：既指母子约定重逢的时刻到来，象征母子间历经等待与时光沉淀的醇厚亲情；也象征10岁的姜伟在独自等待、照料豇豆、学习做泡菜的过程中变得独立、懂事，“成熟”长大。</div></div></div><div class="sec-title">七、综合性学习与名著阅读（20—23题）</div><div class="sec-intro">本大题共4小题，共15分。</div><div class="q-item q-open" data-qnum="20"><div class="mat-box"><b>走近中华老字号，我们好像在和慈祥的老人交谈，听他们的老故事，看他们的新作为。某班开展了主题为“老字号·新传奇”的综合性学习活动。同学们为活动搜集了以下四则材料，请按照要求完成20—21题。</b><br/><b>【材料一】</b>下面是中华老字号的标识，该标识由“标准图形”与“中华老字号”中英文文字<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">两个</span>部分组成。<div style="margin:6px 0;text-align:center;"><img src="data:image/png;base64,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" style="max-width:340px;height:auto;border-radius:3px;"/></div><b>【材料二】</b>天津杨柳青画社在设计、创作传统年画的同时，依托馆藏精品，开发出一批诸如内画壶、瓷瓶、琉璃挂件、丝巾等精致巧妙、富有创意的文创产品，赋予了杨柳青年画新生命，让年画以新的形式走入了寻常百姓家。<br/><b>【材料三】</b>2025年津药达仁堂通过继续完善药材研发、制造、营销等八大数字化应用场景建设，构建覆盖产品全周期的数字化体系，为老字号品牌注入了新的发展动力，续写了属于这个时代的本草传奇。<br/><b>【材料四】</b>2025年桂发祥以南楼桂发祥食品广场为依托，打造了天津首家“老字号”集合店，该店汇集了桂发祥十八街、狗不理、杨柳青年画等多家品牌，涵盖500余种特色产品，形成了“老字号”集群效应和联动效应。</div><div class="q-stem"><button type="button" id="btn-sol-q20" class="q-num-btn" onclick="toggleSol(20)" title="点击查看/隐藏解析">20.</button><span class="q-judge-badge"></span> 【材料一】中，“标准图形”借鉴了中国印章艺术的元素，创意精妙。请你谈谈对此创意的理解。</div><div class="ans-area" data-qnum="20" style="min-height:90px;"></div><div id="sol-q20" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：①印章是中国传统文化的重要符号，将其融入标识，彰显了“中华老字号”深厚的历史底蕴和鲜明的民族文化特色；<br/>②印章自古代表凭证、信誉与权威，寓意中华老字号品质过硬、诚信经营、历经时间检验、值得消费者信赖；<br/>③图形巧妙将“老字号”汉字与方正古朴的印章造型结合，简洁大方，辨识度高。</span></div><div class="sol-body"><strong>解析：</strong>①印章是中国传统文化的重要符号，将其融入标识，彰显了“中华老字号”深厚的历史底蕴和鲜明的民族文化特色；<br/>②印章自古代表凭证、信誉与权威，寓意中华老字号品质过硬、诚信经营、历经时间检验、值得消费者信赖；<br/>③图形巧妙将“老字号”汉字与方正古朴的印章造型结合，简洁大方，辨识度高。</div></div></div><div class="q-item q-open" data-qnum="21"><div class="q-stem"><button type="button" id="btn-sol-q21" class="q-num-btn" onclick="toggleSol(21)" title="点击查看/隐藏解析">21.</button><span class="q-judge-badge"></span> 请根据以上相关材料，概括天津的中华老字号创新发展的新举措。</div><div class="ans-area" data-qnum="21" style="min-height:90px;"></div><div id="sol-q21" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：①开发创意文创产品（如杨柳青画社推出内画壶、丝巾等），赋予传统工艺新生命；<br/>②推动数字化转型升级（如津药达仁堂构建产品全周期数字化体系），为品牌注入新动力；<br/>③打造“老字号”集合店（如桂发祥汇集多家品牌），形成集群效应和联动效应。</span></div><div class="sol-body"><strong>解析：</strong>①开发创意文创产品（如杨柳青画社推出内画壶、丝巾等），赋予传统工艺新生命；<br/>②推动数字化转型升级（如津药达仁堂构建产品全周期数字化体系），为品牌注入新动力；<br/>③打造“老字号”集合店（如桂发祥汇集多家品牌），形成集群效应和联动效应。</div></div></div><div class="q-item q-open" data-qnum="22"><div class="q-stem"><button type="button" id="btn-sol-q22" class="q-num-btn" onclick="toggleSol(22)" title="点击查看/隐藏解析">22.</button><span class="q-judge-badge"></span> 同学晓津整理的《水浒传》回目笔记，不慎被水沾湿，部分内容字迹模糊无法辨认了。请你根据自己的阅读积累，帮他在空缺处补写相应内容。<br/>第010回　朱贵水亭施号箭　林冲雪夜上（1）______<br/>第015回　（2）______押送金银担　吴用智取（3）______<br/>第038回　浔阳楼（4）______吟反诗　梁山泊戴宗传假言</div><div class="ans-area" data-qnum="22" style="min-height:70px;"></div><div id="sol-q22" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：（1）梁山　（2）杨志　（3）生辰纲　（4）宋江</span></div><div class="sol-body"><strong>解析：</strong>（1）梁山　（2）杨志　（3）生辰纲　（4）宋江</div></div></div><div class="q-item q-open" data-qnum="23"><div class="q-stem"><button type="button" id="btn-sol-q23" class="q-num-btn" onclick="toggleSol(23)" title="点击查看/隐藏解析">23.</button><span class="q-judge-badge"></span> 早期白话长篇小说，人物有类型化的倾向。《水浒传》作者在塑造梁山好汉形象时，非常注意他们之间的共性和个性，使其个个栩栩如生。请从以下人物中任选两个，结合小说情节，对其共性和个性的特点进行阐述。<br/>鲁智深　　李逵　　林冲　　武松</div><div class="ans-area" data-qnum="23" style="min-height:120px;"></div><div id="sol-q23" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：示例（任选两个，如鲁智深与李逵）：<br/>①共性：二人都嫉恶如仇、豪爽率真、武艺高强、重情重义且富有反抗精神。如鲁智深拳打镇关西、大闹野猪林；李逵江州劫法场救宋江、坚决反对招安。<br/>②个性差异：鲁智深粗中有细、顾全大局、爱憎分明且不伤无辜，如打死镇关西前先护送金氏父女离开、在野猪林暗中保护林冲；而李逵则更加鲁莽冲动、头脑简单、有时滥杀无辜，如江州劫法场时抡斧乱砍围观百姓，对宋江更是盲目愚忠。（若选林冲与武松：共性为武艺高强、曾为公职人员、均被逼反抗；个性差异为林冲前期隐忍软弱、委曲求全，直到风雪山神庙才彻底反抗，而武松刚烈果断、有仇必报，如斗杀西门庆、血溅鸳鸯楼。）</span></div><div class="sol-body"><strong>解析：</strong>示例（任选两个，如鲁智深与李逵）：<br/>①共性：二人都嫉恶如仇、豪爽率真、武艺高强、重情重义且富有反抗精神。如鲁智深拳打镇关西、大闹野猪林；李逵江州劫法场救宋江、坚决反对招安。<br/>②个性差异：鲁智深粗中有细、顾全大局、爱憎分明且不伤无辜，如打死镇关西前先护送金氏父女离开、在野猪林暗中保护林冲；而李逵则更加鲁莽冲动、头脑简单、有时滥杀无辜，如江州劫法场时抡斧乱砍围观百姓，对宋江更是盲目愚忠。（若选林冲与武松：共性为武艺高强、曾为公职人员、均被逼反抗；个性差异为林冲前期隐忍软弱、委曲求全，直到风雪山神庙才彻底反抗，而武松刚烈果断、有仇必报，如斗杀西门庆、血溅鸳鸯楼。）</div></div></div><div class="sec-title">八、写作（24题）</div><div class="sec-intro">本大题共1小题，共50分。</div><div class="q-item q-open" data-qnum="24"><div class="q-stem"><button type="button" id="btn-sol-q24" class="q-num-btn" onclick="toggleSol(24)" title="点击查看/隐藏解析">24.</button><span class="q-judge-badge"></span> 作文：<br/>作家毕淑敏在《精神的三间小屋》中写到：“非常世界，建立精神的栖息地，是智慧生灵的义务，每人都有如此的权利。我们可以不美丽，但我们健康。我们可以不伟大，但我们庄严。我们可以不完满，但我们努力。我们可以不永恒，但我们真诚。”在成长过程中，你一定也<span style="text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under;font-weight:600;">曾经、抑或正在</span>努力打造自己的精神小屋吧……<br/>请结合自己的生活体验，自拟题目，自选角度，写一篇文章。<br/>要求：（1）紧扣主题，内容具体充实；（2）有真情实感；（3）文体不限（诗歌、戏剧除外）；（4）不少于600字；（5）文中请回避与你相关的人名、校名、地名。</div><div class="ans-area" data-qnum="24" style="min-height:180px;"></div><div id="sol-q24" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：【审题立意与写作指导】<br/>1. 审题要点：紧扣“打造自己的精神小屋”，可写陪伴自己成长的热爱与兴趣（阅读、书法、音乐、运动）、珍视的情感与信念（亲情、友情、真诚、坚持），写出自己在面对挫折、焦虑或迷茫时，如何构建起内心的栖息地。<br/>2. 选材与结构：注意加点词“曾经、抑或正在”，强调亲身经历与持续成长的动态过程。可以通过具体事件展现“精神小屋”从简陋到丰盈、从动摇到坚固的变化。<br/>3. 拟题参考：《推开那扇名为热爱的窗》《我的精神栖息地》《在文字里筑一间小屋》。</span></div><div class="sol-body"><strong>解析：</strong>【审题立意与写作指导】<br/>1. 审题要点：紧扣“打造自己的精神小屋”，可写陪伴自己成长的热爱与兴趣（阅读、书法、音乐、运动）、珍视的情感与信念（亲情、友情、真诚、坚持），写出自己在面对挫折、焦虑或迷茫时，如何构建起内心的栖息地。<br/>2. 选材与结构：注意加点词“曾经、抑或正在”，强调亲身经历与持续成长的动态过程。可以通过具体事件展现“精神小屋”从简陋到丰盈、从动摇到坚固的变化。<br/>3. 拟题参考：《推开那扇名为热爱的窗》《我的精神栖息地》《在文字里筑一间小屋》。</div></div></div>
+</div>
+
+<script>
+(function() {
+  const MC_KEYS = {"1": "B", "2": "A", "3": "C", "4": "D", "5": "D", "6": "C", "7": "A", "8": "C", "9": "A", "10": "C", "11": "C"};
+  const userAnswers = {};
+  let allShown = false;
+  let graded = false;
+
+  function updateStatus() {
+    const statusEl = document.getElementById('ix-status');
+    const answered = Object.keys(userAnswers).length;
+    if (!graded) {
+      statusEl.className = 'ix-status';
+      statusEl.textContent = `选择题已作答：${answered} / 11 题`;
+    }
+  }
+
+  window.selectOption = function(qNum, letter) {
+    userAnswers[qNum] = letter;
+    const container = document.querySelector(`[data-qnum="${qNum}"]`);
+    if (!container) return;
+    container.querySelectorAll('.mc-opt').forEach(el => {
+      el.classList.remove('selected', 'correct', 'wrong');
+      const mk = el.querySelector('.opt-mark');
+      if (mk) mk.remove();
+      if (el.dataset.opt === letter) {
+        el.classList.add('selected');
+      }
+    });
+    if (graded) {
+      // Clear graded badge for this question until re-graded
+      const badge = container.querySelector('.q-judge-badge');
+      if (badge) { badge.className = 'q-judge-badge'; badge.textContent = ''; badge.parentElement.classList.remove('has-badge'); }
+      const panel = document.getElementById(`sol-q${qNum}`);
+      if (panel) panel.classList.remove('panel-wrong', 'panel-ok');
+    }
+    updateStatus();
+  };
+
+  window.toggleSol = function(qNum, forceState) {
+    const panel = document.getElementById(`sol-q${qNum}`);
+    const btn = document.getElementById(`btn-sol-q${qNum}`);
+    if (!panel) return;
+    const willOpen = (typeof forceState === 'boolean') ? forceState : !panel.classList.contains('open');
+    panel.classList.toggle('open', willOpen);
+    if (btn) btn.classList.toggle('open', willOpen);
+  };
+
+  window.gradeMC = function() {
+    graded = true;
+    let rightCount = 0;
+    let wrongCount = 0;
+    let missCount = 0;
+    let firstWrongEl = null;
+
+    for (let q = 1; q <= 12; q++) {
+      const correct = MC_KEYS[String(q)];
+      const chosen = userAnswers[q] || null;
+      const container = document.querySelector(`[data-qnum="${q}"]`);
+      const badge = container ? container.querySelector('.q-judge-badge') : null;
+      const panel = document.getElementById(`sol-q${q}`);
+
+      if (container) {
+        container.querySelectorAll('.mc-opt').forEach(el => {
+          el.classList.remove('selected', 'correct', 'wrong');
+          const oldMk = el.querySelector('.opt-mark');
+          if (oldMk) oldMk.remove();
+          const opt = el.dataset.opt;
+          if (opt === correct) {
+            el.classList.add('correct');
+            el.insertAdjacentHTML('beforeend', '<span class="opt-mark">✓</span>');
+          } else if (opt === chosen && chosen !== correct) {
+            el.classList.add('wrong');
+            el.insertAdjacentHTML('beforeend', '<span class="opt-mark">✗</span>');
+          }
+        });
+      }
+
+      if (chosen === correct) {
+        rightCount++;
+        if (badge) {
+          badge.className = 'q-judge-badge show-ok'; badge.parentElement.classList.add('has-badge');
+          badge.textContent = '✓ 正确 (+3分)';
+        }
+        if (panel) {
+          panel.classList.remove('panel-wrong');
+          panel.classList.add('panel-ok');
+          if (!allShown) toggleSol(q, false);
+        }
+      } else if (chosen === null) {
+        missCount++;
+        if (badge) {
+          badge.className = 'q-judge-badge show-miss'; badge.parentElement.classList.add('has-badge');
+          badge.textContent = `未作答 · 正确答案 ${correct}`;
+        }
+        if (panel) {
+          panel.classList.remove('panel-ok');
+          panel.classList.add('panel-wrong');
+          toggleSol(q, true);
+        }
+        if (!firstWrongEl && container) firstWrongEl = container;
+      } else {
+        wrongCount++;
+        if (badge) {
+          badge.className = 'q-judge-badge show-err'; badge.parentElement.classList.add('has-badge');
+          badge.textContent = `✗ 你选 ${chosen} · 正确答案 ${correct}`;
+        }
+        if (panel) {
+          panel.classList.remove('panel-ok');
+          panel.classList.add('panel-wrong');
+          toggleSol(q, true);
+        }
+        if (!firstWrongEl && container) firstWrongEl = container;
+      }
+    }
+
+    const score = rightCount * 3;
+    const statusEl = document.getElementById('ix-status');
+    statusEl.className = 'ix-status ' + (score >= 30 ? 'graded-good' : 'graded-mid');
+    statusEl.textContent = `选择题得分：${score} / 36 分（对 ${rightCount} · 错 ${wrongCount}${missCount ? ` · 未答 ${missCount}` : ''}）`;
+
+    if (firstWrongEl) {
+      firstWrongEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
+  window.toggleAllAnswers = function() {
+    allShown = !allShown;
+    const btn = document.getElementById('btn-toggle-all');
+    btn.classList.toggle('active', allShown);
+    btn.textContent = allShown ? '隐藏全部答案' : '显示全部答案';
+    for (let q = 1; q <= 25; q++) {
+      toggleSol(q, allShown);
+    }
+  };
+
+  window.resetAll = function() {
+    for (const k of Object.keys(userAnswers)) delete userAnswers[k];
+    graded = false;
+    allShown = false;
+    const btnAll = document.getElementById('btn-toggle-all');
+    btnAll.classList.remove('active');
+    btnAll.textContent = '显示全部答案';
+
+    document.querySelectorAll('.mc-opt').forEach(el => {
+      el.classList.remove('selected', 'correct', 'wrong');
+      const mk = el.querySelector('.opt-mark');
+      if (mk) mk.remove();
+    });
+    document.querySelectorAll('.q-judge-badge').forEach(b => {
+      b.className = 'q-judge-badge';
+      b.textContent = '';
+      b.parentElement.classList.remove('has-badge');
+    });
+    for (let q = 1; q <= 25; q++) {
+      const panel = document.getElementById(`sol-q${q}`);
+      if (panel) panel.classList.remove('panel-wrong', 'panel-ok');
+      toggleSol(q, false);
+    }
+    updateStatus();
+  };
+})();
+</script>
+<script>
+(function() {
+  const DATA_PREFIX = 'binhai_hw_v2::';
+  const PREF_KEY = 'binhai_hw_prefs_v2';
+
+  // Shared cross-question pen settings
+  const defaultPrefs = {
+    color: '#111827',
+    customColor: '#059669',
+    isCustomColor: false,
+    penType: 'ballpoint', // 'ballpoint' | 'fountain' | 'pencil' | 'highlighter' | 'eraser'
+    sizeTier: 'm',        // 's' | 'm' | 'l'
+    penOnly: true         // palm rejection ON by default
+  };
+  let prefs = Object.assign({}, defaultPrefs);
+  try {
+    const savedP = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
+    prefs = Object.assign(prefs, savedP);
+  } catch (_) {}
+
+  function savePrefs() {
+    try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (_) {}
+  }
+
+  let activePad = null;
+  const allPads = new Map(); // key -> padController
+
+  // Build single global floating dock (hidden until a pad is selected)
+  const dock = document.createElement('div');
+  dock.id = 'hw-floating-dock';
+  dock.setAttribute('role', 'toolbar');
+  dock.setAttribute('aria-label', '手写工具栏');
+  dock.innerHTML = `
+    <div class="hw-extra">
+      <div class="hw-swatch-group">
+        <button type="button" class="hw-sq" data-c="#111827" style="background:#111827" title="黑色"></button>
+        <button type="button" class="hw-sq" data-c="#1d4ed8" style="background:#1d4ed8" title="蓝色"></button>
+        <button type="button" class="hw-sq" data-c="#dc2626" style="background:#dc2626" title="红色"></button>
+        <label class="hw-picker-wrap" title="自定义颜色">
+          <span class="hw-picker-dot"></span>
+          <input type="color" id="hw-color-picker" value="${prefs.customColor}">
+        </label>
+      </div>
+      <span class="hw-sep"></span>
+      <div class="hw-tool-group">
+        <button type="button" class="hw-tool-btn" data-pen="ballpoint" title="中性笔（均匀清晰，适合公式与填空）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+          <span>中性笔</span>
+        </button>
+        <button type="button" class="hw-tool-btn" data-pen="fountain" title="钢笔（压感笔锋，自然书写）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          <span>钢笔</span>
+        </button>
+        <button type="button" class="hw-tool-btn" data-pen="pencil" title="铅笔（石墨质感，适合打草稿与批注）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>铅笔</span>
+        </button>
+        <button type="button" class="hw-tool-btn" data-pen="highlighter" title="荧光笔（半透明高亮标记）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+          <span>荧光笔</span>
+        </button>
+        <button type="button" class="hw-tool-btn" data-pen="eraser" title="橡皮擦（支持手写笔尾/双击切换）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+          <span>橡皮</span>
+        </button>
+      </div>
+      <span class="hw-sep"></span>
+      <div class="hw-tool-group">
+        <button type="button" class="hw-size-btn" data-sz="s" title="细"><span style="width:5px;height:5px"></span></button>
+        <button type="button" class="hw-size-btn" data-sz="m" title="中"><span style="width:8px;height:8px"></span></button>
+        <button type="button" class="hw-size-btn" data-sz="l" title="粗"><span style="width:12px;height:12px"></span></button>
+      </div>
+      <span class="hw-sep"></span>
+      <div class="hw-tool-group">
+        <button type="button" class="hw-act-btn" id="hw-btn-undo" title="撤销">撤销</button>
+        <button type="button" class="hw-act-btn" id="hw-btn-redo" title="重做">重做</button>
+        <button type="button" class="hw-act-btn" id="hw-btn-penonly" title="仅笔写模式：手写笔/鼠标书写，手指正常滚动页面（防误触）">仅笔写</button>
+      </div>
+      <span class="hw-sep"></span>
+    </div>
+    <div class="hw-tool-group">
+      <button type="button" class="hw-act-btn" id="hw-btn-grow" title="增加答题区高度">+加高</button>
+      <button type="button" class="hw-act-btn" id="hw-btn-clear" title="清空当前答题区">清空</button>
+      <button type="button" class="hw-more-btn" id="hw-btn-more" title="展开/收起笔具、颜色、橡皮与撤销设置"><span class="hw-more-dot" id="hw-more-dot"></span><span id="hw-more-txt">笔具 ▾</span></button>
+      <button type="button" class="hw-close-btn" id="hw-btn-close" title="收起工具栏">×</button>
+    </div>
+  `;
+  document.body.appendChild(dock);
+
+  const sqBtns = dock.querySelectorAll('.hw-sq');
+  const pickerWrap = dock.querySelector('.hw-picker-wrap');
+  const pickerDot = dock.querySelector('.hw-picker-dot');
+  const colorInput = dock.querySelector('#hw-color-picker');
+  const penBtns = dock.querySelectorAll('.hw-tool-btn');
+  const sizeBtns = dock.querySelectorAll('.hw-size-btn');
+  const undoBtn = dock.querySelector('#hw-btn-undo');
+  const redoBtn = dock.querySelector('#hw-btn-redo');
+  const clearBtn = dock.querySelector('#hw-btn-clear');
+  const growBtn = dock.querySelector('#hw-btn-grow');
+  const penOnlyBtn = dock.querySelector('#hw-btn-penonly');
+  const closeBtn = dock.querySelector('#hw-btn-close');
+  const moreBtn = dock.querySelector('#hw-btn-more');
+  const moreDot = dock.querySelector('#hw-more-dot');
+  const moreTxt = dock.querySelector('#hw-more-txt');
+  let dockExpanded = false;
+
+  function syncDockUI() {
+    sqBtns.forEach(b => {
+      b.classList.toggle('active', !prefs.isCustomColor && prefs.color.toLowerCase() === b.dataset.c.toLowerCase() && prefs.penType !== 'eraser');
+    });
+    pickerWrap.classList.toggle('active', prefs.isCustomColor && prefs.penType !== 'eraser');
+    pickerDot.style.background = prefs.customColor;
+    colorInput.value = prefs.customColor;
+
+    penBtns.forEach(b => b.classList.toggle('active', b.dataset.pen === prefs.penType));
+    sizeBtns.forEach(b => b.classList.toggle('active', b.dataset.sz === prefs.sizeTier));
+
+    penOnlyBtn.classList.toggle('active', prefs.penOnly);
+    penOnlyBtn.textContent = prefs.penOnly ? '仅笔写' : '触控+笔';
+    document.querySelectorAll('.hw-canvas').forEach(c => {
+      c.classList.toggle('touch-draw', !prefs.penOnly);
+    });
+
+    dock.classList.toggle('expanded', dockExpanded);
+    moreBtn.classList.toggle('active', dockExpanded);
+    moreDot.style.background = prefs.penType === 'eraser' ? '#f8fafc' : prefs.color;
+    moreTxt.textContent = dockExpanded ? '收起 ▴' : '笔具 ▾';
+    if (activePad) {
+      undoBtn.disabled = activePad.strokes.length === 0;
+      redoBtn.disabled = activePad.redoStack.length === 0;
+      clearBtn.disabled = activePad.strokes.length === 0;
+      growBtn.style.display = activePad.kind === 'ans' ? '' : 'none';
+    }
+  }
+
+  function positionDock() {
+    if (!activePad || !dock.classList.contains('visible')) return;
+    const rect = activePad.wrap.getBoundingClientRect();
+    const dockRect = dock.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    let top = rect.top - dockRect.height - 10;
+    if (top < 54) {
+      // If pad is near top of viewport, float cleanly below it or pinned at top-center
+      if (rect.bottom + dockRect.height + 14 < vh) {
+        top = rect.bottom + 8;
+      } else {
+        top = 56;
+      }
+    }
+    // Right-align to the active pad so it never overlaps the left "解：" label
+    let left = rect.right - dockRect.width;
+    left = Math.max(10, Math.min(vw - dockRect.width - 10, left));
+    dock.style.top = Math.round(top) + 'px';
+    dock.style.left = Math.round(left) + 'px';
+  }
+
+  function setActivePad(pad) {
+    if (activePad && activePad !== pad) {
+      activePad.wrap.classList.remove('hw-active');
+    }
+    activePad = pad;
+    if (pad) {
+      pad.wrap.classList.add('hw-active');
+      dock.classList.add('visible');
+      syncDockUI();
+      requestAnimationFrame(positionDock);
+    } else {
+      dockExpanded = false;
+      dock.classList.remove('visible', 'expanded');
+    }
+  }
+
+  // Dock event bindings
+  sqBtns.forEach(b => b.addEventListener('click', () => {
+    prefs.color = b.dataset.c;
+    prefs.isCustomColor = false;
+    if (prefs.penType === 'eraser') prefs.penType = 'ballpoint';
+    savePrefs();
+    syncDockUI();
+  }));
+
+  colorInput.addEventListener('input', () => {
+    prefs.customColor = colorInput.value;
+    prefs.color = colorInput.value;
+    prefs.isCustomColor = true;
+    if (prefs.penType === 'eraser') prefs.penType = 'ballpoint';
+    savePrefs();
+    syncDockUI();
+  });
+
+  penBtns.forEach(b => b.addEventListener('click', () => {
+    prefs.penType = b.dataset.pen;
+    savePrefs();
+    syncDockUI();
+  }));
+
+  sizeBtns.forEach(b => b.addEventListener('click', () => {
+    prefs.sizeTier = b.dataset.sz;
+    savePrefs();
+    syncDockUI();
+  }));
+
+  undoBtn.addEventListener('click', () => { if (activePad) { activePad.undo(); syncDockUI(); } });
+  redoBtn.addEventListener('click', () => { if (activePad) { activePad.redo(); syncDockUI(); } });
+  clearBtn.addEventListener('click', () => { if (activePad) { activePad.clear(); syncDockUI(); } });
+  growBtn.addEventListener('click', () => { if (activePad && activePad.kind === 'ans') { activePad.grow(); positionDock(); } });
+  penOnlyBtn.addEventListener('click', () => {
+    prefs.penOnly = !prefs.penOnly;
+    savePrefs();
+    syncDockUI();
+  });
+  moreBtn.addEventListener('click', () => {
+    dockExpanded = !dockExpanded;
+    syncDockUI();
+    requestAnimationFrame(positionDock);
+  });
+  closeBtn.addEventListener('click', () => { dockExpanded = false; setActivePad(null); });
+
+  // Click outside pads & dock hides floating dock
+  document.addEventListener('pointerdown', (e) => {
+    if (!activePad) return;
+    if (dock.contains(e.target)) return;
+    if (e.target.closest('.hw-wrap, .hw-blank-wrap')) return;
+    setActivePad(null);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activePad) setActivePad(null);
+  });
+  window.addEventListener('scroll', positionDock, { passive: true });
+  window.addEventListener('resize', positionDock, { passive: true });
+
+  // Stroke rendering engine supporting all 4 pen types + eraser
+  function getStrokeStyle(penType, sizeTier, pressure, isBlank) {
+    const mult = sizeTier === 's' ? 0.72 : (sizeTier === 'l' ? 1.48 : 1.0);
+    const blankScale = isBlank ? 0.84 : 1.0;
+    const p = (pressure && pressure > 0) ? pressure : 0.5;
+    if (penType === 'eraser') {
+      return { w: Math.round(16 * mult * 10) / 10, alpha: 1.0, eraser: true, cap: 'round' };
+    }
+    if (penType === 'highlighter') {
+      return { w: Math.round(13 * mult * blankScale * 10) / 10, alpha: 0.28, eraser: false, cap: 'square' };
+    }
+    if (penType === 'pencil') {
+      const w = (1.4 + p * 0.9) * mult * blankScale;
+      return { w: Math.round(w * 10) / 10, alpha: 0.68, eraser: false, cap: 'round' };
+    }
+    if (penType === 'fountain') {
+      const w = (0.95 + p * 2.5) * mult * blankScale;
+      return { w: Math.round(w * 10) / 10, alpha: 0.96, eraser: false, cap: 'round' };
+    }
+    // ballpoint (default)
+    const w = (1.65 + p * 0.65) * mult * blankScale;
+    return { w: Math.round(w * 10) / 10, alpha: 1.0, eraser: false, cap: 'round' };
+  }
+
+  function renderStroke(ctx, s) {
+    const pts = s.pts;
+    if (!pts || !pts.length) return;
+    ctx.save();
+    ctx.lineCap = s.cap || 'round';
+    ctx.lineJoin = 'round';
+    ctx.globalAlpha = s.a !== undefined ? s.a : 1.0;
+    if (s.eraser) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = 'rgba(0,0,0,1)';
+    } else {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = s.c || '#111827';
+    }
+    ctx.lineWidth = s.w || 2.0;
+
+    if (pts.length === 1) {
+      ctx.beginPath();
+      ctx.arc(pts[0][0], pts[0][1], ctx.lineWidth / 2, 0, Math.PI * 2);
+      ctx.fillStyle = s.eraser ? 'rgba(0,0,0,1)' : (s.c || '#111827');
+      ctx.fill();
+      ctx.restore();
+      return;
+    }
+
+    // For fountain pen with per-point pressure, draw variable-width segments; otherwise smooth quadratic Bezier
+    if (s.pen === 'fountain' && pts[0].length >= 3) {
+      for (let i = 1; i < pts.length; i++) {
+        const p0 = pts[i - 1], p1 = pts[i];
+        const segW = Math.max(0.8, (s.w || 2.0) * (0.55 + ((p0[2] + p1[2]) / 2) * 0.9));
+        ctx.beginPath();
+        ctx.lineWidth = segW;
+        ctx.moveTo(p0[0], p0[1]);
+        ctx.lineTo(p1[0], p1[1]);
+        ctx.stroke();
+      }
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length - 1; i++) {
+        const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+        const my = (pts[i][1] + pts[i + 1][1]) / 2;
+        ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+      }
+      const last = pts[pts.length - 1];
+      ctx.lineTo(last[0], last[1]);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function loadPadData(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return { h: 0, strokes: [] };
+      const parsed = JSON.parse(raw);
+      return { h: parsed.h || 0, strokes: parsed.strokes || [] };
+    } catch (_) {
+      return { h: 0, strokes: [] };
+    }
+  }
+
+  function savePadData(key, h, strokes) {
+    try {
+      if (!strokes.length && !h) localStorage.removeItem(key);
+      else localStorage.setItem(key, JSON.stringify({ h, strokes }));
+    } catch (_) {}
+  }
+
+  function buildPadKey(el, kind, subIdx) {
+    const qEl = el.closest('[data-qid], [data-qnum]');
+    const docId = (document.title || 'paper').replace(/\s+/g, '');
+    if (qEl) {
+      const qTag = qEl.dataset.qid || (docId + '::q' + qEl.dataset.qnum);
+      return DATA_PREFIX + qTag + '::' + kind + (subIdx > 0 ? '_' + subIdx : '');
+    }
+    return DATA_PREFIX + docId + '::' + kind + '_' + subIdx;
+  }
+
+  function attachPadController(wrap, key, kind, baseHeight, meta) {
+    const saved = loadPadData(key);
+    let padHeight = (kind === 'ans' && saved.h >= baseHeight) ? saved.h : baseHeight;
+    if (kind === 'ans') wrap.style.height = padHeight + 'px';
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'hw-canvas' + (prefs.penOnly ? '' : ' touch-draw');
+    wrap.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+
+    const pad = {
+      key, kind, wrap, canvas, meta,
+      strokes: saved.strokes || [],
+      redoStack: [],
+      resizeAndRedraw() {
+        const rect = wrap.getBoundingClientRect();
+        if (rect.width < 8) return;
+        const h = kind === 'ans' ? padHeight : rect.height;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, rect.width, h);
+        for (const s of pad.strokes) renderStroke(ctx, s);
+      },
+      undo() {
+        if (!pad.strokes.length) return;
+        pad.redoStack.push(pad.strokes.pop());
+        pad.resizeAndRedraw();
+        savePadData(key, padHeight > baseHeight ? padHeight : 0, pad.strokes);
+      },
+      redo() {
+        if (!pad.redoStack.length) return;
+        pad.strokes.push(pad.redoStack.pop());
+        pad.resizeAndRedraw();
+        savePadData(key, padHeight > baseHeight ? padHeight : 0, pad.strokes);
+      },
+      clear() {
+        if (!pad.strokes.length) return;
+        pad.redoStack = [];
+        pad.strokes = [];
+        pad.resizeAndRedraw();
+        savePadData(key, padHeight > baseHeight ? padHeight : 0, pad.strokes);
+      },
+      grow() {
+        padHeight += 112;
+        wrap.style.height = padHeight + 'px';
+        pad.resizeAndRedraw();
+        savePadData(key, padHeight, pad.strokes);
+      },
+      exportPngDataUrl() {
+        if (!pad.strokes.length) return null;
+        const rect = wrap.getBoundingClientRect();
+        const w = Math.max(120, Math.round(rect.width || 300));
+        const h = Math.max(40, Math.round(kind === 'ans' ? padHeight : (rect.height || 40)));
+        const tmp = document.createElement('canvas');
+        const scale = 2;
+        tmp.width = w * scale;
+        tmp.height = h * scale;
+        const tctx = tmp.getContext('2d');
+        tctx.scale(scale, scale);
+        tctx.fillStyle = '#ffffff';
+        tctx.fillRect(0, 0, w, h);
+        for (const s of pad.strokes) renderStroke(tctx, s);
+        return tmp.toDataURL('image/png');
+      }
+    };
+
+    allPads.set(key, pad);
+    requestAnimationFrame(() => pad.resizeAndRedraw());
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => pad.resizeAndRedraw()).observe(wrap);
+    }
+
+    let activePointerId = null;
+    let curStroke = null;
+
+    function shouldDraw(e) {
+      if (e.pointerType === 'pen' || e.pointerType === 'mouse') return true;
+      if (e.pointerType === 'touch') return !prefs.penOnly;
+      return true;
+    }
+
+    function getPos(e) {
+      const r = canvas.getBoundingClientRect();
+      const x = Math.round((e.clientX - r.left) * 10) / 10;
+      const y = Math.round((e.clientY - r.top) * 10) / 10;
+      const p = Math.round(((e.pressure && e.pressure > 0) ? e.pressure : 0.5) * 100) / 100;
+      return [x, y, p];
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      // Clicking/tapping always selects this pad and floats the dock!
+      setActivePad(pad);
+      if (!shouldDraw(e)) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      activePointerId = e.pointerId;
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+
+      const effectivePen = (e.button === 5) ? 'eraser' : prefs.penType;
+      const st = getStrokeStyle(effectivePen, prefs.sizeTier, e.pressure, kind === 'blank');
+      const pt = getPos(e);
+      curStroke = {
+        c: prefs.color,
+        pen: effectivePen,
+        w: st.w,
+        a: st.alpha,
+        cap: st.cap,
+        eraser: st.eraser,
+        pts: [pt]
+      };
+      renderStroke(ctx, curStroke);
+    }, { passive: false });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (activePointerId !== e.pointerId || !curStroke) return;
+      e.preventDefault();
+      const events = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : [e];
+      let added = false;
+      for (const ev of events) {
+        const pt = getPos(ev);
+        const prev = curStroke.pts[curStroke.pts.length - 1];
+        const dx = pt[0] - prev[0], dy = pt[1] - prev[1];
+        if (dx * dx + dy * dy >= 2.0) {
+          curStroke.pts.push(pt);
+          added = true;
+        }
+      }
+      if (!added) return;
+      const n = curStroke.pts.length;
+      if (n >= 2) {
+        ctx.save();
+        ctx.lineCap = curStroke.cap;
+        ctx.lineJoin = 'round';
+        ctx.globalAlpha = curStroke.a;
+        ctx.globalCompositeOperation = curStroke.eraser ? 'destination-out' : 'source-over';
+        ctx.strokeStyle = curStroke.eraser ? 'rgba(0,0,0,1)' : curStroke.c;
+        if (curStroke.pen === 'fountain') {
+          const p0 = curStroke.pts[n - 2], p1 = curStroke.pts[n - 1];
+          ctx.lineWidth = Math.max(0.8, curStroke.w * (0.55 + ((p0[2] + p1[2]) / 2) * 0.9));
+          ctx.beginPath();
+          ctx.moveTo(p0[0], p0[1]);
+          ctx.lineTo(p1[0], p1[1]);
+          ctx.stroke();
+        } else {
+          ctx.lineWidth = curStroke.w;
+          ctx.beginPath();
+          if (n === 2) {
+            ctx.moveTo(curStroke.pts[0][0], curStroke.pts[0][1]);
+            ctx.lineTo(curStroke.pts[1][0], curStroke.pts[1][1]);
+          } else {
+            const p0 = curStroke.pts[n - 3], p1 = curStroke.pts[n - 2], p2 = curStroke.pts[n - 1];
+            ctx.moveTo((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2);
+            ctx.quadraticCurveTo(p1[0], p1[1], (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }, { passive: false });
+
+    // iPadOS Safari Apple Pencil guard
+    canvas.addEventListener('touchstart', (e) => {
+      const t = e.touches && e.touches[0];
+      if (!prefs.penOnly || (t && t.touchType === 'stylus')) e.preventDefault();
+    }, { passive: false });
+    canvas.addEventListener('touchmove', (e) => {
+      const t = e.touches && e.touches[0];
+      if (!prefs.penOnly || (t && t.touchType === 'stylus')) e.preventDefault();
+    }, { passive: false });
+
+    function finishStroke(e) {
+      if (activePointerId !== e.pointerId || !curStroke) return;
+      pad.strokes.push(curStroke);
+      pad.redoStack = [];
+      curStroke = null;
+      activePointerId = null;
+      savePadData(key, padHeight > baseHeight ? padHeight : 0, pad.strokes);
+      syncDockUI();
+    }
+    canvas.addEventListener('pointerup', finishStroke);
+    canvas.addEventListener('pointercancel', finishStroke);
+
+    return pad;
+  }
+
+  // Initialize all 解答题 (.ans-area) and 填空题 (.blank / .blank-long) pads
+  window.initHandwritingPads = function(root) {
+    const scope = root || document;
+
+    // 1. 解答题 .ans-area
+    scope.querySelectorAll('.ans-area:not([data-hw-init="1"])').forEach((ansArea, idx) => {
+      ansArea.dataset.hwInit = '1';
+      const lineCount = ansArea.querySelectorAll('.ans-line').length;
+      const baseHeight = Math.max(112, (lineCount || 6) * 28);
+      const wrap = document.createElement('div');
+      wrap.className = 'hw-wrap';
+      const qEl = ansArea.closest('[data-qid], [data-qnum]');
+      const qnum = qEl ? (qEl.dataset.qid || ('Q' + qEl.dataset.qnum)) : ('ans' + idx);
+      const key = buildPadKey(ansArea, 'ans', 0);
+      ansArea.appendChild(wrap);
+      ansArea.classList.add('hw-ready');
+      attachPadController(wrap, key, 'ans', baseHeight, { qnum, kind: 'solve' });
+    });
+
+    // 2. 填空题与小题空格 (.blank, .blank-long inside questions or student-info)
+    const blankCounters = new Map();
+    scope.querySelectorAll('.blank:not([data-hw-init="1"]), .blank-long:not([data-hw-init="1"])').forEach((sp) => {
+      sp.dataset.hwInit = '1';
+      const qEl = sp.closest('[data-qid], [data-qnum]');
+      const scopeKey = qEl ? (qEl.dataset.qid || ('q' + qEl.dataset.qnum)) : 'hdr';
+      const subIdx = (blankCounters.get(scopeKey) || 0) + 1;
+      blankCounters.set(scopeKey, subIdx);
+
+      const isLong = sp.classList.contains('blank-long');
+      const wrap = document.createElement('span');
+      wrap.className = 'hw-blank-wrap' + (isLong ? ' hw-blank-long' : '');
+      if (sp.style.minWidth) wrap.style.minWidth = sp.style.minWidth;
+      sp.replaceWith(wrap);
+
+      const key = buildPadKey(wrap, 'blank', subIdx);
+      attachPadController(wrap, key, 'blank', 40, { qnum: scopeKey, subIdx, kind: 'blank' });
+    });
+  };
+
+  // AI Grading Export: packages all MC picks + crisp PNGs of all handwritten blanks & 解答题
+  window.exportForAIGrading = function() {
+    const payload = {
+      schema: 'tj_mock_math_ai_grading_v1',
+      title: document.title,
+      exported_at: new Date().toISOString(),
+      mc_selections: [],
+      handwritten_answers: []
+    };
+
+    // Collect MC selections from DOM
+    document.querySelectorAll('[data-qnum], [data-qid]').forEach(qEl => {
+      const sel = qEl.querySelector('.mc-opt.selected, .mc-opt.correct, .mc-opt.wrong');
+      const chosen = qEl.querySelector('.mc-opt.selected');
+      const qid = qEl.dataset.qid || ('Q' + qEl.dataset.qnum);
+      const hasOpts = qEl.querySelectorAll('.mc-opt').length > 0;
+      if (hasOpts) {
+        payload.mc_selections.push({
+          question: qid,
+          selected: chosen ? chosen.dataset.opt : null
+        });
+      }
+    });
+
+    // Collect all handwritten pads that have strokes
+    allPads.forEach((pad) => {
+      if (pad.strokes.length > 0 && document.body.contains(pad.wrap)) {
+        payload.handwritten_answers.push({
+          question: pad.meta.qnum,
+          kind: pad.meta.kind,
+          sub_index: pad.meta.subIdx || null,
+          stroke_count: pad.strokes.length,
+          image_png_data_url: pad.exportPngDataUrl()
+        });
+      }
+    });
+
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const safeTitle = (document.title || '答卷').replace(/[\\/:*?"<>|\s]+/g, '_');
+    a.href = url;
+    a.download = safeTitle + '_AI判分答卷.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  // Inject "导出AI判分包" button into existing top toolbar if present
+  function injectAIExportButton() {
+    const targetBar = document.querySelector('.ix-actions, .top-right');
+    if (targetBar && !document.getElementById('btn-ai-export')) {
+      const btn = document.createElement('button');
+      btn.id = 'btn-ai-export';
+      btn.type = 'button';
+      btn.className = targetBar.classList.contains('ix-actions') ? 'ix-btn' : 'timer-pill';
+      btn.textContent = '导出AI判分包';
+      btn.title = '导出含所有选择题作答与手写笔迹高清PNG的结构化JSON，方便交给AI整卷判分；也可直接点击“打印/存为PDF”导出含手写笔迹的整卷PDF';
+      btn.addEventListener('click', window.exportForAIGrading);
+      targetBar.prepend(btn);
+    }
+  }
+
+  function boot() {
+    window.initHandwritingPads(document);
+    injectAIExportButton();
+    syncDockUI();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+  const mo = new MutationObserver(() => {
+    if (document.querySelector('.ans-area:not([data-hw-init="1"]), .blank:not([data-hw-init="1"]), .blank-long:not([data-hw-init="1"])')) {
+      window.initHandwritingPads(document);
+    }
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+</body>
+</html>

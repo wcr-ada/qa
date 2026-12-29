@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>2023-2024学年天津和平区·九上期末·语文·试卷</title>
+<style>
+
+@page {
+  size: A4 portrait;
+  margin: 15mm 15mm 18mm 15mm;
+  @bottom-left {
+    content: "2023-2024学年天津和平区·九上期末·语文试卷";
+    font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+    font-size: 9pt;
+    color: #475569;
+    border-top: 0.6pt solid #cbd5e1;
+    padding-top: 4pt;
+    margin-bottom: 5mm;
+  }
+  @bottom-center {
+    content: "";
+    border-top: 0.6pt solid #cbd5e1;
+    padding-top: 4pt;
+    margin-bottom: 5mm;
+  }
+  @bottom-right {
+    content: "第 " counter(page) " 页 / 共 " counter(pages) " 页";
+    font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+    font-size: 9pt;
+    font-weight: 600;
+    color: #334155;
+    border-top: 0.6pt solid #cbd5e1;
+    padding-top: 4pt;
+    margin-bottom: 5mm;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  background: #f1f5f9;
+  color: #111827;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: 11.5pt;
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+}
+.ix-toolbar {
+  position: sticky; top: 0; z-index: 900;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 10px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.ix-brand { font-weight: 700; font-size: 14px; color: #0f172a; }
+.ix-status { font-size: 13px; color: #334155; background: #f8fafc; padding: 4px 10px; border-radius: 6px; border: 1px solid #e2e8f0; }
+.ix-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.ix-btn {
+  padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1;
+  background: #fff; color: #0f172a; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.ix-btn:hover { background: #f1f5f9; }
+.ix-btn-primary { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.ix-btn-primary:hover { background: #1e40af; }
+
+.paper-sheet {
+  max-width: 820px;
+  margin: 20px auto 40px auto;
+  background: #fff;
+  padding: 36px 46px 48px 46px;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+  border-radius: 4px;
+}
+.exam-header { text-align: center; margin-bottom: 14px; border-bottom: 1.5px solid #111827; padding-bottom: 10px; }
+.exam-title { font-size: 16.5pt; font-weight: 700; letter-spacing: 0.6px; margin-bottom: 4px; }
+.exam-meta { font-size: 10pt; color: #374151; margin-bottom: 8px; }
+.student-info {
+  display: flex; justify-content: center; gap: 22px; font-size: 10.5pt; margin-top: 6px;
+}
+.student-info span { display: inline-block; min-width: 72px; border-bottom: 1px solid #374151; }
+
+.part-banner {
+  text-align: center;
+  font-size: 13pt;
+  font-weight: 700;
+  margin: 18px 0 8px 0;
+  padding: 4px 0;
+  border-top: 1px solid #94a3b8;
+  border-bottom: 1px solid #94a3b8;
+  background: #f8fafc;
+  page-break-after: avoid;
+}
+.sec-title {
+  font-size: 12pt;
+  font-weight: 700;
+  margin: 16px 0 8px 0;
+  color: #111827;
+  page-break-after: avoid;
+}
+.sec-intro {
+  font-size: 10.5pt;
+  color: #374151;
+  margin: 0 0 8px 0;
+}
+.mat-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 3.5px solid #334155;
+  border-radius: 4px;
+  padding: 10px 14px;
+  margin: 10px 0 10px 0;
+  font-size: 11pt;
+  line-height: 1.52;
+}
+.mat-box p { margin: 0 0 6px 0; text-indent: 2em; }
+.mat-box p:last-child { margin-bottom: 0; }
+.mat-box .mat-title { font-weight: 700; text-indent: 0; margin-bottom: 6px; color: #0f172a; }
+.mat-box table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 10.2pt; }
+.mat-box th, .mat-box td { border: 1px solid #94a3b8; padding: 5px 8px; text-align: left; vertical-align: top; }
+.mat-box th { background: #e2e8f0; font-weight: 700; text-align: center; }
+
+.q-item {
+  margin: 0 0 10px 0;
+  padding: 2px 0;
+  border-bottom: none;
+}
+.q-item.q-open {
+  page-break-inside: auto;
+}
+.q-stem { margin-bottom: 4px; text-align: justify; }
+.q-stem p { margin: 3px 0; }
+.q-stem table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 10.2pt; }
+.q-stem th, .q-stem td { border: 1px solid #94a3b8; padding: 4px 8px; }
+.q-stem th { background: #f1f5f9; font-weight: 700; }
+
+.q-num-btn {
+  display: inline;
+  background: transparent;
+  border: none;
+  border-bottom: none;
+  text-decoration: none;
+  padding: 0 3px 0 0;
+  margin: 0;
+  font: inherit;
+  font-weight: 700;
+  color: #111827;
+  cursor: pointer;
+  border-radius: 3px;
+}
+.q-num-btn:hover {
+  background: #e0edff;
+  color: #1d4ed8;
+}
+.q-judge-badge {
+  display: inline-block; margin-left: 4px; font-size: 10pt; font-weight: 700;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+.q-judge-badge.ok { color: #16a34a; }
+.q-judge-badge.bad { color: #dc2626; }
+
+.q-flex {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+}
+.q-left { flex: 1; min-width: 0; }
+.q-right { flex: 0 0 auto; text-align: center; }
+.q-right svg.geo-svg, .q-right img { max-width: none; display: block; }
+.q-fig-below { margin: 6px 0 6px 14px; text-align: center; }
+.q-fig-below img { max-width: 96%; height: auto; border: 0.5px solid #e2e8f0; }
+
+.opts {
+  display: grid;
+  gap: 3px 16px;
+  margin: 4px 0 2px 16px;
+}
+.opts-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.opts-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.opts-1 { grid-template-columns: 1fr; }
+.mc-opt {
+  display: flex; align-items: baseline; gap: 4px;
+  padding: 2px 6px; border-radius: 4px; cursor: pointer; border: 1px solid transparent;
+}
+.mc-opt:hover { background: #f1f5f9; }
+.mc-opt.selected { background: #eff6ff; border-color: #3b82f6; color: #1e3a8a; font-weight: 600; }
+.mc-opt.correct { background: #f0fdf4; border-color: #22c55e; color: #166534; }
+.mc-opt.wrong { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+.opt-letter { font-weight: 600; flex-shrink: 0; }
+
+.blank {
+  display: inline-block; min-width: 68px; border-bottom: 1.1px solid #111827;
+  margin: 0 4px; height: 1.05em; vertical-align: -2px;
+}
+.blank-long {
+  display: inline-block; min-width: 140px; border-bottom: 1.1px solid #111827;
+  margin: 0 4px; height: 1.05em; vertical-align: -2px;
+}
+.ans-area {
+  margin: 6px 0 8px 0;
+  min-height: 110px;
+  position: relative;
+  border-bottom: 0.5px dashed #e2e8f0;
+  page-break-inside: avoid;
+}
+.essay-lines {
+  margin: 8px 0;
+  min-height: 360px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, #cbd5e1 27px, #cbd5e1 28px);
+}
+.sol-panel {
+  display: none;
+  margin: 6px 0 10px 0;
+  padding: 9px 13px;
+  background: #f8fafc;
+  border-left: 3px solid #2563eb;
+  border-radius: 0 6px 6px 0;
+  font-size: 10.5pt;
+  line-height: 1.5;
+}
+.sol-panel.open { display: block; }
+.sol-ans-row { margin-bottom: 5px; }
+.sol-ans-pill {
+  display: inline-block;
+  background: #eef4ff;
+  color: #1a365d;
+  border: 1px solid #bfdbfe;
+  padding: 2px 9px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 10.2pt;
+}
+.sol-body { color: #1e293b; }
+.sol-body p { margin: 3px 0; }
+svg.tex-svg { display: inline-block; overflow: visible; }
+
+@media print {
+  body { background: #fff; font-size: 11.2pt; line-height: 1.46; }
+  .ix-toolbar, .hw-dock { display: none !important; }
+  .paper-sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+  .sol-panel { display: none !important; }
+  .ans-area { border-bottom: none; }
+  .mc-opt { border-color: transparent !important; background: transparent !important; color: #111827 !important; }
+  .mc-opt.selected { border: 1.2px solid #1d4ed8 !important; background: #eff6ff !important; }
+  .mat-box { background: #fafafa; }
+}
+
+
+</style>
+</head>
+<body>
+<div class="ix-toolbar">
+  <div class="ix-brand">2023-2024 天津和平区 · 九上期末 · 语文（交互版）</div>
+  <div id="ix-status" class="ix-status">选择题已作答：0 / 11 题</div>
+  <div class="ix-actions">
+    <button type="button" class="ix-btn ix-btn-primary" onclick="gradeMC()">一键判卷</button>
+    <button type="button" id="btn-toggle-all" class="ix-btn" onclick="toggleAllSol()">展开全部解析</button>
+    <button type="button" class="ix-btn" onclick="resetPaper()">重置</button>
+    <button type="button" class="ix-btn" onclick="window.print()">打印 / 存为 PDF</button>
+  </div>
+</div>
+
+<div class="paper-sheet">
+  <div class="exam-header">
+    <div class="exam-title">2023-2024学年天津市和平区九年级上学期期末语文试题</div>
+    <div class="exam-meta">和平区2023-2024学年九年级上学期期末统考语文原卷（满分120分，用时120分钟）（点击题号可展开/收起参考答案与解析）</div>
+    <div class="student-info">
+      <div>班级：<span></span></div>
+      <div>姓名：<span></span></div>
+      <div>考号：<span></span></div>
+      <div>成绩：<span></span></div>
+    </div>
+  </div>
+  <div class="sec-title">一、积累运用</div><div class="sec-intro">第1～5题，每题2～3分</div><div class="q-item" data-qnum="1"><div class="q-stem"><button type="button" id="btn-sol-q1" class="q-num-btn" onclick="toggleSol(1)" title="点击查看/隐藏解析">1.</button><span class="q-judge-badge"></span> 下列词语中加点字注音，完全正确的一项是（　　）</div><div class="opts opts-1"><div class="mc-opt" data-opt="A" onclick="selectOption(1, 'A')"><span class="opt-letter">A.</span><span>拮<u>据</u>（jù）　<u>豢</u>养（huàn）　阔<u>绰</u>（chuò）　根深<u>蒂</u>固（dì）</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(1, 'B')"><span class="opt-letter">B.</span><span><u>冠</u>冕（guān）　拜<u>谒</u>（yè）　褴<u>褛</u>（lǔ）　茅<u>塞</u>顿开（sè）</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(1, 'C')"><span class="opt-letter">C.</span><span>桑<u>梓</u>（zǐ）　宽<u>宥</u>（yòu）　<u>汲</u>取（jí）　<u>锲</u>而不舍（qì）</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(1, 'D')"><span class="opt-letter">D.</span><span>恣<u>睢</u>（suī）　<u>纶</u>巾（guān）　<u>诓</u>骗（kuāng）　不<u>省</u>人事（xǐng）</span></div></div><div id="sol-q1" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：D</span></div><div class="sol-body"><strong>解析：</strong>A项“拮据”的“据”应读 jū；B项“褴褛”的“褛”应读 lǚ；C项“锲而不舍”的“锲”应读 qiè；D项加点字注音全部正确。</div></div></div><div class="q-item" data-qnum="2"><div class="q-stem"><button type="button" id="btn-sol-q2" class="q-num-btn" onclick="toggleSol(2)" title="点击查看/隐藏解析">2.</button><span class="q-judge-badge"></span> 【词语擂台】下面是一位同学的毕业感言，填入横线处的词语，最符合语境的一项是（　　）<br>栀子花开，骊歌唱响，回想往事，感慨万千。三年前我来学校时心无半点<u>　①　</u>，担心遇到严厉苛责的老师，担心处理不好同学关系。后来的生活证明我的担心是多余的。我们三年<u>　②　</u>的青春生活，都有老师的精心呵护。毕业来临之际，班主任鼓励我们：“<u>　③　</u>，最后一段路，咱们鼓足劲头往前冲！”师恩如海，浩瀚无边。老师<u>　④　</u>的关怀将永远铭刻我们心中。</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(2, 'A')"><span class="opt-letter">A.</span><span>①着落　②五彩斑斓　③行百里者半九十　④无微不至</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(2, 'B')"><span class="opt-letter">B.</span><span>①着陆　②美轮美奂　③一失足成千古恨　④无所不为</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(2, 'C')"><span class="opt-letter">C.</span><span>①着落　②美轮美奂　③行百里者半九十　④无所不为</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(2, 'D')"><span class="opt-letter">D.</span><span>①着陆　②五彩斑斓　③一失足成千古恨　④无微不至</span></div></div><div id="sol-q2" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>①“着落”指依靠、归宿，“着陆”指飞机等降落地面，选“着落”；②“五彩斑斓”形容生活丰富多彩，“美轮美奂”多形容房屋高大华丽，选“五彩斑斓”；③“行百里者半九十”鼓励在最后冲刺阶段坚持到底，契合“最后一段路”；④“无微不至”形容关怀周到细致，“无所不为”为贬义词。故选A。</div></div></div><div class="q-item" data-qnum="3"><div class="q-stem"><button type="button" id="btn-sol-q3" class="q-num-btn" onclick="toggleSol(3)" title="点击查看/隐藏解析">3.</button><span class="q-judge-badge"></span> 下面一段话有语病的一句是（　　）<br>①《金刚川》是纪念中国人民志愿军抗美援朝出国作战70周年的影片。②影片讲述了发生在抗美援朝战争中一段鲜为人知的历史往事。③电影为观众真实再现了当年金城战役前，大部队过桥通过金刚川。④故事采取多视角叙述的方式，分别从士兵、对手、高炮班和桥本身四个角度去展现这一场战斗。</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(3, 'A')"><span class="opt-letter">A.</span><span>第①句</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(3, 'B')"><span class="opt-letter">B.</span><span>第②句</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(3, 'C')"><span class="opt-letter">C.</span><span>第③句</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(3, 'D')"><span class="opt-letter">D.</span><span>第④句</span></div></div><div id="sol-q3" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>第③句成分残缺，谓语动词“再现了”缺少宾语中心语，应在句末加上“的场景（或：画面、过程）”。</div></div></div><div class="q-item" data-qnum="4"><div class="q-stem"><button type="button" id="btn-sol-q4" class="q-num-btn" onclick="toggleSol(4)" title="点击查看/隐藏解析">4.</button><span class="q-judge-badge"></span> 依次填入下面一段文字方框内的标点符号，最恰当的一项是（　　）<br>近日，专家讲解□唐诗三百首□的短视频风靡网络。□抖音唐诗三百首□抖音号发布的74条视频，短短两个月播放量就突破4000万，点赞量高达58万。当经典古诗词与短视频相遇，便产生了奇妙的化学反应□晦涩的古诗词跨越千年，以轻盈姿态走近万千民众，获得接纳认可，甚至成为网红。</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(4, 'A')"><span class="opt-letter">A.</span><span>《 》　《 》　：</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(4, 'B')"><span class="opt-letter">B.</span><span>《 》　“ ”　——</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(4, 'C')"><span class="opt-letter">C.</span><span>“ ”　《 》　——</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(4, 'D')"><span class="opt-letter">D.</span><span>“ ”　“ ”　：</span></div></div><div id="sol-q4" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：B</span></div><div class="sol-body"><strong>解析：</strong>第一处“唐诗三百首”是书籍名称，用书名号《 》；第二处“抖音唐诗三百首”是抖音账号名称（特定称谓），用引号“ ”；第三处后文是对“奇妙的化学反应”的具体解释说明，用破折号“——”。故选B。</div></div></div><div class="q-item" data-qnum="5"><div class="q-stem"><button type="button" id="btn-sol-q5" class="q-num-btn" onclick="toggleSol(5)" title="点击查看/隐藏解析">5.</button><span class="q-judge-badge"></span> 对这首词的理解与分析，<u>不恰当</u>的一项是（　　）<div class='mat-box' style='margin:6px 0;'><div style='text-align:center;font-weight:700;'>南乡子·登京口北固亭有怀</div><div style='text-align:center;font-size:10pt;color:#555;'>辛弃疾</div><p style='text-align:center;'>何处望神州？满眼风光北固楼。千古兴亡多少事？悠悠。不尽长江滚滚流。<br>年少万兜鍪，坐断东南战未休。天下英雄谁敌手？曹刘。生子当如孙仲谋。</p></div></div><div class="opts opts-1"><div class="mc-opt" data-opt="A" onclick="selectOption(5, 'A')"><span class="opt-letter">A.</span><span>这是一首登高感怀之作。诗人登楼远眺却望不见中原；只有南北的交战，列朝的兴亡正如滔滔江水，囊括时空，气势恢宏。</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(5, 'B')"><span class="opt-letter">B.</span><span>京口曾是东吴建都之地，诗人由此展开联想。“万兜鍪”言孙权军容之盛，“坐断”言其功业之大，“战未休”赞其斗志之旺。</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(5, 'C')"><span class="opt-letter">C.</span><span>这首词属小令，却吟咏重大的题材，气势壮阔，古今少见。全词层次分明。整篇三问三答，自相呼应，创前所未有的意境。</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(5, 'D')"><span class="opt-letter">D.</span><span>这首词风格豪放雄壮。词的下片诗人豪迈地宣称，只有曹操和刘备可以和自己匹敌，并希望后代能像孙权一样建立功业。</span></div></div><div id="sol-q5" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：D</span></div><div class="sol-body"><strong>解析：</strong>下片“天下英雄谁敌手？曹刘”是赞颂年轻有为的东吴霸主孙权，说天下英雄中只有曹操和刘备能与孙权匹敌，并非说可以与“自己”匹敌，且“生子当如孙仲谋”是借曹操之口赞扬孙权并讽刺南宋朝廷苟安无能。故选D。</div></div></div><div class="sec-title">二、现代文阅读（一）</div><div class="sec-intro">阅读《“一生择一事”足矣》，完成第6～8题</div><div class="q-item" data-qnum="6"><div class="mat-box">
+<div style="text-align:center;font-weight:700;margin-bottom:6px;">“一生择一事”足矣</div>
+<p>①今年4月，《白鹿原》作者陈忠实的去世，引发了全社会对这位秉持“一生择一事”严肃创作态度的作家的追忆。他的创作生涯长达50余年，一生只为文学而努力。为写这部小说，他打了无数遍腹稿，阅读了大量经典名著和非文学书籍；而整个创作过程，又花了陈忠实整整6年时间。他把全部时间都花在了写作这一件事情上，《白鹿原》几乎耗尽了陈忠实的全部气力，却也最终让他抵达了自己的人生之巅。在多元化的快速发展的社会中，青年人应该像陈忠实一样，“一生择一事”，即一生坚持做好一件事。</p>
+<p>②诚然，青年人寻求个性独立、个人价值的实现，这些都无可厚非。然而，那些“一生择一事”，把个人的选择与国家的需求相呼应的成功者，也为我们提供了另一种解读时代精神的视角。</p>
+<p>③前段时间，电视上报道了一则新闻，中国传媒大学教授车洪才36年编250万字《普什图语汉语词典》。普什图语是阿富汗的官方语言之一，我国掌握这门语言的不到百人。编纂这本字典，最初是完成国家培养非通用语种人才的任务。后来有关部门把这件事都忘记了，车教授却在没有一分钱稿费的情况下自己垫钱坚持把字典编完。如今，《普什图语汉语词典》在我国对外开放和“一带一路”建设中发挥着越来越重要的作用。车洪才用自己的坚守实现了年轻时的自勉：奋少壮之勇力，攫智库之珍奇，建丰伟之功，立不灭之绩，完终身之夙愿，尽人世之大义。</p>
+<p>④任正非和华为公司，是另一个“一生择一事”成就的传奇。当问及任正非成功的秘诀是什么，他的回答是：“坚持只做一件事”，不炒股、不做房地产、不上市，28年坚定不移只对准通信领域这个“城墙口”冲锋。</p>
+<p>⑤世易时移，青年群体始终是推动国家创新和进步，保持国家竞争力的重要力量。虽然今天的青年不同以往，个性更加独立、思想更趋多元，然而，不管世事如何变迁，“一生择一事”应当是每个时代青年人的永恒功课。不管人生目标多么宏大，理想多么高远，只有秉持一生坚持做好一件事这个基本信仰，才可能成为具有新认识、新观念和新作为的“新青年”。</p>
+<p>⑥正可谓“不能胜寸心，安能胜苍穹”。陈忠实的“一生一部作品”、车洪才教授的“一生一本词典”、任正非的“一生攻陷一道‘城墙口’”，他们的成功，正是充满理想，并为之倾尽全力不懈奋斗的结果。这种“一生择一事”的坚守，无论成功与否，都会让我们拥有因奋斗而充实无悔的人生。</p>
+<div style="text-align:right;font-size:10pt;color:#555;">（选自《人民日报》，有删改）</div>
+</div><div class="q-stem"><button type="button" id="btn-sol-q6" class="q-num-btn" onclick="toggleSol(6)" title="点击查看/隐藏解析">6.</button><span class="q-judge-badge"></span> 下列作为本文观点最恰当的一项是（　　）</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(6, 'A')"><span class="opt-letter">A.</span><span>一生坚持做好一件事。</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(6, 'B')"><span class="opt-letter">B.</span><span>个人的选择应该要与国家的需求相呼应。</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(6, 'C')"><span class="opt-letter">C.</span><span>青年人要寻求个性独立、个人价值的实现。</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(6, 'D')"><span class="opt-letter">D.</span><span>奋斗才会得到充实无悔的人生。</span></div></div><div id="sol-q6" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>文章标题“‘一生择一事’足矣”及第①段结尾“青年人应该像陈忠实一样，‘一生择一事’，即一生坚持做好一件事”明确亮出中心论点。故选A。</div></div></div><div class="q-item" data-qnum="7"><div class="q-stem"><button type="button" id="btn-sol-q7" class="q-num-btn" onclick="toggleSol(7)" title="点击查看/隐藏解析">7.</button><span class="q-judge-badge"></span> 对文章的理解分析有误的一项是（　　）</div><div class="opts opts-1"><div class="mc-opt" data-opt="A" onclick="selectOption(7, 'A')"><span class="opt-letter">A.</span><span>文章的第①段用陈忠实的事例能激发读者阅读兴趣，并引出本文的中心论点。</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(7, 'B')"><span class="opt-letter">B.</span><span>文章主要运用了举例论证和道理论证的论证方法来论证中心论点。</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(7, 'C')"><span class="opt-letter">C.</span><span>本文使用了大量的事实作为论据，语言生动诙谐，增强了文章的说服力。</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(7, 'D')"><span class="opt-letter">D.</span><span>作者通过文章告诉我们：一个人只有脚踏实地、专心致志地做好一件事，才能走向成功。</span></div></div><div id="sol-q7" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>本文节选自《人民日报》，文章语言严谨庄重、真挚有力，并不具有“生动诙谐”的语言风格。故选C。</div></div></div><div class="q-item" data-qnum="8"><div class="q-stem"><button type="button" id="btn-sol-q8" class="q-num-btn" onclick="toggleSol(8)" title="点击查看/隐藏解析">8.</button><span class="q-judge-badge"></span> 下列选项不适合作为本文论据的一项是（　　）</div><div class="opts opts-1"><div class="mc-opt" data-opt="A" onclick="selectOption(8, 'A')"><span class="opt-letter">A.</span><span>法国作家福楼拜，从中学时代起就开始尝试文学创作，22岁时因被怀疑患癫痫病而辍学，此后他一直住在鲁昂，专心从事创作，终生未婚。《包法利夫人》开创了文学史上的一个新纪元，也成为他的代表作。</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(8, 'B')"><span class="opt-letter">B.</span><span>我国晋代大书法家王羲之，相传他在绍兴兰亭“临池学书”，苦练了20年。由于他经常在池里洗笔刷砚，竟把池里的水染黑了。</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(8, 'C')"><span class="opt-letter">C.</span><span>中国著名翻译家杨宪益，他与夫人戴乃迭坚持合作翻译全本《红楼梦》、全本《儒林外史》等多部中国历史名著。1987年发起并主持了旨在弥补西方对中国文学了解空白的“熊猫丛书”系列，重新打开了中国文学对外沟通窗口。</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(8, 'D')"><span class="opt-letter">D.</span><span>司马迁因“李陵之祸”饱受摧残，但仍不忘自己的使命，坚持写作，创作出“史家之绝唱，无韵之离骚”的著作《史记》。</span></div></div><div id="sol-q8" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：D</span></div><div class="sol-body"><strong>解析：</strong>A项福楼拜终生专心文学创作、B项王羲之苦练书法20年、C项杨宪益夫妇毕生坚持翻译中国名著，均紧扣“一生择一事”；D项司马迁侧重表现身处逆境与磨难时忍辱负重、不屈不挠的精神，与“一生专注一事”的论证侧重点不符。故选D。</div></div></div><div class="sec-title">三、文言文阅读（一）</div><div class="sec-intro">阅读《曹刿论战》，完成第9～11题</div><div class="q-item" data-qnum="9"><div class="mat-box">
+<div style="text-align:center;font-weight:700;margin-bottom:4px;">曹刿论战</div>
+<div style="text-align:center;font-size:10pt;color:#555;margin-bottom:6px;">《左传》</div>
+<p>①十年春，齐师伐我。公将战，曹刿请见。其乡人曰：“肉食者谋之，又何间焉？”刿曰：“肉食者鄙，未能远谋。”乃入见。问：“何以战？”公曰：“衣食所安，弗敢专也，必以分人。”对曰：“小惠未遍，民弗从也。”公曰：“牺牲玉帛，弗敢加也，必以信。”对曰：“小信未孚，神弗福也。”公曰：“小大之<u>狱</u>，虽不能察，必以情。”对曰：“忠之属也。可以一战。战则请从。”</p>
+<p>②公与之乘，战于长勺。公将鼓之。刿曰：“未可。”齐人三鼓。刿曰：“可矣。”齐师败绩。公将驰之。刿曰：“未可。”下视其辙，登轼而望之，曰：“可矣。”遂逐齐师。</p>
+<p>③<u>既</u>克，公问其故。对曰：“夫战，勇气也。一鼓作气，再而衰，三而竭。彼<u>竭</u>我盈，故克之。夫大国，难测也，惧有伏焉。吾视其辙乱，望其旗靡，故逐之。”</p>
+</div><div class="q-stem"><button type="button" id="btn-sol-q9" class="q-num-btn" onclick="toggleSol(9)" title="点击查看/隐藏解析">9.</button><span class="q-judge-badge"></span> 下列句中加点的词语解释错误的一项是（　　）</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(9, 'A')"><span class="opt-letter">A.</span><span>又何<u>间</u>焉　　间：参与。</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(9, 'B')"><span class="opt-letter">B.</span><span>小大之<u>狱</u>　　狱：监狱。</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(9, 'C')"><span class="opt-letter">C.</span><span><u>既</u>克　　既：已经。</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(9, 'D')"><span class="opt-letter">D.</span><span>彼<u>竭</u>我盈　　竭：穷尽。</span></div></div><div id="sol-q9" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：B</span></div><div class="sol-body"><strong>解析：</strong>“小大之狱”中的“狱”为古今异义词，意为“诉讼事件、案件”，而非现代汉语的“监狱”。故选B。</div></div></div><div class="q-item" data-qnum="10"><div class="q-stem"><button type="button" id="btn-sol-q10" class="q-num-btn" onclick="toggleSol(10)" title="点击查看/隐藏解析">10.</button><span class="q-judge-badge"></span> 下列句子与“战于长勺”句式相同的一项是（　　）</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(10, 'A')"><span class="opt-letter">A.</span><span>何以战</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(10, 'B')"><span class="opt-letter">B.</span><span>必以分人</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(10, 'C')"><span class="opt-letter">C.</span><span>可以一战</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(10, 'D')"><span class="opt-letter">D.</span><span>再而衰</span></div></div><div id="sol-q10" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>“战于长勺”是状语后置句（倒装句，正常语序为“于长勺战”）；A项“何以战”是宾语前置句（倒装句，正常语序为“以何战”），同属倒装句。B“必以（之）分人”、C“可以（之）一战”、D“再（鼓）而衰”均为省略句。故选A。</div></div></div><div class="q-item" data-qnum="11"><div class="q-stem"><button type="button" id="btn-sol-q11" class="q-num-btn" onclick="toggleSol(11)" title="点击查看/隐藏解析">11.</button><span class="q-judge-badge"></span> 下列对文章的理解分析不正确的一项是（　　）</div><div class="opts opts-1"><div class="mc-opt" data-opt="A" onclick="selectOption(11, 'A')"><span class="opt-letter">A.</span><span>文章巧妙运用了对比，如以曹刿与“乡人”的对比，突出曹刿抗敌御侮的责任感和护家卫国的热情。</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(11, 'B')"><span class="opt-letter">B.</span><span>文章剪裁别具匠心，围绕“论战”，详写曹刿在战前、战中、战后的表现，略写战争的过程，突出曹刿的“远谋”。</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(11, 'C')"><span class="opt-letter">C.</span><span>文章内容前后照应，如“肉食者鄙”与“公将鼓之”“公将驰之”“公问其故”等相照应，表明鲁庄公是一个昏君。</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(11, 'D')"><span class="opt-letter">D.</span><span>文章语言十分精练，如写齐军，仅用“齐人三鼓”四字就表现出他们倚仗数量上的优势急于取胜的心理。</span></div></div><div id="sol-q11" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>鲁庄公虽在战前见识短浅、战中急躁冒进，但他能够听取曹刿意见、以情断狱、礼贤下士并在战后虚心请教，并非“昏君”。故选C。</div></div></div><div class="sec-title">四、古诗文默写</div><div class="sec-intro">第12题</div><div class="q-item" data-qnum="12"><div class="q-stem"><button type="button" id="btn-sol-q12" class="q-num-btn" onclick="toggleSol(12)" title="点击查看/隐藏解析">12.</button><span class="q-judge-badge"></span> 请根据原文或提示，将下面古诗文语句补充完整。<br>（1）中庭生旅谷，____________。（《十五从军征》）<br>（2）人生自古谁无死？____________。（文天祥《过零丁洋》）<br>（3）____________，愁云惨淡万里凝。（岑参《白雪歌送武判官归京》）<br>（4）春蚕到死丝方尽，____________。（李商隐《无题》）<br>（5）诸葛亮在《出师表》中写自己躬耕南阳时的心态的句子是：____________，____________。</div><div id="sol-q12" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：（1）井上生旅葵　（2）留取丹心照汗青　（3）瀚海阑干百丈冰　（4）蜡炬成灰泪始干　（5）苟全性命于乱世，不求闻达于诸侯</span></div><div class="sol-body"><strong>解析：</strong>注意易错字：“葵”“汗”“瀚”“阑”“蜡炬”“苟”“闻达”。</div></div></div><div class="sec-title">五、文言文阅读（二）</div><div class="sec-intro">阅读《明史·陈灌传》，完成第13～15题</div><div class="q-item" data-qnum="13"><div class="mat-box">
+<p>陈灌，字子将，庐陵人也。元末，世将乱，环所居筑场种树<sup>①</sup>，人莫能测。后十年，盗蜂起。灌率武勇结<u>屯</u>林中，盗不敢入，一乡赖以全。太祖平武昌，灌诣军门谒见。与语奇之，擢<sup>②</sup>湖广行省员外郎，累迁大都督府经历。从大将军徐达北征。<u>寻</u>命筑城泰州，工竣，除宁国知府。时天下初定，民弃《诗》《书》久。<u>灌建学舍，延师，选俊秀子弟受业。</u>访问疾苦，禁豪右<sup>③</sup>兼并。创户帖以便稽民。</p>
+<div style="text-align:right;font-size:10pt;color:#555;">（选自《明史·列传》）</div>
+<div style="font-size:10pt;color:#444;margin-top:4px;">【注释】①环所居筑场种树：在住处周围种了大量的树。②擢：提拔。下文中的“迁”“除”都与此相类似，授予官职的意思。③豪右：豪强。</div>
+</div><div class="q-stem"><button type="button" id="btn-sol-q13" class="q-num-btn" onclick="toggleSol(13)" title="点击查看/隐藏解析">13.</button><span class="q-judge-badge"></span> 解释文中加点字的含义。<br>（1）灌率武勇结<u>屯</u>林中　　屯：____________<br>（2）<u>寻</u>命筑城泰州　　寻：____________</div><div id="sol-q13" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：（1）驻扎、聚居防守（或：营垒）　（2）不久，随即</span></div><div class="sol-body"><strong>解析：</strong>结合语境，“结屯林中”意为在树林中安营扎寨、驻守；“寻”为常见文言副词，如《桃花源记》“寻向所志”“寻病终”，意为“不久、随即”。</div></div></div><div class="q-item q-open" data-qnum="14"><div class="q-stem"><button type="button" id="btn-sol-q14" class="q-num-btn" onclick="toggleSol(14)" title="点击查看/隐藏解析">14.</button><span class="q-judge-badge"></span> 将文中画线的句子翻译成现代汉语。<br>灌建学舍，延师，选俊秀子弟受业。</div><div class="ans-area" data-qnum="14" style="min-height:115px;"></div><div id="sol-q14" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：陈灌修建校舍，聘请老师，选拔优秀出众的子弟跟随学习（接受学业）。</span></div><div class="sol-body"><strong>解析：</strong>关键词：“学舍”（校舍、学堂）、“延”（聘请、邀请）、“俊秀”（优秀出众）、“受业”（接受学业、学习）。</div></div></div><div class="q-item q-open" data-qnum="15"><div class="q-stem"><button type="button" id="btn-sol-q15" class="q-num-btn" onclick="toggleSol(15)" title="点击查看/隐藏解析">15.</button><span class="q-judge-badge"></span> 陈灌是一个怎样的人？请结合选文的事例加以分析。</div><div class="ans-area" data-qnum="15" style="min-height:115px;"></div><div id="sol-q15" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：①有远见卓识、未雨绸缪：元末世道将乱时提前在居所周围种树，十年后盗贼蜂起，借林结屯保全全乡；②有勇有谋、才干出众：率领勇士击退盗贼，随徐达北征，在泰州成功筑城；③重视文教、体恤民情、善于治理：任宁国知府后修建学舍、延师教化，体察百姓疾苦，禁止豪强兼并，创制户帖便于治理。</span></div><div class="sol-body"><strong>解析：</strong>从“提前种树保乡”“随军北征筑城”“知府任上兴学爱民治政”三个维度概括，做到人物品质与文本事例一一对应。</div></div></div><div class="sec-title">六、现代文阅读（二）</div><div class="sec-intro">阅读《灯》，完成第16～19题</div><div class="q-item q-open" data-qnum="16"><div class="mat-box">
+<div style="text-align:center;font-weight:700;margin-bottom:6px;">灯</div>
+<p>①儿子与父亲在漫无边际的森林中行走。原本，他们不该迷路。看时间差不多了，父亲说：“儿子，咱们回吧。”儿子玩得兴起，说：“爸，我想再玩一会儿。”</p>
+<p>②儿子14岁，正是贪玩的年纪。</p>
+<p>③直到天微微黑了，他们还是找不到来时的路。<u>微弱的月光下，只能隐约看见自己的两只手，脚底下一片漆黑，远方也看不见一星半点的灯光。</u>儿子害怕了。往日在电视里看到的一幕幕骇人的场景，都在眼前跳了出来。</p>
+<p>④儿子想哭，说：“爸，我害怕。”父亲拍了拍儿子的肩说：“别怕，我们一会儿就走出去了。”</p>
+<p>⑤父亲说完话，抬起头，激动地说：“快看，前面有灯光——”儿子顺着父亲说的方向看去，黑乎乎的，什么也看不到。父亲说：“你个子矮，当然看不真切了。”儿子其实也就比父亲差半个头的高度。</p>
+<p>⑥但既然父亲说看见了点光，儿子心头的恐惧瞬时就淡化了。</p>
+<p>⑦父亲在前面走，儿子在后面跟，黑乎乎的森林里，只听见两个人走路的脚步声。走了好一会儿，儿子有点乏了，说：“爸，怎么还没到啊？”父亲说：“快了，你再坚持坚持，你看，前面就有灯光了。”儿子顺着父亲指的方向看，黑乎乎的，什么也看不见。继续走，父亲在前面走着，儿子在后面跟着。走在前面的父亲忽然踉跄了一下，差点儿摔倒。儿子说：“爸，你怎么了？”父亲说：“没事，被绊了一下，继续走吧。”</p>
+<p>⑧儿子点点头，两个人继续赶路。</p>
+<p>⑨儿子又累又饿，但走在前面的父亲像是有使不完的劲儿。儿子看着父亲的身影，咬咬牙，硬着头皮继续往前走。终于，儿子也看到灯光了。一片树林里，有一间小木屋，屋里亮着灯。</p>
+<p>⑩父亲拍打着门，门开了，暖暖的灯光亮亮的，原来是森林管理员，一个老人家。</p>
+<p>⑪“你们是不是迷路了？快进来吧。”</p>
+<p>⑫父亲进门时长舒了一口气，脸上满是汗珠。儿子看到，父亲走路一瘸一拐的，应该是刚才被什么东西绊倒了，扭伤了脚踝。</p>
+<p>⑬那是儿子14岁时发生的事了。眼下，又有一件天大的事。儿子轻信一个朋友的话，以自己的名义给他贷款好几十万元。朋友生意失败，整个人消失得无影无踪。</p>
+<p>⑭儿子还不起钱。追债的上诉到法院，结果只有两个：儿子要么还钱，要么被判刑。儿子在家里，像热锅上的蚂蚁走来走去。儿子反复说着：“怎么办？怎么办？怎么办？”父亲说：“儿子，别怕，总会有办法的。”“有办法！有办法！能有什么办法！”儿子忽然歇斯底里地朝父亲吼起来。</p>
+<p>⑮儿子被传唤去了法院。开庭半个小时，原告方突然说欠款已付，提出撤诉。儿子愣了半天，想，是谁帮自己付的款呢？</p>
+<p>⑯直到走出法院，儿子看到了在门口等着的父亲，明白了。</p>
+<p>⑰儿子问：“爸，那么多钱你是如何凑齐的？”父亲说：“不管了，咱们回家。”</p>
+<p>⑱出租车将儿子带到了另一个地方，一个陌生而狭小的地方。儿子明白了，父亲把他的房子卖了。儿子的声音哽咽，说：“爸……”父亲说：“别想了，一家人住这里也挺好的。”</p>
+<p>⑲儿子突然想起了什么，说：“爸，14岁那年，我们迷路那次，你真的看到灯光了吗？”父亲没有说话，只拍了拍儿子的肩，像很多年前，在那片森林里一样。</p>
+</div><div class="q-stem"><button type="button" id="btn-sol-q16" class="q-num-btn" onclick="toggleSol(16)" title="点击查看/隐藏解析">16.</button><span class="q-judge-badge"></span> 文中主要写了关于父亲和儿子的哪两件事，请简要概括。</div><div class="ans-area" data-qnum="16" style="min-height:115px;"></div><div id="sol-q16" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：①儿子14岁时父子在森林迷路，父亲谎称前面有灯光并忍着脚踝扭伤带领儿子走出困境、找到小木屋；②儿子长大后轻信朋友贷款被骗面临判刑，父亲悄悄卖掉房子替儿子还清欠款渡过难关。</span></div><div class="sol-body"><strong>解析：</strong>按照“时间/背景 + 人物 + 事件起因经过结果”的格式分层概括，①—⑫段为一件事，⑬—⑲段为另一件事。</div></div></div><div class="q-item q-open" data-qnum="17"><div class="q-stem"><button type="button" id="btn-sol-q17" class="q-num-btn" onclick="toggleSol(17)" title="点击查看/隐藏解析">17.</button><span class="q-judge-badge"></span> 请从描写的角度，分析文中画线句子的表达效果。<br>微弱的月光下，只能隐约看见自己的两只手，脚底下一片漆黑，远方也看不见一星半点的灯光。</div><div class="ans-area" data-qnum="17" style="min-height:115px;"></div><div id="sol-q17" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：运用了环境描写（自然环境描写），写出了夜晚森林的漆黑、幽暗与毫无光亮，渲染了阴森恐怖的氛围，烘托出14岁儿子迷路后极度恐惧与无助的心理，也为下文父亲善意谎称“前面有灯光”来安抚鼓励儿子作铺垫。</span></div><div class="sol-body"><strong>解析：</strong>环境描写赏析四步法：点明手法→描绘景象特点→渲染氛围/烘托人物心理→推动情节/作铺垫。</div></div></div><div class="q-item q-open" data-qnum="18"><div class="q-stem"><button type="button" id="btn-sol-q18" class="q-num-btn" onclick="toggleSol(18)" title="点击查看/隐藏解析">18.</button><span class="q-judge-badge"></span> 父亲是一个怎样的人，请结合文章内容，具体分析。</div><div class="ans-area" data-qnum="18" style="min-height:115px;"></div><div id="sol-q18" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：①沉着冷静、充满智慧：森林迷路时善意编造“前面有灯光”稳定儿子情绪，儿子欠债慌乱时镇定安慰“总会有办法的”；②坚强隐忍、默默承受：脚踝扭伤仍强忍疼痛带路，卖掉房子搬进狭小住所却反过来宽慰儿子；③父爱深沉无私：无论儿子年少迷路还是成年遇险，始终为儿子遮风挡雨、照亮前路。</span></div><div class="sol-body"><strong>解析：</strong>结合森林迷路与卖房还债两件事中的语言、动作、神态细节提炼形象特点。</div></div></div><div class="q-item q-open" data-qnum="19"><div class="q-stem"><button type="button" id="btn-sol-q19" class="q-num-btn" onclick="toggleSol(19)" title="点击查看/隐藏解析">19.</button><span class="q-judge-badge"></span> 文章以《灯》为标题有何妙处？</div><div class="ans-area" data-qnum="19" style="min-height:115px;"></div><div id="sol-q19" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：①一语双关：表层指森林中父亲所说以及最终森林管理员小木屋里温暖的灯光；深层象征父亲在儿子人生迷茫与困境中给予的希望、信心、指引与深沉父爱；②作为线索串联文章前半部分情节并在结尾点题呼应；③简洁凝练，设置悬念，激发读者的阅读兴趣，含蓄揭示文章赞美父爱的主旨。</span></div><div class="sol-body"><strong>解析：</strong>标题作用从表层含义、深层象征义、结构线索、吸引读者、揭示主旨五个层面作答。</div></div></div><div class="sec-title">七、综合性学习</div><div class="sec-intro">“你是这样的天津”主题探究，完成第20～21题</div><div class="q-item q-open" data-qnum="20"><div class="mat-box">
+<p>今年春天，满城的花海将天津推上热搜，大家惊喜地发现天津是一座宝藏城市。怀着对家乡的深情，某班开展了以“你是这样的天津”为主题的综合性学习活动，同学们为活动搜集了以下四则材料。</p>
+<p><strong>【材料一】</strong>2023年上半年天津市小长假旅游接待人数统计图</p>
+<div style="text-align:center;margin:8px 0;"><img src="data:image/jpeg;base64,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" style="max-width:480px;width:100%;height:auto;border:1px solid #e2e8f0;border-radius:4px;"><div style="font-size:9.5pt;color:#555;margin-top:4px;">2023年上半年天津市小长假旅游接待人数统计图</div></div>
+<p><strong>【材料二】</strong>公元1404年12月23日，燕王朱棣兴兵南下，在直沽一带渡河，随后朱棣登基称帝，将直沽赐名为“天津”，取“天子津渡”之意，正式作为军事要塞筑城设卫，称天津卫。从那以后，天津就成为了中国唯一有建城时间记录的城市。</p>
+<p><strong>【材料三】</strong>天津有地理位置造就的码头文化，有历史原因留下的洋楼文化，有形式多样的民俗文化，还有清末被列为通商口岸后逐渐形成的金融与商业文化……天津独特的地方文化就是由这些不同地域、不同国家、不同形态的文化相互融合而形成的。</p>
+<p><strong>【材料四】</strong>作为中国北方最早的开放城市，天津创造了中国近代史上近百项第一。如中国第一所近代大学、中国第一艘潜水艇、中国第一支警察部队、中国第一套邮票、中国第一条自建铁路等。</p>
+</div><div class="q-stem"><button type="button" id="btn-sol-q20" class="q-num-btn" onclick="toggleSol(20)" title="点击查看/隐藏解析">20.</button><span class="q-judge-badge"></span> 请探究【材料一】的内容，简要写出你的结论。</div><div class="ans-area" data-qnum="20" style="min-height:115px;"></div><div id="sol-q20" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：2023年上半年天津市小长假旅游接待人数持续大幅增长（从春节小长假的709.2万人次增至清明节的944万人次，再到劳动节的1103.85万人次），旅游市场持续升温。</span></div><div class="sol-body"><strong>解析：</strong>观察柱状图横轴时间顺序（春节→清明→劳动节）与纵轴数据变化（709.2→944→1103.85万人次），概括“持续增长”趋势即可。</div></div></div><div class="q-item q-open" data-qnum="21"><div class="q-stem"><button type="button" id="btn-sol-q21" class="q-num-btn" onclick="toggleSol(21)" title="点击查看/隐藏解析">21.</button><span class="q-judge-badge"></span> 请根据以上相关材料，概括天津的城市特点。</div><div class="ans-area" data-qnum="21" style="min-height:115px;"></div><div id="sol-q21" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：①历史悠久，是中国唯一有明确建城时间记录的城市；②文化多元包容，融合了码头文化、洋楼文化、民俗文化、金融与商业文化等；③开放创新，是中国北方最早的开放城市，创造了中国近代史上近百项“第一”；④旅游魅力大、人气旺盛。</span></div><div class="sol-body"><strong>解析：</strong>逐则提炼材料关键词：材料一（旅游人气旺）、材料二（建城记录唯一/历史悠久）、材料三（文化多元融合）、材料四（开放早/近百项第一）。</div></div></div><div class="sec-title">八、整本书阅读</div><div class="sec-intro">第22～23题</div><div class="q-item" data-qnum="22"><div class="q-stem"><button type="button" id="btn-sol-q22" class="q-num-btn" onclick="toggleSol(22)" title="点击查看/隐藏解析">22.</button><span class="q-judge-badge"></span> 根据阅读积累，在下面文段的空缺处填写相应的内容。<br>徜徉书海，既可以丰富我们的积淀，又能够引领成长，让思想变得更加深刻。读鲁迅的《朝花夕拾》，我们从____________身上，学到严谨、正直、热诚、没有民族偏见的高尚品质；读尼古拉·奥斯特洛夫斯基的《钢铁是怎样炼成的》，我们体会到了____________的身上凝聚着的那个时代最美好的精神品质——为理想而献身的精神、钢铁般的意志和顽强奋斗的高贵品质；读____________（作者）的《昆虫记》，我们了解了昆虫生活的奥秘，也为作者积极探索、求真务实的精神所感动；读老舍的____________，我们看到了一个普通人力车夫的一生，更加关注底层劳动人民生存状况，多了一分悲悯情怀。</div><div id="sol-q22" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：藤野先生（藤野严九郎）；保尔·柯察金；法布尔；《骆驼祥子》</span></div><div class="sol-body"><strong>解析：</strong>注意第四空书名需加书名号《骆驼祥子》，人名书写准确无错别字。</div></div></div><div class="q-item q-open" data-qnum="23"><div class="q-stem"><button type="button" id="btn-sol-q23" class="q-num-btn" onclick="toggleSol(23)" title="点击查看/隐藏解析">23.</button><span class="q-judge-badge"></span> 《儒林外史》有“化庄严深刻为滑稽可笑的高超讽刺艺术”，鲁迅也曾评论《儒林外史》“婉而多讽”，是一部“讽刺之书”。请结合《儒林外史》中的两个人物及情节简要说说作品的讽刺意义。</div><div class="ans-area" data-qnum="23" style="min-height:115px;"></div><div id="sol-q23" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：示例：①范进：五十多岁屡试不第，一朝中举竟喜极而疯，胡屠户、张乡绅对其态度前倨后恭，辛辣讽刺了封建科举制度对读书人灵魂的毒害以及趋炎附势的世态炎凉；②严监生：临死前因灯盏里点着两茎灯草而迟迟不肯断气，直到赵氏挑掉一根才咽气，深刻讽刺了封建地主阶级贪婪吝啬的丑恶嘴脸。（亦可写周进撞号板、匡超人堕落、严贡生赖船钱等）</span></div><div class="sol-body"><strong>解析：</strong>任选两个典型人物，准确简述标志性情节，并点明其背后的社会讽刺意义（批判科举制度、世态炎凉或人性贪婪虚伪）。</div></div></div><div class="sec-title">九、写作</div><div class="sec-intro">第24题（50分）</div><div class="q-item q-open" data-qnum="24"><div class="q-stem"><button type="button" id="btn-sol-q24" class="q-num-btn" onclick="toggleSol(24)" title="点击查看/隐藏解析">24.</button><span class="q-judge-badge"></span> 阅读下面内容，按要求作文。<br>三年的时光转瞬即逝，回忆你的初中生活，一定会有一些值得怀念的往事、难以忘却的身影、记忆犹新的画面，如同闪亮的星子将你记忆的夜空点缀得璀璨而美丽。那星子，或许是师长的教诲，同窗的鼓励，好友的陪伴；或许是拼搏的汗水，成功的欢悦，自信的笑颜；或许是懊悔的泪光，成长的烦恼，青春的思索……那星子虽然已经在夜空滑过，但它所闪耀的光辉却会永远与你相伴。请摘取其中最明亮的，来铭记你的初中时代，记录自己的校园生活！<br>请自拟题目，写一篇不少于800字的文章。<br>要求：（1）内容具体，有真情实感；（2）文体不限（诗歌、戏剧除外）；（3）文中请回避与你相关的人名、校名、地名。</div><div class="ans-area essay-lines" data-qnum="24" style="min-height:360px;"></div><div id="sol-q24" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：【审题立意】以初中校园生活为写作范围，选取“记忆夜空中最明亮的星子”（如一次关键的成长挫折、师长一句点醒梦中人的教诲、同窗并肩备考的温暖瞬间等），写出这件事带给自己的持久光辉与精神成长。<br>【选材结构】建议采用“以小见大”或“片段镜头式”记叙文结构：开头由毕业季/夜晚仰望星空切入，自然引出回忆；主体详写1—2个有细节、有波折、有情感转折的校园故事（注重动作、神态、环境细节刻画）；结尾回扣“星子”意象，升华它照亮自己未来前行的深远意义。</span></div><div class="sol-body"><strong>解析：</strong>高分要点：①紧扣“校园生活”与“最明亮的星子”双重限定；②切忌泛泛罗列三年流水账，应聚焦具体事件写深写透；③字数须满800字，结尾呼应开头意象。</div></div></div>
+</div>
+
+<script>
+
+(function() {
+  const MC_KEYS = {"1": "D", "2": "A", "3": "C", "4": "B", "5": "D", "6": "A", "7": "C", "8": "D", "9": "B", "10": "A", "11": "C"};
+  const userAnswers = {};
+  let allShown = false;
+  let graded = false;
+
+  function updateStatus() {
+    const statusEl = document.getElementById('ix-status');
+    const answered = Object.keys(userAnswers).length;
+    if (!graded) {
+      statusEl.className = 'ix-status';
+      statusEl.textContent = `选择题已作答：${answered} / 11 题`;
+    }
+  }
+
+  window.selectOption = function(qNum, letter) {
+    userAnswers[qNum] = letter;
+    const container = document.querySelector(`[data-qnum="${qNum}"]`);
+    if (!container) return;
+    container.querySelectorAll('.mc-opt').forEach(el => {
+      el.classList.remove('selected', 'correct', 'wrong');
+      const mk = el.querySelector('.opt-mark');
+      if (mk) mk.remove();
+      if (el.dataset.opt === letter) {
+        el.classList.add('selected');
+      }
+    });
+    if (graded) {
+      // Clear graded badge for this question until re-graded
+      const badge = container.querySelector('.q-judge-badge');
+      if (badge) { badge.className = 'q-judge-badge'; badge.textContent = ''; badge.parentElement.classList.remove('has-badge'); }
+      const panel = document.getElementById(`sol-q${qNum}`);
+      if (panel) panel.classList.remove('panel-wrong', 'panel-ok');
+    }
+    updateStatus();
+  };
+
+  window.toggleSol = function(qNum, forceState) {
+    const panel = document.getElementById(`sol-q${qNum}`);
+    const btn = document.getElementById(`btn-sol-q${qNum}`);
+    if (!panel) return;
+    const willOpen = (typeof forceState === 'boolean') ? forceState : !panel.classList.contains('open');
+    panel.classList.toggle('open', willOpen);
+    if (btn) btn.classList.toggle('open', willOpen);
+  };
+
+  window.gradeMC = function() {
+    graded = true;
+    let rightCount = 0;
+    let wrongCount = 0;
+    let missCount = 0;
+    let firstWrongEl = null;
+
+    for (let q = 1; q <= 12; q++) {
+      const correct = MC_KEYS[String(q)];
+      const chosen = userAnswers[q] || null;
+      const container = document.querySelector(`[data-qnum="${q}"]`);
+      const badge = container ? container.querySelector('.q-judge-badge') : null;
+      const panel = document.getElementById(`sol-q${q}`);
+
+      if (container) {
+        container.querySelectorAll('.mc-opt').forEach(el => {
+          el.classList.remove('selected', 'correct', 'wrong');
+          const oldMk = el.querySelector('.opt-mark');
+          if (oldMk) oldMk.remove();
+          const opt = el.dataset.opt;
+          if (opt === correct) {
+            el.classList.add('correct');
+            el.insertAdjacentHTML('beforeend', '<span class="opt-mark">✓</span>');
+          } else if (opt === chosen && chosen !== correct) {
+            el.classList.add('wrong');
+            el.insertAdjacentHTML('beforeend', '<span class="opt-mark">✗</span>');
+          }
+        });
+      }
+
+      if (chosen === correct) {
+        rightCount++;
+        if (badge) {
+          badge.className = 'q-judge-badge show-ok'; badge.parentElement.classList.add('has-badge');
+          badge.textContent = '✓ 正确 (+3分)';
+        }
+        if (panel) {
+          panel.classList.remove('panel-wrong');
+          panel.classList.add('panel-ok');
+          if (!allShown) toggleSol(q, false);
+        }
+      } else if (chosen === null) {
+        missCount++;
+        if (badge) {
+          badge.className = 'q-judge-badge show-miss'; badge.parentElement.classList.add('has-badge');
+          badge.textContent = `未作答 · 正确答案 ${correct}`;
+        }
+        if (panel) {
+          panel.classList.remove('panel-ok');
+          panel.classList.add('panel-wrong');
+          toggleSol(q, true);
+        }
+        if (!firstWrongEl && container) firstWrongEl = container;
+      } else {
+        wrongCount++;
+        if (badge) {
+          badge.className = 'q-judge-badge show-err'; badge.parentElement.classList.add('has-badge');
+          badge.textContent = `✗ 你选 ${chosen} · 正确答案 ${correct}`;
+        }
+        if (panel) {
+          panel.classList.remove('panel-ok');
+          panel.classList.add('panel-wrong');
+          toggleSol(q, true);
+        }
+        if (!firstWrongEl && container) firstWrongEl = container;
+      }
+    }
+
+    const score = rightCount * 3;
+    const statusEl = document.getElementById('ix-status');
+    statusEl.className = 'ix-status ' + (score >= 30 ? 'graded-good' : 'graded-mid');
+    statusEl.textContent = `选择题得分：${score} / 36 分（对 ${rightCount} · 错 ${wrongCount}${missCount ? ` · 未答 ${missCount}` : ''}）`;
+
+    if (firstWrongEl) {
+      firstWrongEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
+  window.toggleAllAnswers = function() {
+    allShown = !allShown;
+    const btn = document.getElementById('btn-toggle-all');
+    btn.classList.toggle('active', allShown);
+    btn.textContent = allShown ? '隐藏全部答案' : '显示全部答案';
+    for (let q = 1; q <= 25; q++) {
+      toggleSol(q, allShown);
+    }
+  };
+
+  window.resetAll = function() {
+    for (const k of Object.keys(userAnswers)) delete userAnswers[k];
+    graded = false;
+    allShown = false;
+    const btnAll = document.getElementById('btn-toggle-all');
+    btnAll.classList.remove('active');
+    btnAll.textContent = '显示全部答案';
+
+    document.querySelectorAll('.mc-opt').forEach(el => {
+      el.classList.remove('selected', 'correct', 'wrong');
+      const mk = el.querySelector('.opt-mark');
+      if (mk) mk.remove();
+    });
+    document.querySelectorAll('.q-judge-badge').forEach(b => {
+      b.className = 'q-judge-badge';
+      b.textContent = '';
+      b.parentElement.classList.remove('has-badge');
+    });
+    for (let q = 1; q <= 25; q++) {
+      const panel = document.getElementById(`sol-q${q}`);
+      if (panel) panel.classList.remove('panel-wrong', 'panel-ok');
+      toggleSol(q, false);
+    }
+    updateStatus();
+  };
+})();
+
+</script>
+<script>
+
+(function() {
+  const DATA_PREFIX = 'binhai_hw_v2::';
+  const PREF_KEY = 'binhai_hw_prefs_v2';
+
+  // Shared cross-question pen settings
+  const defaultPrefs = {
+    color: '#111827',
+    customColor: '#059669',
+    isCustomColor: false,
+    penType: 'ballpoint', // 'ballpoint' | 'fountain' | 'pencil' | 'highlighter' | 'eraser'
+    sizeTier: 'm',        // 's' | 'm' | 'l'
+    penOnly: true         // palm rejection ON by default
+  };
+  let prefs = Object.assign({}, defaultPrefs);
+  try {
+    const savedP = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
+    prefs = Object.assign(prefs, savedP);
+  } catch (_) {}
+
+  function savePrefs() {
+    try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (_) {}
+  }
+
+  let activePad = null;
+  const allPads = new Map(); // key -> padController
+
+  // Build single global floating dock (hidden until a pad is selected)
+  const dock = document.createElement('div');
+  dock.id = 'hw-floating-dock';
+  dock.setAttribute('role', 'toolbar');
+  dock.setAttribute('aria-label', '手写工具栏');
+  dock.innerHTML = `
+    <div class="hw-extra">
+      <div class="hw-swatch-group">
+        <button type="button" class="hw-sq" data-c="#111827" style="background:#111827" title="黑色"></button>
+        <button type="button" class="hw-sq" data-c="#1d4ed8" style="background:#1d4ed8" title="蓝色"></button>
+        <button type="button" class="hw-sq" data-c="#dc2626" style="background:#dc2626" title="红色"></button>
+        <label class="hw-picker-wrap" title="自定义颜色">
+          <span class="hw-picker-dot"></span>
+          <input type="color" id="hw-color-picker" value="${prefs.customColor}">
+        </label>
+      </div>
+      <span class="hw-sep"></span>
+      <div class="hw-tool-group">
+        <button type="button" class="hw-tool-btn" data-pen="ballpoint" title="中性笔（均匀清晰，适合公式与填空）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+          <span>中性笔</span>
+        </button>
+        <button type="button" class="hw-tool-btn" data-pen="fountain" title="钢笔（压感笔锋，自然书写）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          <span>钢笔</span>
+        </button>
+        <button type="button" class="hw-tool-btn" data-pen="pencil" title="铅笔（石墨质感，适合打草稿与批注）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>铅笔</span>
+        </button>
+        <button type="button" class="hw-tool-btn" data-pen="highlighter" title="荧光笔（半透明高亮标记）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+          <span>荧光笔</span>
+        </button>
+        <button type="button" class="hw-tool-btn" data-pen="eraser" title="橡皮擦（支持手写笔尾/双击切换）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+          <span>橡皮</span>
+        </button>
+      </div>
+      <span class="hw-sep"></span>
+      <div class="hw-tool-group">
+        <button type="button" class="hw-size-btn" data-sz="s" title="细"><span style="width:5px;height:5px"></span></button>
+        <button type="button" class="hw-size-btn" data-sz="m" title="中"><span style="width:8px;height:8px"></span></button>
+        <button type="button" class="hw-size-btn" data-sz="l" title="粗"><span style="width:12px;height:12px"></span></button>
+      </div>
+      <span class="hw-sep"></span>
+      <div class="hw-tool-group">
+        <button type="button" class="hw-act-btn" id="hw-btn-undo" title="撤销">撤销</button>
+        <button type="button" class="hw-act-btn" id="hw-btn-redo" title="重做">重做</button>
+        <button type="button" class="hw-act-btn" id="hw-btn-penonly" title="仅笔写模式：手写笔/鼠标书写，手指正常滚动页面（防误触）">仅笔写</button>
+      </div>
+      <span class="hw-sep"></span>
+    </div>
+    <div class="hw-tool-group">
+      <button type="button" class="hw-act-btn" id="hw-btn-grow" title="增加答题区高度">+加高</button>
+      <button type="button" class="hw-act-btn" id="hw-btn-clear" title="清空当前答题区">清空</button>
+      <button type="button" class="hw-more-btn" id="hw-btn-more" title="展开/收起笔具、颜色、橡皮与撤销设置"><span class="hw-more-dot" id="hw-more-dot"></span><span id="hw-more-txt">笔具 ▾</span></button>
+      <button type="button" class="hw-close-btn" id="hw-btn-close" title="收起工具栏">×</button>
+    </div>
+  `;
+  document.body.appendChild(dock);
+
+  const sqBtns = dock.querySelectorAll('.hw-sq');
+  const pickerWrap = dock.querySelector('.hw-picker-wrap');
+  const pickerDot = dock.querySelector('.hw-picker-dot');
+  const colorInput = dock.querySelector('#hw-color-picker');
+  const penBtns = dock.querySelectorAll('.hw-tool-btn');
+  const sizeBtns = dock.querySelectorAll('.hw-size-btn');
+  const undoBtn = dock.querySelector('#hw-btn-undo');
+  const redoBtn = dock.querySelector('#hw-btn-redo');
+  const clearBtn = dock.querySelector('#hw-btn-clear');
+  const growBtn = dock.querySelector('#hw-btn-grow');
+  const penOnlyBtn = dock.querySelector('#hw-btn-penonly');
+  const closeBtn = dock.querySelector('#hw-btn-close');
+  const moreBtn = dock.querySelector('#hw-btn-more');
+  const moreDot = dock.querySelector('#hw-more-dot');
+  const moreTxt = dock.querySelector('#hw-more-txt');
+  let dockExpanded = false;
+
+  function syncDockUI() {
+    sqBtns.forEach(b => {
+      b.classList.toggle('active', !prefs.isCustomColor && prefs.color.toLowerCase() === b.dataset.c.toLowerCase() && prefs.penType !== 'eraser');
+    });
+    pickerWrap.classList.toggle('active', prefs.isCustomColor && prefs.penType !== 'eraser');
+    pickerDot.style.background = prefs.customColor;
+    colorInput.value = prefs.customColor;
+
+    penBtns.forEach(b => b.classList.toggle('active', b.dataset.pen === prefs.penType));
+    sizeBtns.forEach(b => b.classList.toggle('active', b.dataset.sz === prefs.sizeTier));
+
+    penOnlyBtn.classList.toggle('active', prefs.penOnly);
+    penOnlyBtn.textContent = prefs.penOnly ? '仅笔写' : '触控+笔';
+    document.querySelectorAll('.hw-canvas').forEach(c => {
+      c.classList.toggle('touch-draw', !prefs.penOnly);
+    });
+
+    dock.classList.toggle('expanded', dockExpanded);
+    moreBtn.classList.toggle('active', dockExpanded);
+    moreDot.style.background = prefs.penType === 'eraser' ? '#f8fafc' : prefs.color;
+    moreTxt.textContent = dockExpanded ? '收起 ▴' : '笔具 ▾';
+    if (activePad) {
+      undoBtn.disabled = activePad.strokes.length === 0;
+      redoBtn.disabled = activePad.redoStack.length === 0;
+      clearBtn.disabled = activePad.strokes.length === 0;
+      growBtn.style.display = activePad.kind === 'ans' ? '' : 'none';
+    }
+  }
+
+  function positionDock() {
+    if (!activePad || !dock.classList.contains('visible')) return;
+    const rect = activePad.wrap.getBoundingClientRect();
+    const dockRect = dock.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    let top = rect.top - dockRect.height - 10;
+    if (top < 54) {
+      // If pad is near top of viewport, float cleanly below it or pinned at top-center
+      if (rect.bottom + dockRect.height + 14 < vh) {
+        top = rect.bottom + 8;
+      } else {
+        top = 56;
+      }
+    }
+    // Right-align to the active pad so it never overlaps the left "解：" label
+    let left = rect.right - dockRect.width;
+    left = Math.max(10, Math.min(vw - dockRect.width - 10, left));
+    dock.style.top = Math.round(top) + 'px';
+    dock.style.left = Math.round(left) + 'px';
+  }
+
+  function setActivePad(pad) {
+    if (activePad && activePad !== pad) {
+      activePad.wrap.classList.remove('hw-active');
+    }
+    activePad = pad;
+    if (pad) {
+      pad.wrap.classList.add('hw-active');
+      dock.classList.add('visible');
+      syncDockUI();
+      requestAnimationFrame(positionDock);
+    } else {
+      dockExpanded = false;
+      dock.classList.remove('visible', 'expanded');
+    }
+  }
+
+  // Dock event bindings
+  sqBtns.forEach(b => b.addEventListener('click', () => {
+    prefs.color = b.dataset.c;
+    prefs.isCustomColor = false;
+    if (prefs.penType === 'eraser') prefs.penType = 'ballpoint';
+    savePrefs();
+    syncDockUI();
+  }));
+
+  colorInput.addEventListener('input', () => {
+    prefs.customColor = colorInput.value;
+    prefs.color = colorInput.value;
+    prefs.isCustomColor = true;
+    if (prefs.penType === 'eraser') prefs.penType = 'ballpoint';
+    savePrefs();
+    syncDockUI();
+  });
+
+  penBtns.forEach(b => b.addEventListener('click', () => {
+    prefs.penType = b.dataset.pen;
+    savePrefs();
+    syncDockUI();
+  }));
+
+  sizeBtns.forEach(b => b.addEventListener('click', () => {
+    prefs.sizeTier = b.dataset.sz;
+    savePrefs();
+    syncDockUI();
+  }));
+
+  undoBtn.addEventListener('click', () => { if (activePad) { activePad.undo(); syncDockUI(); } });
+  redoBtn.addEventListener('click', () => { if (activePad) { activePad.redo(); syncDockUI(); } });
+  clearBtn.addEventListener('click', () => { if (activePad) { activePad.clear(); syncDockUI(); } });
+  growBtn.addEventListener('click', () => { if (activePad && activePad.kind === 'ans') { activePad.grow(); positionDock(); } });
+  penOnlyBtn.addEventListener('click', () => {
+    prefs.penOnly = !prefs.penOnly;
+    savePrefs();
+    syncDockUI();
+  });
+  moreBtn.addEventListener('click', () => {
+    dockExpanded = !dockExpanded;
+    syncDockUI();
+    requestAnimationFrame(positionDock);
+  });
+  closeBtn.addEventListener('click', () => { dockExpanded = false; setActivePad(null); });
+
+  // Click outside pads & dock hides floating dock
+  document.addEventListener('pointerdown', (e) => {
+    if (!activePad) return;
+    if (dock.contains(e.target)) return;
+    if (e.target.closest('.hw-wrap, .hw-blank-wrap')) return;
+    setActivePad(null);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activePad) setActivePad(null);
+  });
+  window.addEventListener('scroll', positionDock, { passive: true });
+  window.addEventListener('resize', positionDock, { passive: true });
+
+  // Stroke rendering engine supporting all 4 pen types + eraser
+  function getStrokeStyle(penType, sizeTier, pressure, isBlank) {
+    const mult = sizeTier === 's' ? 0.72 : (sizeTier === 'l' ? 1.48 : 1.0);
+    const blankScale = isBlank ? 0.84 : 1.0;
+    const p = (pressure && pressure > 0) ? pressure : 0.5;
+    if (penType === 'eraser') {
+      return { w: Math.round(16 * mult * 10) / 10, alpha: 1.0, eraser: true, cap: 'round' };
+    }
+    if (penType === 'highlighter') {
+      return { w: Math.round(13 * mult * blankScale * 10) / 10, alpha: 0.28, eraser: false, cap: 'square' };
+    }
+    if (penType === 'pencil') {
+      const w = (1.4 + p * 0.9) * mult * blankScale;
+      return { w: Math.round(w * 10) / 10, alpha: 0.68, eraser: false, cap: 'round' };
+    }
+    if (penType === 'fountain') {
+      const w = (0.95 + p * 2.5) * mult * blankScale;
+      return { w: Math.round(w * 10) / 10, alpha: 0.96, eraser: false, cap: 'round' };
+    }
+    // ballpoint (default)
+    const w = (1.65 + p * 0.65) * mult * blankScale;
+    return { w: Math.round(w * 10) / 10, alpha: 1.0, eraser: false, cap: 'round' };
+  }
+
+  function renderStroke(ctx, s) {
+    const pts = s.pts;
+    if (!pts || !pts.length) return;
+    ctx.save();
+    ctx.lineCap = s.cap || 'round';
+    ctx.lineJoin = 'round';
+    ctx.globalAlpha = s.a !== undefined ? s.a : 1.0;
+    if (s.eraser) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = 'rgba(0,0,0,1)';
+    } else {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = s.c || '#111827';
+    }
+    ctx.lineWidth = s.w || 2.0;
+
+    if (pts.length === 1) {
+      ctx.beginPath();
+      ctx.arc(pts[0][0], pts[0][1], ctx.lineWidth / 2, 0, Math.PI * 2);
+      ctx.fillStyle = s.eraser ? 'rgba(0,0,0,1)' : (s.c || '#111827');
+      ctx.fill();
+      ctx.restore();
+      return;
+    }
+
+    // For fountain pen with per-point pressure, draw variable-width segments; otherwise smooth quadratic Bezier
+    if (s.pen === 'fountain' && pts[0].length >= 3) {
+      for (let i = 1; i < pts.length; i++) {
+        const p0 = pts[i - 1], p1 = pts[i];
+        const segW = Math.max(0.8, (s.w || 2.0) * (0.55 + ((p0[2] + p1[2]) / 2) * 0.9));
+        ctx.beginPath();
+        ctx.lineWidth = segW;
+        ctx.moveTo(p0[0], p0[1]);
+        ctx.lineTo(p1[0], p1[1]);
+        ctx.stroke();
+      }
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length - 1; i++) {
+        const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+        const my = (pts[i][1] + pts[i + 1][1]) / 2;
+        ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+      }
+      const last = pts[pts.length - 1];
+      ctx.lineTo(last[0], last[1]);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function loadPadData(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return { h: 0, strokes: [] };
+      const parsed = JSON.parse(raw);
+      return { h: parsed.h || 0, strokes: parsed.strokes || [] };
+    } catch (_) {
+      return { h: 0, strokes: [] };
+    }
+  }
+
+  function savePadData(key, h, strokes) {
+    try {
+      if (!strokes.length && !h) localStorage.removeItem(key);
+      else localStorage.setItem(key, JSON.stringify({ h, strokes }));
+    } catch (_) {}
+  }
+
+  function buildPadKey(el, kind, subIdx) {
+    const qEl = el.closest('[data-qid], [data-qnum]');
+    const docId = (document.title || 'paper').replace(/\s+/g, '');
+    if (qEl) {
+      const qTag = qEl.dataset.qid || (docId + '::q' + qEl.dataset.qnum);
+      return DATA_PREFIX + qTag + '::' + kind + (subIdx > 0 ? '_' + subIdx : '');
+    }
+    return DATA_PREFIX + docId + '::' + kind + '_' + subIdx;
+  }
+
+  function attachPadController(wrap, key, kind, baseHeight, meta) {
+    const saved = loadPadData(key);
+    let padHeight = (kind === 'ans' && saved.h >= baseHeight) ? saved.h : baseHeight;
+    if (kind === 'ans') wrap.style.height = padHeight + 'px';
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'hw-canvas' + (prefs.penOnly ? '' : ' touch-draw');
+    wrap.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+
+    const pad = {
+      key, kind, wrap, canvas, meta,
+      strokes: saved.strokes || [],
+      redoStack: [],
+      resizeAndRedraw() {
+        const rect = wrap.getBoundingClientRect();
+        if (rect.width < 8) return;
+        const h = kind === 'ans' ? padHeight : rect.height;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, rect.width, h);
+        for (const s of pad.strokes) renderStroke(ctx, s);
+      },
+      undo() {
+        if (!pad.strokes.length) return;
+        pad.redoStack.push(pad.strokes.pop());
+        pad.resizeAndRedraw();
+        savePadData(key, padHeight > baseHeight ? padHeight : 0, pad.strokes);
+      },
+      redo() {
+        if (!pad.redoStack.length) return;
+        pad.strokes.push(pad.redoStack.pop());
+        pad.resizeAndRedraw();
+        savePadData(key, padHeight > baseHeight ? padHeight : 0, pad.strokes);
+      },
+      clear() {
+        if (!pad.strokes.length) return;
+        pad.redoStack = [];
+        pad.strokes = [];
+        pad.resizeAndRedraw();
+        savePadData(key, padHeight > baseHeight ? padHeight : 0, pad.strokes);
+      },
+      grow() {
+        padHeight += 112;
+        wrap.style.height = padHeight + 'px';
+        pad.resizeAndRedraw();
+        savePadData(key, padHeight, pad.strokes);
+      },
+      exportPngDataUrl() {
+        if (!pad.strokes.length) return null;
+        const rect = wrap.getBoundingClientRect();
+        const w = Math.max(120, Math.round(rect.width || 300));
+        const h = Math.max(40, Math.round(kind === 'ans' ? padHeight : (rect.height || 40)));
+        const tmp = document.createElement('canvas');
+        const scale = 2;
+        tmp.width = w * scale;
+        tmp.height = h * scale;
+        const tctx = tmp.getContext('2d');
+        tctx.scale(scale, scale);
+        tctx.fillStyle = '#ffffff';
+        tctx.fillRect(0, 0, w, h);
+        for (const s of pad.strokes) renderStroke(tctx, s);
+        return tmp.toDataURL('image/png');
+      }
+    };
+
+    allPads.set(key, pad);
+    requestAnimationFrame(() => pad.resizeAndRedraw());
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => pad.resizeAndRedraw()).observe(wrap);
+    }
+
+    let activePointerId = null;
+    let curStroke = null;
+
+    function shouldDraw(e) {
+      if (e.pointerType === 'pen' || e.pointerType === 'mouse') return true;
+      if (e.pointerType === 'touch') return !prefs.penOnly;
+      return true;
+    }
+
+    function getPos(e) {
+      const r = canvas.getBoundingClientRect();
+      const x = Math.round((e.clientX - r.left) * 10) / 10;
+      const y = Math.round((e.clientY - r.top) * 10) / 10;
+      const p = Math.round(((e.pressure && e.pressure > 0) ? e.pressure : 0.5) * 100) / 100;
+      return [x, y, p];
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      // Clicking/tapping always selects this pad and floats the dock!
+      setActivePad(pad);
+      if (!shouldDraw(e)) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      activePointerId = e.pointerId;
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+
+      const effectivePen = (e.button === 5) ? 'eraser' : prefs.penType;
+      const st = getStrokeStyle(effectivePen, prefs.sizeTier, e.pressure, kind === 'blank');
+      const pt = getPos(e);
+      curStroke = {
+        c: prefs.color,
+        pen: effectivePen,
+        w: st.w,
+        a: st.alpha,
+        cap: st.cap,
+        eraser: st.eraser,
+        pts: [pt]
+      };
+      renderStroke(ctx, curStroke);
+    }, { passive: false });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (activePointerId !== e.pointerId || !curStroke) return;
+      e.preventDefault();
+      const events = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : [e];
+      let added = false;
+      for (const ev of events) {
+        const pt = getPos(ev);
+        const prev = curStroke.pts[curStroke.pts.length - 1];
+        const dx = pt[0] - prev[0], dy = pt[1] - prev[1];
+        if (dx * dx + dy * dy >= 2.0) {
+          curStroke.pts.push(pt);
+          added = true;
+        }
+      }
+      if (!added) return;
+      const n = curStroke.pts.length;
+      if (n >= 2) {
+        ctx.save();
+        ctx.lineCap = curStroke.cap;
+        ctx.lineJoin = 'round';
+        ctx.globalAlpha = curStroke.a;
+        ctx.globalCompositeOperation = curStroke.eraser ? 'destination-out' : 'source-over';
+        ctx.strokeStyle = curStroke.eraser ? 'rgba(0,0,0,1)' : curStroke.c;
+        if (curStroke.pen === 'fountain') {
+          const p0 = curStroke.pts[n - 2], p1 = curStroke.pts[n - 1];
+          ctx.lineWidth = Math.max(0.8, curStroke.w * (0.55 + ((p0[2] + p1[2]) / 2) * 0.9));
+          ctx.beginPath();
+          ctx.moveTo(p0[0], p0[1]);
+          ctx.lineTo(p1[0], p1[1]);
+          ctx.stroke();
+        } else {
+          ctx.lineWidth = curStroke.w;
+          ctx.beginPath();
+          if (n === 2) {
+            ctx.moveTo(curStroke.pts[0][0], curStroke.pts[0][1]);
+            ctx.lineTo(curStroke.pts[1][0], curStroke.pts[1][1]);
+          } else {
+            const p0 = curStroke.pts[n - 3], p1 = curStroke.pts[n - 2], p2 = curStroke.pts[n - 1];
+            ctx.moveTo((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2);
+            ctx.quadraticCurveTo(p1[0], p1[1], (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }, { passive: false });
+
+    // iPadOS Safari Apple Pencil guard
+    canvas.addEventListener('touchstart', (e) => {
+      const t = e.touches && e.touches[0];
+      if (!prefs.penOnly || (t && t.touchType === 'stylus')) e.preventDefault();
+    }, { passive: false });
+    canvas.addEventListener('touchmove', (e) => {
+      const t = e.touches && e.touches[0];
+      if (!prefs.penOnly || (t && t.touchType === 'stylus')) e.preventDefault();
+    }, { passive: false });
+
+    function finishStroke(e) {
+      if (activePointerId !== e.pointerId || !curStroke) return;
+      pad.strokes.push(curStroke);
+      pad.redoStack = [];
+      curStroke = null;
+      activePointerId = null;
+      savePadData(key, padHeight > baseHeight ? padHeight : 0, pad.strokes);
+      syncDockUI();
+    }
+    canvas.addEventListener('pointerup', finishStroke);
+    canvas.addEventListener('pointercancel', finishStroke);
+
+    return pad;
+  }
+
+  // Initialize all 解答题 (.ans-area) and 填空题 (.blank / .blank-long) pads
+  window.initHandwritingPads = function(root) {
+    const scope = root || document;
+
+    // 1. 解答题 .ans-area
+    scope.querySelectorAll('.ans-area:not([data-hw-init="1"])').forEach((ansArea, idx) => {
+      ansArea.dataset.hwInit = '1';
+      const lineCount = ansArea.querySelectorAll('.ans-line').length;
+      const baseHeight = Math.max(112, (lineCount || 6) * 28);
+      const wrap = document.createElement('div');
+      wrap.className = 'hw-wrap';
+      const qEl = ansArea.closest('[data-qid], [data-qnum]');
+      const qnum = qEl ? (qEl.dataset.qid || ('Q' + qEl.dataset.qnum)) : ('ans' + idx);
+      const key = buildPadKey(ansArea, 'ans', 0);
+      ansArea.appendChild(wrap);
+      ansArea.classList.add('hw-ready');
+      attachPadController(wrap, key, 'ans', baseHeight, { qnum, kind: 'solve' });
+    });
+
+    // 2. 填空题与小题空格 (.blank, .blank-long inside questions or student-info)
+    const blankCounters = new Map();
+    scope.querySelectorAll('.blank:not([data-hw-init="1"]), .blank-long:not([data-hw-init="1"])').forEach((sp) => {
+      sp.dataset.hwInit = '1';
+      const qEl = sp.closest('[data-qid], [data-qnum]');
+      const scopeKey = qEl ? (qEl.dataset.qid || ('q' + qEl.dataset.qnum)) : 'hdr';
+      const subIdx = (blankCounters.get(scopeKey) || 0) + 1;
+      blankCounters.set(scopeKey, subIdx);
+
+      const isLong = sp.classList.contains('blank-long');
+      const wrap = document.createElement('span');
+      wrap.className = 'hw-blank-wrap' + (isLong ? ' hw-blank-long' : '');
+      if (sp.style.minWidth) wrap.style.minWidth = sp.style.minWidth;
+      sp.replaceWith(wrap);
+
+      const key = buildPadKey(wrap, 'blank', subIdx);
+      attachPadController(wrap, key, 'blank', 40, { qnum: scopeKey, subIdx, kind: 'blank' });
+    });
+  };
+
+  // AI Grading Export: packages all MC picks + crisp PNGs of all handwritten blanks & 解答题
+  window.exportForAIGrading = function() {
+    const payload = {
+      schema: 'tj_mock_math_ai_grading_v1',
+      title: document.title,
+      exported_at: new Date().toISOString(),
+      mc_selections: [],
+      handwritten_answers: []
+    };
+
+    // Collect MC selections from DOM
+    document.querySelectorAll('[data-qnum], [data-qid]').forEach(qEl => {
+      const sel = qEl.querySelector('.mc-opt.selected, .mc-opt.correct, .mc-opt.wrong');
+      const chosen = qEl.querySelector('.mc-opt.selected');
+      const qid = qEl.dataset.qid || ('Q' + qEl.dataset.qnum);
+      const hasOpts = qEl.querySelectorAll('.mc-opt').length > 0;
+      if (hasOpts) {
+        payload.mc_selections.push({
+          question: qid,
+          selected: chosen ? chosen.dataset.opt : null
+        });
+      }
+    });
+
+    // Collect all handwritten pads that have strokes
+    allPads.forEach((pad) => {
+      if (pad.strokes.length > 0 && document.body.contains(pad.wrap)) {
+        payload.handwritten_answers.push({
+          question: pad.meta.qnum,
+          kind: pad.meta.kind,
+          sub_index: pad.meta.subIdx || null,
+          stroke_count: pad.strokes.length,
+          image_png_data_url: pad.exportPngDataUrl()
+        });
+      }
+    });
+
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const safeTitle = (document.title || '答卷').replace(/[\\/:*?"<>|\s]+/g, '_');
+    a.href = url;
+    a.download = safeTitle + '_AI判分答卷.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  // Inject "导出AI判分包" button into existing top toolbar if present
+  function injectAIExportButton() {
+    const targetBar = document.querySelector('.ix-actions, .top-right');
+    if (targetBar && !document.getElementById('btn-ai-export')) {
+      const btn = document.createElement('button');
+      btn.id = 'btn-ai-export';
+      btn.type = 'button';
+      btn.className = targetBar.classList.contains('ix-actions') ? 'ix-btn' : 'timer-pill';
+      btn.textContent = '导出AI判分包';
+      btn.title = '导出含所有选择题作答与手写笔迹高清PNG的结构化JSON，方便交给AI整卷判分；也可直接点击“打印/存为PDF”导出含手写笔迹的整卷PDF';
+      btn.addEventListener('click', window.exportForAIGrading);
+      targetBar.prepend(btn);
+    }
+  }
+
+  function boot() {
+    window.initHandwritingPads(document);
+    injectAIExportButton();
+    syncDockUI();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+  const mo = new MutationObserver(() => {
+    if (document.querySelector('.ans-area:not([data-hw-init="1"]), .blank:not([data-hw-init="1"]), .blank-long:not([data-hw-init="1"])')) {
+      window.initHandwritingPads(document);
+    }
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+})();
+
+</script>
+</body>
+</html>

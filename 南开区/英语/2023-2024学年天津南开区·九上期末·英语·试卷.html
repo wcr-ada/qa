@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>2023-2024学年天津南开区·九上期末·英语·试卷</title>
+<style>
+
+@page {
+  size: A4 portrait;
+  margin: 15mm 15mm 18mm 15mm;
+  @bottom-left {
+    content: "2023-2024学年天津南开区·九上期末·英语试卷";
+    font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+    font-size: 9pt;
+    color: #475569;
+    border-top: 0.6pt solid #cbd5e1;
+    padding-top: 4pt;
+    margin-bottom: 5mm;
+  }
+  @bottom-center {
+    content: "";
+    border-top: 0.6pt solid #cbd5e1;
+    padding-top: 4pt;
+    margin-bottom: 5mm;
+  }
+  @bottom-right {
+    content: "第 " counter(page) " 页 / 共 " counter(pages) " 页";
+    font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+    font-size: 9pt;
+    font-weight: 600;
+    color: #334155;
+    border-top: 0.6pt solid #cbd5e1;
+    padding-top: 4pt;
+    margin-bottom: 5mm;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  background: #f1f5f9;
+  color: #111827;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: 11.5pt;
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+}
+.ix-toolbar {
+  position: sticky; top: 0; z-index: 900;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 10px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.ix-brand { font-weight: 700; font-size: 14px; color: #0f172a; }
+.ix-status { font-size: 13px; color: #334155; background: #f8fafc; padding: 4px 10px; border-radius: 6px; border: 1px solid #e2e8f0; }
+.ix-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.ix-btn {
+  padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1;
+  background: #fff; color: #0f172a; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.ix-btn:hover { background: #f1f5f9; }
+.ix-btn-primary { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.ix-btn-primary:hover { background: #1e40af; }
+
+.paper-sheet {
+  max-width: 820px;
+  margin: 20px auto 40px auto;
+  background: #fff;
+  padding: 36px 46px 48px 46px;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+  border-radius: 4px;
+}
+.exam-header { text-align: center; margin-bottom: 14px; border-bottom: 1.5px solid #111827; padding-bottom: 10px; }
+.exam-title { font-size: 16.5pt; font-weight: 700; letter-spacing: 0.6px; margin-bottom: 4px; }
+.exam-meta { font-size: 10pt; color: #374151; margin-bottom: 8px; }
+.student-info {
+  display: flex; justify-content: center; gap: 22px; font-size: 10.5pt; margin-top: 6px;
+}
+.student-info span { display: inline-block; min-width: 72px; border-bottom: 1px solid #374151; }
+
+.part-banner {
+  text-align: center;
+  font-size: 13pt;
+  font-weight: 700;
+  margin: 18px 0 8px 0;
+  padding: 4px 0;
+  border-top: 1px solid #94a3b8;
+  border-bottom: 1px solid #94a3b8;
+  background: #f8fafc;
+  page-break-after: avoid;
+}
+.sec-title {
+  font-size: 12pt;
+  font-weight: 700;
+  margin: 16px 0 8px 0;
+  color: #111827;
+  page-break-after: avoid;
+}
+.sec-intro {
+  font-size: 10.5pt;
+  color: #374151;
+  margin: 0 0 8px 0;
+}
+.mat-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 3.5px solid #334155;
+  border-radius: 4px;
+  padding: 10px 14px;
+  margin: 10px 0 10px 0;
+  font-size: 11pt;
+  line-height: 1.52;
+}
+.mat-box p { margin: 0 0 6px 0; text-indent: 2em; }
+.mat-box p:last-child { margin-bottom: 0; }
+.mat-box .mat-title { font-weight: 700; text-indent: 0; margin-bottom: 6px; color: #0f172a; }
+.mat-box table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 10.2pt; }
+.mat-box th, .mat-box td { border: 1px solid #94a3b8; padding: 5px 8px; text-align: left; vertical-align: top; }
+.mat-box th { background: #e2e8f0; font-weight: 700; text-align: center; }
+
+.q-item {
+  margin: 0 0 10px 0;
+  padding: 2px 0;
+  border-bottom: none;
+}
+.q-item.q-open {
+  page-break-inside: auto;
+}
+.q-stem { margin-bottom: 4px; text-align: justify; }
+.q-stem p { margin: 3px 0; }
+.q-stem table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 10.2pt; }
+.q-stem th, .q-stem td { border: 1px solid #94a3b8; padding: 4px 8px; }
+.q-stem th { background: #f1f5f9; font-weight: 700; }
+
+.q-num-btn {
+  display: inline;
+  background: transparent;
+  border: none;
+  border-bottom: none;
+  text-decoration: none;
+  padding: 0 3px 0 0;
+  margin: 0;
+  font: inherit;
+  font-weight: 700;
+  color: #111827;
+  cursor: pointer;
+  border-radius: 3px;
+}
+.q-num-btn:hover {
+  background: #e0edff;
+  color: #1d4ed8;
+}
+.q-judge-badge {
+  display: inline-block; margin-left: 4px; font-size: 10pt; font-weight: 700;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+.q-judge-badge.ok { color: #16a34a; }
+.q-judge-badge.bad { color: #dc2626; }
+
+.q-flex {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+}
+.q-left { flex: 1; min-width: 0; }
+.q-right { flex: 0 0 auto; text-align: center; }
+.q-right svg.geo-svg, .q-right img { max-width: none; display: block; }
+.q-fig-below { margin: 6px 0 6px 14px; text-align: center; }
+.q-fig-below img { max-width: 96%; height: auto; border: 0.5px solid #e2e8f0; }
+
+.opts {
+  display: grid;
+  gap: 3px 16px;
+  margin: 4px 0 2px 16px;
+}
+.opts-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.opts-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.opts-1 { grid-template-columns: 1fr; }
+.mc-opt {
+  display: flex; align-items: baseline; gap: 4px;
+  padding: 2px 6px; border-radius: 4px; cursor: pointer; border: 1px solid transparent;
+}
+.mc-opt:hover { background: #f1f5f9; }
+.mc-opt.selected { background: #eff6ff; border-color: #3b82f6; color: #1e3a8a; font-weight: 600; }
+.mc-opt.correct { background: #f0fdf4; border-color: #22c55e; color: #166534; }
+.mc-opt.wrong { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+.opt-letter { font-weight: 600; flex-shrink: 0; }
+
+.blank {
+  display: inline-block; min-width: 68px; border-bottom: 1.1px solid #111827;
+  margin: 0 4px; height: 1.05em; vertical-align: -2px;
+}
+.blank-long {
+  display: inline-block; min-width: 140px; border-bottom: 1.1px solid #111827;
+  margin: 0 4px; height: 1.05em; vertical-align: -2px;
+}
+.ans-area {
+  margin: 6px 0 8px 0;
+  min-height: 110px;
+  position: relative;
+  border-bottom: 0.5px dashed #e2e8f0;
+  page-break-inside: avoid;
+}
+.essay-lines {
+  margin: 8px 0;
+  min-height: 360px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, #cbd5e1 27px, #cbd5e1 28px);
+}
+.sol-panel {
+  display: none;
+  margin: 6px 0 10px 0;
+  padding: 9px 13px;
+  background: #f8fafc;
+  border-left: 3px solid #2563eb;
+  border-radius: 0 6px 6px 0;
+  font-size: 10.5pt;
+  line-height: 1.5;
+}
+.sol-panel.open { display: block; }
+.sol-ans-row { margin-bottom: 5px; }
+.sol-ans-pill {
+  display: inline-block;
+  background: #eef4ff;
+  color: #1a365d;
+  border: 1px solid #bfdbfe;
+  padding: 2px 9px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 10.2pt;
+}
+.sol-body { color: #1e293b; }
+.sol-body p { margin: 3px 0; }
+svg.tex-svg { display: inline-block; overflow: visible; }
+
+@media print {
+  body { background: #fff; font-size: 11.2pt; line-height: 1.46; }
+  .ix-toolbar, .hw-dock { display: none !important; }
+  .paper-sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+  .sol-panel { display: none !important; }
+  .ans-area { border-bottom: none; }
+  .mc-opt { border-color: transparent !important; background: transparent !important; color: #111827 !important; }
+  .mc-opt.selected { border: 1.2px solid #1d4ed8 !important; background: #eff6ff !important; }
+  .mat-box { background: #fafafa; }
+}
+.hw-dock { display: none !important; }
+  .paper-sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+  .sol-panel { display: none !important; }
+  .ans-area { border-bottom: none; }
+  .mc-opt { border-color: transparent !important; background: transparent !important; color: #111827 !important; }
+  .mc-opt.selected { border: 1.2px solid #1d4ed8 !important; background: #eff6ff !important; }
+  .mat-box { background: #fafafa; }
+}
+
+</style>
+</head>
+<body>
+<div class="ix-toolbar">
+  <div class="ix-brand">2023-2024 天津南开区 · 九上期末 · 英语（交互版）</div>
+  <div id="ix-status" class="ix-status">选择题已作答：0 / 50 题</div>
+  <div class="ix-actions">
+    <button type="button" class="ix-btn ix-btn-primary" onclick="gradeMC()">一键判卷</button>
+    <button type="button" id="btn-toggle-all" class="ix-btn" onclick="toggleAllSol()">展开全部解析</button>
+    <button type="button" class="ix-btn" onclick="resetPaper()">重置</button>
+    <button type="button" class="ix-btn" onclick="window.print()">打印 / 存为 PDF</button>
+  </div>
+</div>
+
+<div class="paper-sheet">
+  <div class="exam-header">
+    <div class="exam-title">天津市南开区 2023-2024 学年度第一学期九年级期末英语试题（笔试部分）</div>
+    <div class="exam-meta">闭卷考试 · 笔试满分：100分（含听力共120分） · 共 66 题</div>
+    <div class="student-info">
+      <div>班级：<span></span></div>
+      <div>姓名：<span></span></div>
+      <div>考号：<span></span></div>
+      <div>成绩：<span></span></div>
+    </div>
+  </div>
+  <div class="sec-title">一、单项选择（本大题共 15 小题，每小题 1 分，共 15 分）</div><div class="sec-intro">从下列每小题所给的 A、B、C、D 四个选项中，选出可以填入空白处的最佳选项。</div><div class="q-item" data-qnum="1"><div class="q-stem"><button type="button" id="btn-sol-q1" class="q-num-btn" onclick="toggleSol(1)" title="点击查看/隐藏解析">1.</button><span class="q-judge-badge"></span> He looked down and saw ________ ant on ________ floor.</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(1, 'A')"><span class="opt-letter">A.</span><span>the; a</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(1, 'B')"><span class="opt-letter">B.</span><span>a; 不填</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(1, 'C')"><span class="opt-letter">C.</span><span>an; a</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(1, 'D')"><span class="opt-letter">D.</span><span>an; the</span></div></div><div id="sol-q1" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：D</span></div><div class="sol-body"><strong>解析：</strong>ant 以元音音素开头表泛指用 an；on the floor 为固定搭配表特指用 the。</div></div></div><div class="q-item" data-qnum="2"><div class="q-stem"><button type="button" id="btn-sol-q2" class="q-num-btn" onclick="toggleSol(2)" title="点击查看/隐藏解析">2.</button><span class="q-judge-badge"></span> Mother’s Day is usually on ________ Sunday in May.</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(2, 'A')"><span class="opt-letter">A.</span><span>two</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(2, 'B')"><span class="opt-letter">B.</span><span>second</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(2, 'C')"><span class="opt-letter">C.</span><span>the two</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(2, 'D')"><span class="opt-letter">D.</span><span>the second</span></div></div><div id="sol-q2" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：D</span></div><div class="sol-body"><strong>解析：</strong>母亲节在五月第二个星期日，序数词 second 前需加定冠词 the。</div></div></div><div class="q-item" data-qnum="3"><div class="q-stem"><button type="button" id="btn-sol-q3" class="q-num-btn" onclick="toggleSol(3)" title="点击查看/隐藏解析">3.</button><span class="q-judge-badge"></span> Don’t worry, Mum. I can look after ________ when I’m home alone.</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(3, 'A')"><span class="opt-letter">A.</span><span>himself</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(3, 'B')"><span class="opt-letter">B.</span><span>yourself</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(3, 'C')"><span class="opt-letter">C.</span><span>myself</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(3, 'D')"><span class="opt-letter">D.</span><span>herself</span></div></div><div id="sol-q3" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>主语为 I，反身代词用 myself。</div></div></div><div class="q-item" data-qnum="4"><div class="q-stem"><button type="button" id="btn-sol-q4" class="q-num-btn" onclick="toggleSol(4)" title="点击查看/隐藏解析">4.</button><span class="q-judge-badge"></span> A little girl was crying. So I went and sat ________ her.</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(4, 'A')"><span class="opt-letter">A.</span><span>beside</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(4, 'B')"><span class="opt-letter">B.</span><span>inside</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(4, 'C')"><span class="opt-letter">C.</span><span>between</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(4, 'D')"><span class="opt-letter">D.</span><span>without</span></div></div><div id="sol-q4" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>beside 表示“在……旁边”，符合坐在哭泣小女孩身旁的语境。</div></div></div><div class="q-item" data-qnum="5"><div class="q-stem"><button type="button" id="btn-sol-q5" class="q-num-btn" onclick="toggleSol(5)" title="点击查看/隐藏解析">5.</button><span class="q-judge-badge"></span> Don’t be ________ when you are young, or you will regret one day.</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(5, 'A')"><span class="opt-letter">A.</span><span>lazy</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(5, 'B')"><span class="opt-letter">B.</span><span>useful</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(5, 'C')"><span class="opt-letter">C.</span><span>simple</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(5, 'D')"><span class="opt-letter">D.</span><span>magical</span></div></div><div id="sol-q5" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>年轻时不要懒惰（lazy），否则将来会后悔。</div></div></div><div class="q-item" data-qnum="6"><div class="q-stem"><button type="button" id="btn-sol-q6" class="q-num-btn" onclick="toggleSol(6)" title="点击查看/隐藏解析">6.</button><span class="q-judge-badge"></span> Liu Xiang, as a sports hero, is still a symbol of ________ and success.</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(6, 'A')"><span class="opt-letter">A.</span><span>standard</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(6, 'B')"><span class="opt-letter">B.</span><span>courage</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(6, 'C')"><span class="opt-letter">C.</span><span>subject</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(6, 'D')"><span class="opt-letter">D.</span><span>decision</span></div></div><div id="sol-q6" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：B</span></div><div class="sol-body"><strong>解析：</strong>a symbol of courage and success 意为“勇气和成功的象征”。</div></div></div><div class="q-item" data-qnum="7"><div class="q-stem"><button type="button" id="btn-sol-q7" class="q-num-btn" onclick="toggleSol(7)" title="点击查看/隐藏解析">7.</button><span class="q-judge-badge"></span> —I can’t find my dictionary.<br>—Have you used it ________?</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(7, 'A')"><span class="opt-letter">A.</span><span>quickly</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(7, 'B')"><span class="opt-letter">B.</span><span>suddenly</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(7, 'C')"><span class="opt-letter">C.</span><span>recently</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(7, 'D')"><span class="opt-letter">D.</span><span>loudly</span></div></div><div id="sol-q7" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>现在完成时常与 recently（最近）连用。</div></div></div><div class="q-item" data-qnum="8"><div class="q-stem"><button type="button" id="btn-sol-q8" class="q-num-btn" onclick="toggleSol(8)" title="点击查看/隐藏解析">8.</button><span class="q-judge-badge"></span> Be patient. I’m sure we can ________ these little difficulties.</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(8, 'A')"><span class="opt-letter">A.</span><span>store</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(8, 'B')"><span class="opt-letter">B.</span><span>repair</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(8, 'C')"><span class="opt-letter">C.</span><span>solve</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(8, 'D')"><span class="opt-letter">D.</span><span>spread</span></div></div><div id="sol-q8" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>solve difficulties 意为“解决困难”。</div></div></div><div class="q-item" data-qnum="9"><div class="q-stem"><button type="button" id="btn-sol-q9" class="q-num-btn" onclick="toggleSol(9)" title="点击查看/隐藏解析">9.</button><span class="q-judge-badge"></span> He was a ________ father. One day he left his son on the bus.</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(9, 'A')"><span class="opt-letter">A.</span><span>careful</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(9, 'B')"><span class="opt-letter">B.</span><span>careless</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(9, 'C')"><span class="opt-letter">C.</span><span>carefully</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(9, 'D')"><span class="opt-letter">D.</span><span>carelessness</span></div></div><div id="sol-q9" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：B</span></div><div class="sol-body"><strong>解析：</strong>把儿子忘在公交车上是粗心的（careless），修饰名词 father 用形容词。</div></div></div><div class="q-item" data-qnum="10"><div class="q-stem"><button type="button" id="btn-sol-q10" class="q-num-btn" onclick="toggleSol(10)" title="点击查看/隐藏解析">10.</button><span class="q-judge-badge"></span> Liu Xiang ________ at first to train for the high jump.</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(10, 'A')"><span class="opt-letter">A.</span><span>encourages</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(10, 'B')"><span class="opt-letter">B.</span><span>encouraged</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(10, 'C')"><span class="opt-letter">C.</span><span>is encouraged</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(10, 'D')"><span class="opt-letter">D.</span><span>was encouraged</span></div></div><div id="sol-q10" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：D</span></div><div class="sol-body"><strong>解析：</strong>刘翔起初被鼓励练跳高，发生在过去且为被动关系，用一般过去时被动语态 was encouraged。</div></div></div><div class="q-item" data-qnum="11"><div class="q-stem"><button type="button" id="btn-sol-q11" class="q-num-btn" onclick="toggleSol(11)" title="点击查看/隐藏解析">11.</button><span class="q-judge-badge"></span> <em>The Adventures of Tom Sawyer</em> ________ by people around the world now.</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(11, 'A')"><span class="opt-letter">A.</span><span>was read</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(11, 'B')"><span class="opt-letter">B.</span><span>was reading</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(11, 'C')"><span class="opt-letter">C.</span><span>is read</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(11, 'D')"><span class="opt-letter">D.</span><span>is reading</span></div></div><div id="sol-q11" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>由 by people 和 now 可知用一般现在时被动语态 is read。</div></div></div><div class="q-item" data-qnum="12"><div class="q-stem"><button type="button" id="btn-sol-q12" class="q-num-btn" onclick="toggleSol(12)" title="点击查看/隐藏解析">12.</button><span class="q-judge-badge"></span> There will be more e-books in the near future. But I don’t think paper books ________ by e-books.</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(12, 'A')"><span class="opt-letter">A.</span><span>replaced</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(12, 'B')"><span class="opt-letter">B.</span><span>will replace</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(12, 'C')"><span class="opt-letter">C.</span><span>was replaced</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(12, 'D')"><span class="opt-letter">D.</span><span>will be replaced</span></div></div><div id="sol-q12" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：D</span></div><div class="sol-body"><strong>解析：</strong>由 in the near future 和 by e-books 可知用一般将来时被动语态 will be replaced。</div></div></div><div class="q-item" data-qnum="13"><div class="q-stem"><button type="button" id="btn-sol-q13" class="q-num-btn" onclick="toggleSol(13)" title="点击查看/隐藏解析">13.</button><span class="q-judge-badge"></span> Beijing is the capital of China. Thousands of people ________ Beijing every year.</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(13, 'A')"><span class="opt-letter">A.</span><span>visit</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(13, 'B')"><span class="opt-letter">B.</span><span>visited</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(13, 'C')"><span class="opt-letter">C.</span><span>is visiting</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(13, 'D')"><span class="opt-letter">D.</span><span>are visiting</span></div></div><div id="sol-q13" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>every year 表经常性动作，主语为复数，用一般现在时 visit。</div></div></div><div class="q-item" data-qnum="14"><div class="q-stem"><button type="button" id="btn-sol-q14" class="q-num-btn" onclick="toggleSol(14)" title="点击查看/隐藏解析">14.</button><span class="q-judge-badge"></span> I ________ angry if my daughter ________ the truth.</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(14, 'A')"><span class="opt-letter">A.</span><span>am; will tell</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(14, 'B')"><span class="opt-letter">B.</span><span>won’t be; told</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(14, 'C')"><span class="opt-letter">C.</span><span>will be; tell</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(14, 'D')"><span class="opt-letter">D.</span><span>won’t be; tells</span></div></div><div id="sol-q14" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：D</span></div><div class="sol-body"><strong>解析：</strong>if 引导条件状语从句遵循“主将从现”，且语意为“如果说实话我不会生气”，选 D。</div></div></div><div class="q-item" data-qnum="15"><div class="q-stem"><button type="button" id="btn-sol-q15" class="q-num-btn" onclick="toggleSol(15)" title="点击查看/隐藏解析">15.</button><span class="q-judge-badge"></span> —Will you go abroad to study?<br>—________</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(15, 'A')"><span class="opt-letter">A.</span><span>You bet!</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(15, 'B')"><span class="opt-letter">B.</span><span>Nice work.</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(15, 'C')"><span class="opt-letter">C.</span><span>Thanks.</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(15, 'D')"><span class="opt-letter">D.</span><span>Here it is.</span></div></div><div id="sol-q15" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>You bet! 意为“当然！一定！”，用于肯定回应。</div></div></div><div class="sec-title">二、完形填空（本大题共 10 小题，每小题 1 分，共 10 分）</div><div class="sec-intro">阅读下面短文，掌握其大意，选出最佳选项。</div><div class="q-item" data-qnum="16"><div class="sec-intro">二、完形填空（本大题共 10 小题，每小题 1 分，共 10 分）</div><div class="mat-box">
+<p><em>Home Alone</em> is a very funny 1990 American film. It tells a story about a boy who is accidentally left alone at home.</p>
+<p>One night <u>&nbsp;16&nbsp;</u> Christmas, the McAlister family meet at their home. They’re planning to <u>&nbsp;17&nbsp;</u> to Paris for the coming holiday and are busy getting ready. 8-year-old Kevin is the youngest child and is fighting with his brothers, sisters and his cousins. When he goes to bed, he is so mad that he wishes all his family would <u>&nbsp;18&nbsp;</u>. In the morning, everyone wakes up very <u>&nbsp;19&nbsp;</u>. They are all in a hurry to get to the airport, so they forget Kevin and he is left alone at home by accident.</p>
+<p>Kevin is alone, but he is very happy at first. His terrible family has gone. His <u>&nbsp;20&nbsp;</u> has come true. He watches TV, eats lots of fast food and plays games. He has a good time.</p>
+<p>But later on, he goes out and hears two <u>&nbsp;21&nbsp;</u> men called Harry and Marv planning to steal in his house. He goes home and plans some very funny ways to <u>&nbsp;22&nbsp;</u> them.</p>
+<p>Many things in the house get broken as Kevin tries to stop them. Finally, the <u>&nbsp;23&nbsp;</u> come and the men are taken away.</p>
+<p>The house is now a mess, <u>&nbsp;24&nbsp;</u> Kevin tidies it up and waits for his parents. They get back from Paris and are very happy to find that Kevin is <u>&nbsp;25&nbsp;</u>.</p>
+</div><div class="q-stem"><button type="button" id="btn-sol-q16" class="q-num-btn" onclick="toggleSol(16)" title="点击查看/隐藏解析">16.</button><span class="q-judge-badge"></span> 完形填空第 16 空：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(16, 'A')"><span class="opt-letter">A.</span><span>before</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(16, 'B')"><span class="opt-letter">B.</span><span>at</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(16, 'C')"><span class="opt-letter">C.</span><span>on</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(16, 'D')"><span class="opt-letter">D.</span><span>from</span></div></div><div id="sol-q16" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>圣诞节前夕的一晚，One night before Christmas。</div></div></div><div class="q-item" data-qnum="17"><div class="q-stem"><button type="button" id="btn-sol-q17" class="q-num-btn" onclick="toggleSol(17)" title="点击查看/隐藏解析">17.</button><span class="q-judge-badge"></span> 完形填空第 17 空：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(17, 'A')"><span class="opt-letter">A.</span><span>ride</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(17, 'B')"><span class="opt-letter">B.</span><span>drive</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(17, 'C')"><span class="opt-letter">C.</span><span>fly</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(17, 'D')"><span class="opt-letter">D.</span><span>walk</span></div></div><div id="sol-q17" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>由下文 get to the airport 可知是坐飞机（fly）去巴黎。</div></div></div><div class="q-item" data-qnum="18"><div class="q-stem"><button type="button" id="btn-sol-q18" class="q-num-btn" onclick="toggleSol(18)" title="点击查看/隐藏解析">18.</button><span class="q-judge-badge"></span> 完形填空第 18 空：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(18, 'A')"><span class="opt-letter">A.</span><span>run in</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(18, 'B')"><span class="opt-letter">B.</span><span>come out</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(18, 'C')"><span class="opt-letter">C.</span><span>fall down</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(18, 'D')"><span class="opt-letter">D.</span><span>go away</span></div></div><div id="sol-q18" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：D</span></div><div class="sol-body"><strong>解析：</strong>凯文很生气，希望家人都离开（go away）。</div></div></div><div class="q-item" data-qnum="19"><div class="q-stem"><button type="button" id="btn-sol-q19" class="q-num-btn" onclick="toggleSol(19)" title="点击查看/隐藏解析">19.</button><span class="q-judge-badge"></span> 完形填空第 19 空：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(19, 'A')"><span class="opt-letter">A.</span><span>early</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(19, 'B')"><span class="opt-letter">B.</span><span>late</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(19, 'C')"><span class="opt-letter">C.</span><span>quickly</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(19, 'D')"><span class="opt-letter">D.</span><span>easily</span></div></div><div id="sol-q19" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：B</span></div><div class="sol-body"><strong>解析：</strong>由下文 in a hurry to get to the airport 可知大家起晚了（late）。</div></div></div><div class="q-item" data-qnum="20"><div class="q-stem"><button type="button" id="btn-sol-q20" class="q-num-btn" onclick="toggleSol(20)" title="点击查看/隐藏解析">20.</button><span class="q-judge-badge"></span> 完形填空第 20 空：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(20, 'A')"><span class="opt-letter">A.</span><span>wish</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(20, 'B')"><span class="opt-letter">B.</span><span>plan</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(20, 'C')"><span class="opt-letter">C.</span><span>promise</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(20, 'D')"><span class="opt-letter">D.</span><span>order</span></div></div><div id="sol-q20" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>呼应前文 wishes all his family would go away，愿望（wish）成真。</div></div></div><div class="q-item" data-qnum="21"><div class="q-stem"><button type="button" id="btn-sol-q21" class="q-num-btn" onclick="toggleSol(21)" title="点击查看/隐藏解析">21.</button><span class="q-judge-badge"></span> 完形填空第 21 空：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(21, 'A')"><span class="opt-letter">A.</span><span>brave</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(21, 'B')"><span class="opt-letter">B.</span><span>nice</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(21, 'C')"><span class="opt-letter">C.</span><span>bad</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(21, 'D')"><span class="opt-letter">D.</span><span>honest</span></div></div><div id="sol-q21" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>企图入室行窃的是两个坏人（bad）。</div></div></div><div class="q-item" data-qnum="22"><div class="q-stem"><button type="button" id="btn-sol-q22" class="q-num-btn" onclick="toggleSol(22)" title="点击查看/隐藏解析">22.</button><span class="q-judge-badge"></span> 完形填空第 22 空：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(22, 'A')"><span class="opt-letter">A.</span><span>kill</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(22, 'B')"><span class="opt-letter">B.</span><span>catch</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(22, 'C')"><span class="opt-letter">C.</span><span>please</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(22, 'D')"><span class="opt-letter">D.</span><span>treat</span></div></div><div id="sol-q22" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：B</span></div><div class="sol-body"><strong>解析：</strong>想出搞笑办法抓住（catch）小偷。</div></div></div><div class="q-item" data-qnum="23"><div class="q-stem"><button type="button" id="btn-sol-q23" class="q-num-btn" onclick="toggleSol(23)" title="点击查看/隐藏解析">23.</button><span class="q-judge-badge"></span> 完形填空第 23 空：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(23, 'A')"><span class="opt-letter">A.</span><span>police</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(23, 'B')"><span class="opt-letter">B.</span><span>family</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(23, 'C')"><span class="opt-letter">C.</span><span>band</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(23, 'D')"><span class="opt-letter">D.</span><span>class</span></div></div><div id="sol-q23" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>最后警察（police）赶来把小偷带走了。</div></div></div><div class="q-item" data-qnum="24"><div class="q-stem"><button type="button" id="btn-sol-q24" class="q-num-btn" onclick="toggleSol(24)" title="点击查看/隐藏解析">24.</button><span class="q-judge-badge"></span> 完形填空第 24 空：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(24, 'A')"><span class="opt-letter">A.</span><span>or</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(24, 'B')"><span class="opt-letter">B.</span><span>when</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(24, 'C')"><span class="opt-letter">C.</span><span>so</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(24, 'D')"><span class="opt-letter">D.</span><span>as</span></div></div><div id="sol-q24" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>屋里一团糟，所以（so）凯文把房子收拾干净。</div></div></div><div class="q-item" data-qnum="25"><div class="q-stem"><button type="button" id="btn-sol-q25" class="q-num-btn" onclick="toggleSol(25)" title="点击查看/隐藏解析">25.</button><span class="q-judge-badge"></span> 完形填空第 25 空：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(25, 'A')"><span class="opt-letter">A.</span><span>active</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(25, 'B')"><span class="opt-letter">B.</span><span>quiet</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(25, 'C')"><span class="opt-letter">C.</span><span>free</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(25, 'D')"><span class="opt-letter">D.</span><span>safe</span></div></div><div id="sol-q25" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：D</span></div><div class="sol-body"><strong>解析：</strong>父母回来发现凯文安然无恙（safe）非常高兴。</div></div></div><div class="sec-title">三、阅读理解（本大题共 20 小题；26–40 每小题 2 分，41–45 每小题 1 分，共 35 分）</div><div class="sec-intro">阅读下面材料，从各题所给选项中选出最佳答案。</div><div class="q-item" data-qnum="26"><div class="sec-intro">阅读理解 A 篇（26–30 题）</div><div class="mat-box">
+<p>Now, the First Photo Competition is held in our city. We have received many wonderful pictures. But we can’t give prizes to everyone. There are four kinds of prizes for our winners.</p>
+<table style="width:100%;border-collapse:collapse;margin:6px 0;font-size:0.92em;">
+  <tr style="background:#eef2f7;"><th style="border:1px solid #cbd5e1;padding:4px 8px;">Kinds</th><th style="border:1px solid #cbd5e1;padding:4px 8px;">Winners</th><th style="border:1px solid #cbd5e1;padding:4px 8px;">Works</th><th style="border:1px solid #cbd5e1;padding:4px 8px;">Date</th></tr>
+  <tr><td rowspan="3" style="border:1px solid #cbd5e1;padding:4px 8px;">Beautiful nature</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">Li Hao</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">Xiangshan Park</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">2023-10-26</td></tr>
+  <tr><td style="border:1px solid #cbd5e1;padding:4px 8px;">Zhou Ying</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">Beihai Beach</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">2022-11-02</td></tr>
+  <tr><td style="border:1px solid #cbd5e1;padding:4px 8px;">Wang Li</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">Xianglu Peak</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">2023-01-08</td></tr>
+  <tr><td rowspan="3" style="border:1px solid #cbd5e1;padding:4px 8px;">Historic China</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">Li Weiyuan</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">The Summer Palace</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">2022-12-20</td></tr>
+  <tr><td style="border:1px solid #cbd5e1;padding:4px 8px;">Tong Hua</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">The Great Wall</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">2022-09-15</td></tr>
+  <tr><td style="border:1px solid #cbd5e1;padding:4px 8px;">Zhao Tiantian</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">The Forbidden City</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">2023-08-08</td></tr>
+  <tr><td rowspan="2" style="border:1px solid #cbd5e1;padding:4px 8px;">Lovely animals</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">Ouyang Su</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">Kangaroos</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">2023-04-25</td></tr>
+  <tr><td style="border:1px solid #cbd5e1;padding:4px 8px;">Zhu Ting</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">A panda and its baby</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">2022-08-18</td></tr>
+  <tr><td rowspan="3" style="border:1px solid #cbd5e1;padding:4px 8px;">Modern China</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">Qin Heyue</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">Pudong New Area in Shanghai</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">2023-10-26</td></tr>
+  <tr><td style="border:1px solid #cbd5e1;padding:4px 8px;">Meng Ziqin</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">Victoria Harbour in Hong Kong</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">2023-09-20</td></tr>
+  <tr><td style="border:1px solid #cbd5e1;padding:4px 8px;">Bai Xinxin</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">Window of the world in Shenzhen</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">2022-03-11</td></tr>
+</table>
+</div><div class="q-stem"><button type="button" id="btn-sol-q26" class="q-num-btn" onclick="toggleSol(26)" title="点击查看/隐藏解析">26.</button><span class="q-judge-badge"></span> How many photo competitions were held in the city before?</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(26, 'A')"><span class="opt-letter">A.</span><span>None.</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(26, 'B')"><span class="opt-letter">B.</span><span>One.</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(26, 'C')"><span class="opt-letter">C.</span><span>Two.</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(26, 'D')"><span class="opt-letter">D.</span><span>Three.</span></div></div><div id="sol-q26" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>由 the First Photo Competition 可知以前从未举办过（None）。</div></div></div><div class="q-item" data-qnum="27"><div class="q-stem"><button type="button" id="btn-sol-q27" class="q-num-btn" onclick="toggleSol(27)" title="点击查看/隐藏解析">27.</button><span class="q-judge-badge"></span> There are ________ winners in this competition.</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(27, 'A')"><span class="opt-letter">A.</span><span>four</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(27, 'B')"><span class="opt-letter">B.</span><span>eight</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(27, 'C')"><span class="opt-letter">C.</span><span>eleven</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(27, 'D')"><span class="opt-letter">D.</span><span>twelve</span></div></div><div id="sol-q27" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>表格中四类获奖人数为 3+3+2+3=11 人。</div></div></div><div class="q-item" data-qnum="28"><div class="q-stem"><button type="button" id="btn-sol-q28" class="q-num-btn" onclick="toggleSol(28)" title="点击查看/隐藏解析">28.</button><span class="q-judge-badge"></span> Which pictures of the following were taken on the same day?</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(28, 'A')"><span class="opt-letter">A.</span><span>Xiangshan Park and Pudong New Area in Shanghai.</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(28, 'B')"><span class="opt-letter">B.</span><span>Beihai Beach and Victoria Harbour in Hong Kong.</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(28, 'C')"><span class="opt-letter">C.</span><span>Xianglu Peak and Window of the world in Shenzhen.</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(28, 'D')"><span class="opt-letter">D.</span><span>The Great Wall and the Forbidden City.</span></div></div><div id="sol-q28" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>Xiangshan Park 与 Pudong New Area in Shanghai 的拍摄日期均为 2023-10-26。</div></div></div><div class="q-item" data-qnum="29"><div class="q-stem"><button type="button" id="btn-sol-q29" class="q-num-btn" onclick="toggleSol(29)" title="点击查看/隐藏解析">29.</button><span class="q-judge-badge"></span> ________ belongs to Historic China.</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(29, 'A')"><span class="opt-letter">A.</span><span>Beihai Beach</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(29, 'B')"><span class="opt-letter">B.</span><span>Kangaroos</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(29, 'C')"><span class="opt-letter">C.</span><span>The Forbidden City</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(29, 'D')"><span class="opt-letter">D.</span><span>Xianglu Peak</span></div></div><div id="sol-q29" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>表格中 The Forbidden City 属于 Historic China 组别。</div></div></div><div class="q-item" data-qnum="30"><div class="q-stem"><button type="button" id="btn-sol-q30" class="q-num-btn" onclick="toggleSol(30)" title="点击查看/隐藏解析">30.</button><span class="q-judge-badge"></span> Who took a photo of a panda and its baby?</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(30, 'A')"><span class="opt-letter">A.</span><span>Wang Li.</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(30, 'B')"><span class="opt-letter">B.</span><span>Zhu Ting.</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(30, 'C')"><span class="opt-letter">C.</span><span>Ouyang Su.</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(30, 'D')"><span class="opt-letter">D.</span><span>Bai Xinxin.</span></div></div><div id="sol-q30" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：B</span></div><div class="sol-body"><strong>解析：</strong>表格中 A panda and its baby 的作者是 Zhu Ting。</div></div></div><div class="q-item" data-qnum="31"><div class="sec-intro">阅读理解 B 篇（31–35 题）</div><div class="mat-box">
+<p>In order to better record the exciting moments of the Beijing Winter Olympics, China had developed a series of high-speed cameras. Among them, Lie Bao is the most well-known.</p>
+<p>Lie Bao is developed by China Media Group, especially for broadcasting (播送) speed skating events at Beijing 2022.</p>
+<p>Experts said that during the speed skating race, the athletes (运动员) could reach a speed of 15 to 18 meters per second (秒). The camera should be as fast as the athletes. Lie Bao can reach a speed of 25 meters per second, or 90 kilometers per hour. So it could closely catch the athletes. Not everyone could go to the National Speed Skating Oval to watch the games, but we were able to follow every move of the skaters, including the look on their faces.</p>
+<p>After the Olympics, the high-speed Lie Bao camera is going to be used in sports training. It can help coaches better record the athletes’ moves.</p>
+</div><div class="q-stem"><button type="button" id="btn-sol-q31" class="q-num-btn" onclick="toggleSol(31)" title="点击查看/隐藏解析">31.</button><span class="q-judge-badge"></span> What is Lie Bao?</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(31, 'A')"><span class="opt-letter">A.</span><span>A volunteer of the Olympics.</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(31, 'B')"><span class="opt-letter">B.</span><span>A high-speed camera.</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(31, 'C')"><span class="opt-letter">C.</span><span>A kind of animal.</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(31, 'D')"><span class="opt-letter">D.</span><span>A sport star.</span></div></div><div id="sol-q31" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：B</span></div><div class="sol-body"><strong>解析：</strong>首段指出“猎豹”是一台高速摄像机（a high-speed camera）。</div></div></div><div class="q-item" data-qnum="32"><div class="q-stem"><button type="button" id="btn-sol-q32" class="q-num-btn" onclick="toggleSol(32)" title="点击查看/隐藏解析">32.</button><span class="q-judge-badge"></span> Why did China Media Group develop Lie Bao?</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(32, 'A')"><span class="opt-letter">A.</span><span>To broadcast speed skating events at Beijing 2022.</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(32, 'B')"><span class="opt-letter">B.</span><span>To broadcast speed skiing events at Beijing 2022.</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(32, 'C')"><span class="opt-letter">C.</span><span>To broadcast speed skating events at Beijing 2021.</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(32, 'D')"><span class="opt-letter">D.</span><span>To broadcast speed skiing events at Beijing 2021.</span></div></div><div id="sol-q32" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>第二段原文：especially for broadcasting speed skating events at Beijing 2022。</div></div></div><div class="q-item" data-qnum="33"><div class="q-stem"><button type="button" id="btn-sol-q33" class="q-num-btn" onclick="toggleSol(33)" title="点击查看/隐藏解析">33.</button><span class="q-judge-badge"></span> How fast can Lie Bao move?</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(33, 'A')"><span class="opt-letter">A.</span><span>15 m/s.</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(33, 'B')"><span class="opt-letter">B.</span><span>18 m/s.</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(33, 'C')"><span class="opt-letter">C.</span><span>25 m/s.</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(33, 'D')"><span class="opt-letter">D.</span><span>9,000 m/s.</span></div></div><div id="sol-q33" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>第三段原文：Lie Bao can reach a speed of 25 meters per second。</div></div></div><div class="q-item" data-qnum="34"><div class="q-stem"><button type="button" id="btn-sol-q34" class="q-num-btn" onclick="toggleSol(34)" title="点击查看/隐藏解析">34.</button><span class="q-judge-badge"></span> What will Lie Bao be used for after the Olympics?</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(34, 'A')"><span class="opt-letter">A.</span><span>Outdoor games.</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(34, 'B')"><span class="opt-letter">B.</span><span>Film making.</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(34, 'C')"><span class="opt-letter">C.</span><span>News broadcasting.</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(34, 'D')"><span class="opt-letter">D.</span><span>Sports training.</span></div></div><div id="sol-q34" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：D</span></div><div class="sol-body"><strong>解析：</strong>末段原文：is going to be used in sports training。</div></div></div><div class="q-item" data-qnum="35"><div class="q-stem"><button type="button" id="btn-sol-q35" class="q-num-btn" onclick="toggleSol(35)" title="点击查看/隐藏解析">35.</button><span class="q-judge-badge"></span> Which of the following sentences is NOT right?</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(35, 'A')"><span class="opt-letter">A.</span><span>There are no high speed cameras except Lie Bao.</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(35, 'B')"><span class="opt-letter">B.</span><span>The Beijing Winter Olympics was held in 2022.</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(35, 'C')"><span class="opt-letter">C.</span><span>Lie Bao can move faster than the athletes during the race.</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(35, 'D')"><span class="opt-letter">D.</span><span>Lie Bao helps people watch every move of the skaters.</span></div></div><div id="sol-q35" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>首段说研发了一系列（a series of）高速摄像机，猎豹只是其中最著名的，故 A 错误。</div></div></div><div class="q-item" data-qnum="36"><div class="sec-intro">阅读理解 C 篇（36–40 题）</div><div class="mat-box">
+<p>China’s rising shooting star Huang Yuting got both the individual (个人) and team golds in the women’s 10m air rifle at Hangzhou Asian Games in 2023.</p>
+<p>During the competition, Huang Yuting showed excellent calmness for her age. “I’m very happy. I didn’t think about winning two gold medals. I take great pride in offering the best to our country,” said Huang Yuting. “To be honest, I had a little bit ups and downs in mindset (心态) before the competition, but I managed to tune myself up and tried my best to do everything right, which led to my success,” she added.</p>
+<p>Huang Yuting was born in 2006 in Huangyan district, Taizhou, Zhejiang province. Her journey into shooting began in the summer of 2016 when the district’s youth sports school rifle team chose talent at her school. The selection test for team members was hard, but Huang Yuting was considered excellent. Following her successful selection into the summer training camp, Huang Yuting’s ability quickly emerged (显露).</p>
+<p>In 2017, she joined the Huangyan Youth Sports School rifle team and in 2020, she was chosen to the Zhejiang Provincial Shooting Team. During the Paris Olympic cycle, she became a leading figure in the women’s 10m air rifle event. At the 2022 Shooting World Championships, at just 16 years old, Huang won two gold and one silver medals, which means she caught the chance for the Chinese team at the Paris Olympics in 2024.</p>
+</div><div class="q-stem"><button type="button" id="btn-sol-q36" class="q-num-btn" onclick="toggleSol(36)" title="点击查看/隐藏解析">36.</button><span class="q-judge-badge"></span> How old was Huang Yuting when she got golds at Hangzhou Asian Games?</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(36, 'A')"><span class="opt-letter">A.</span><span>17.</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(36, 'B')"><span class="opt-letter">B.</span><span>20.</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(36, 'C')"><span class="opt-letter">C.</span><span>22.</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(36, 'D')"><span class="opt-letter">D.</span><span>23.</span></div></div><div id="sol-q36" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>2006 年出生，2023 年杭州亚运会时 17 岁。</div></div></div><div class="q-item" data-qnum="37"><div class="q-stem"><button type="button" id="btn-sol-q37" class="q-num-btn" onclick="toggleSol(37)" title="点击查看/隐藏解析">37.</button><span class="q-judge-badge"></span> What made Huang Yuting succeed at Hangzhou Asian Games?<br>①her excellent calmness　②a little bit ups and downs　③tuning her mindset　④trying her best</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(37, 'A')"><span class="opt-letter">A.</span><span>②③④</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(37, 'B')"><span class="opt-letter">B.</span><span>①②④</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(37, 'C')"><span class="opt-letter">C.</span><span>①②③</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(37, 'D')"><span class="opt-letter">D.</span><span>①③④</span></div></div><div id="sol-q37" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：D</span></div><div class="sol-body"><strong>解析：</strong>第二段说明冷静、调整心态和竭尽全力是她成功的原因，排除②。</div></div></div><div class="q-item" data-qnum="38"><div class="q-stem"><button type="button" id="btn-sol-q38" class="q-num-btn" onclick="toggleSol(38)" title="点击查看/隐藏解析">38.</button><span class="q-judge-badge"></span> How did Huang Yuting begin her journey into shooting according to the passage?</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(38, 'A')"><span class="opt-letter">A.</span><span>Shooting is her hobby all the time.</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(38, 'B')"><span class="opt-letter">B.</span><span>She was not very good at study at school.</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(38, 'C')"><span class="opt-letter">C.</span><span>She has the ability to do everything right.</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(38, 'D')"><span class="opt-letter">D.</span><span>She was chosen into a youth sports school rifle team.</span></div></div><div id="sol-q38" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：D</span></div><div class="sol-body"><strong>解析：</strong>第三段说明 2016 年夏区少体校步枪队选材时她被选中。</div></div></div><div class="q-item" data-qnum="39"><div class="q-stem"><button type="button" id="btn-sol-q39" class="q-num-btn" onclick="toggleSol(39)" title="点击查看/隐藏解析">39.</button><span class="q-judge-badge"></span> How many medals did Huang Yuting get at the age of 16?</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(39, 'A')"><span class="opt-letter">A.</span><span>One.</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(39, 'B')"><span class="opt-letter">B.</span><span>Two.</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(39, 'C')"><span class="opt-letter">C.</span><span>Three.</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(39, 'D')"><span class="opt-letter">D.</span><span>Four.</span></div></div><div id="sol-q39" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>末段：at just 16 years old, Huang won two gold and one silver medals，共 3 枚。</div></div></div><div class="q-item" data-qnum="40"><div class="q-stem"><button type="button" id="btn-sol-q40" class="q-num-btn" onclick="toggleSol(40)" title="点击查看/隐藏解析">40.</button><span class="q-judge-badge"></span> Where is the passage probably from?</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(40, 'A')"><span class="opt-letter">A.</span><span>A famous book.</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(40, 'B')"><span class="opt-letter">B.</span><span>A local newspaper.</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(40, 'C')"><span class="opt-letter">C.</span><span>A textbook for students.</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(40, 'D')"><span class="opt-letter">D.</span><span>A humorous cartoon.</span></div></div><div id="sol-q40" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：B</span></div><div class="sol-body"><strong>解析：</strong>本文为人物新闻报道，最可能出自报纸（A local newspaper）。</div></div></div><div class="q-item" data-qnum="41"><div class="sec-intro">阅读理解 D 篇（41–45 题，六选五）</div><div class="mat-box">
+<p>阅读下面的材料，选择能够概括每段大意的句子。（选项中有一项是多余的）</p>
+<p><strong>Welcome to the town’s greatest attraction—Adam Square!</strong></p>
+<p><u>&nbsp;41&nbsp;</u> Adam Square is right in the center of the town. It’s on Adam Street. It’s next to the WalMart Supermarket and across from the bank. There are lots of restaurants and coffee shops there.</p>
+<p><u>&nbsp;42&nbsp;</u> You can walk around the shops, or you can have a cup of coffee. Try one of the popular coffee shops such as Domino. For a good meal, go to Pate’s Pizzeria. It’s really good and not too expensive.</p>
+<p><u>&nbsp;43&nbsp;</u> Why not visit Prince’s Park? It’s a good place for children. Take the Number 32 Bus to Market Square: you can buy fruit and vegetables there. If you like historic buildings, visit the Church of St. Nicholas.</p>
+<p><u>&nbsp;44&nbsp;</u> Come to Adam Square by bike. And it’s OK to come here on foot. But you can’t drive in Adam Square because there are no places for parking. Or you can take a taxi if you like.</p>
+<p><u>&nbsp;45&nbsp;</u> It’s a little far from the station. It’s about 40 minutes’ walk. You can get there by bike in 20 minutes. But it will only take you 10 minutes to be there in a taxi.</p>
+<div style="margin:6px 0;padding:6px 10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:4px;">
+A. Where is it?　　B. How do you get there?　　C. What can you do there?<br>
+D. How far is it from the supermarket?　　E. Are there other places you can go to?　　F. How long does it take to get there from the station?
+</div>
+</div><div class="q-stem"><button type="button" id="btn-sol-q41" class="q-num-btn" onclick="toggleSol(41)" title="点击查看/隐藏解析">41.</button><span class="q-judge-badge"></span> 第 41 空最佳标题：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(41, 'A')"><span class="opt-letter">A.</span><span>A</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(41, 'B')"><span class="opt-letter">B.</span><span>B</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(41, 'C')"><span class="opt-letter">C.</span><span>C</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(41, 'D')"><span class="opt-letter">D.</span><span>D</span></div><div class="mc-opt" data-opt="E" onclick="selectOption(41, 'E')"><span class="opt-letter">E.</span><span>E</span></div><div class="mc-opt" data-opt="F" onclick="selectOption(41, 'F')"><span class="opt-letter">F.</span><span>F</span></div></div><div id="sol-q41" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>本段介绍亚当广场的地理位置，对应 A. Where is it?。</div></div></div><div class="q-item" data-qnum="42"><div class="q-stem"><button type="button" id="btn-sol-q42" class="q-num-btn" onclick="toggleSol(42)" title="点击查看/隐藏解析">42.</button><span class="q-judge-badge"></span> 第 42 空最佳标题：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(42, 'A')"><span class="opt-letter">A.</span><span>A</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(42, 'B')"><span class="opt-letter">B.</span><span>B</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(42, 'C')"><span class="opt-letter">C.</span><span>C</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(42, 'D')"><span class="opt-letter">D.</span><span>D</span></div><div class="mc-opt" data-opt="E" onclick="selectOption(42, 'E')"><span class="opt-letter">E.</span><span>E</span></div><div class="mc-opt" data-opt="F" onclick="selectOption(42, 'F')"><span class="opt-letter">F.</span><span>F</span></div></div><div id="sol-q42" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>本段介绍在广场购物、喝咖啡、吃饭等活动，对应 C. What can you do there?。</div></div></div><div class="q-item" data-qnum="43"><div class="q-stem"><button type="button" id="btn-sol-q43" class="q-num-btn" onclick="toggleSol(43)" title="点击查看/隐藏解析">43.</button><span class="q-judge-badge"></span> 第 43 空最佳标题：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(43, 'A')"><span class="opt-letter">A.</span><span>A</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(43, 'B')"><span class="opt-letter">B.</span><span>B</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(43, 'C')"><span class="opt-letter">C.</span><span>C</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(43, 'D')"><span class="opt-letter">D.</span><span>D</span></div><div class="mc-opt" data-opt="E" onclick="selectOption(43, 'E')"><span class="opt-letter">E.</span><span>E</span></div><div class="mc-opt" data-opt="F" onclick="selectOption(43, 'F')"><span class="opt-letter">F.</span><span>F</span></div></div><div id="sol-q43" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：E</span></div><div class="sol-body"><strong>解析：</strong>本段推荐附近的公园、市场和教堂，对应 E. Are there other places you can go to?。</div></div></div><div class="q-item" data-qnum="44"><div class="q-stem"><button type="button" id="btn-sol-q44" class="q-num-btn" onclick="toggleSol(44)" title="点击查看/隐藏解析">44.</button><span class="q-judge-badge"></span> 第 44 空最佳标题：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(44, 'A')"><span class="opt-letter">A.</span><span>A</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(44, 'B')"><span class="opt-letter">B.</span><span>B</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(44, 'C')"><span class="opt-letter">C.</span><span>C</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(44, 'D')"><span class="opt-letter">D.</span><span>D</span></div><div class="mc-opt" data-opt="E" onclick="selectOption(44, 'E')"><span class="opt-letter">E.</span><span>E</span></div><div class="mc-opt" data-opt="F" onclick="selectOption(44, 'F')"><span class="opt-letter">F.</span><span>F</span></div></div><div id="sol-q44" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：B</span></div><div class="sol-body"><strong>解析：</strong>本段介绍骑车、步行、打车等交通方式，对应 B. How do you get there?。</div></div></div><div class="q-item" data-qnum="45"><div class="q-stem"><button type="button" id="btn-sol-q45" class="q-num-btn" onclick="toggleSol(45)" title="点击查看/隐藏解析">45.</button><span class="q-judge-badge"></span> 第 45 空最佳标题：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(45, 'A')"><span class="opt-letter">A.</span><span>A</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(45, 'B')"><span class="opt-letter">B.</span><span>B</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(45, 'C')"><span class="opt-letter">C.</span><span>C</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(45, 'D')"><span class="opt-letter">D.</span><span>D</span></div><div class="mc-opt" data-opt="E" onclick="selectOption(45, 'E')"><span class="opt-letter">E.</span><span>E</span></div><div class="mc-opt" data-opt="F" onclick="selectOption(45, 'F')"><span class="opt-letter">F.</span><span>F</span></div></div><div id="sol-q45" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：F</span></div><div class="sol-body"><strong>解析：</strong>本段介绍从车站步行、骑车、打车分别所需时间，对应 F。</div></div></div><div class="sec-title">四、补全对话（本大题共 5 小题，每小题 1 分，共 5 分）</div><div class="sec-intro">根据对话内容，选择恰当的句子补全对话。</div><div class="q-item" data-qnum="46"><div class="sec-intro">四、补全对话（46–50 题，七选五）</div><div class="mat-box">
+<p>根据对话的内容，选择恰当的句子，将对话补充完整。（选项中有两项是多余的）</p>
+<p>A: <u>&nbsp;46&nbsp;</u><br>
+B: Yes, I’m going to see the grassland in Inner Mongolia (内蒙古).<br>
+A: Really? Then you may celebrate the Nadam Fair (那达慕大会) there. <u>&nbsp;47&nbsp;</u><br>
+B: Nadam Fair? I never thought of that before. <u>&nbsp;48&nbsp;</u><br>
+A: I’ve never been to it myself. But it’s in summer when the grass is most green. Games of wrestling (摔跤) and horse racing will be held.<br>
+B: I don’t think I could take part in the games.<br>
+A: <u>&nbsp;49&nbsp;</u><br>
+B: Such as?<br>
+A: Such as singing and dancing.<br>
+B: That’s great. To watch it would be fun. <u>&nbsp;50&nbsp;</u><br>
+A: Yes, I’d like to. Let’s make a travel plan together.</p>
+<div style="margin:6px 0;padding:6px 10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:4px;">
+A. It falls in July or August.　　B. What’s the matter?　　C. Could you tell me more about it?<br>
+D. There are many other things to do.　　E. I like travelling by train.<br>
+F. Would you like to go with me?　　G. Are you planning to travel this summer holiday?
+</div>
+</div><div class="q-stem"><button type="button" id="btn-sol-q46" class="q-num-btn" onclick="toggleSol(46)" title="点击查看/隐藏解析">46.</button><span class="q-judge-badge"></span> 补全对话第 46 空：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(46, 'A')"><span class="opt-letter">A.</span><span>A</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(46, 'B')"><span class="opt-letter">B.</span><span>B</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(46, 'C')"><span class="opt-letter">C.</span><span>C</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(46, 'D')"><span class="opt-letter">D.</span><span>D</span></div><div class="mc-opt" data-opt="E" onclick="selectOption(46, 'E')"><span class="opt-letter">E.</span><span>E</span></div><div class="mc-opt" data-opt="F" onclick="selectOption(46, 'F')"><span class="opt-letter">F.</span><span>F</span></div><div class="mc-opt" data-opt="G" onclick="selectOption(46, 'G')"><span class="opt-letter">G.</span><span>G</span></div></div><div id="sol-q46" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：G</span></div><div class="sol-body"><strong>解析：</strong>下句 Yes 回答去内蒙古草原，故上句为一般疑问句 G。</div></div></div><div class="q-item" data-qnum="47"><div class="q-stem"><button type="button" id="btn-sol-q47" class="q-num-btn" onclick="toggleSol(47)" title="点击查看/隐藏解析">47.</button><span class="q-judge-badge"></span> 补全对话第 47 空：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(47, 'A')"><span class="opt-letter">A.</span><span>A</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(47, 'B')"><span class="opt-letter">B.</span><span>B</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(47, 'C')"><span class="opt-letter">C.</span><span>C</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(47, 'D')"><span class="opt-letter">D.</span><span>D</span></div><div class="mc-opt" data-opt="E" onclick="selectOption(47, 'E')"><span class="opt-letter">E.</span><span>E</span></div><div class="mc-opt" data-opt="F" onclick="selectOption(47, 'F')"><span class="opt-letter">F.</span><span>F</span></div><div class="mc-opt" data-opt="G" onclick="selectOption(47, 'G')"><span class="opt-letter">G.</span><span>G</span></div></div><div id="sol-q47" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：A</span></div><div class="sol-body"><strong>解析：</strong>补充说明那达慕大会在七八月举行，选 A。</div></div></div><div class="q-item" data-qnum="48"><div class="q-stem"><button type="button" id="btn-sol-q48" class="q-num-btn" onclick="toggleSol(48)" title="点击查看/隐藏解析">48.</button><span class="q-judge-badge"></span> 补全对话第 48 空：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(48, 'A')"><span class="opt-letter">A.</span><span>A</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(48, 'B')"><span class="opt-letter">B.</span><span>B</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(48, 'C')"><span class="opt-letter">C.</span><span>C</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(48, 'D')"><span class="opt-letter">D.</span><span>D</span></div><div class="mc-opt" data-opt="E" onclick="selectOption(48, 'E')"><span class="opt-letter">E.</span><span>E</span></div><div class="mc-opt" data-opt="F" onclick="selectOption(48, 'F')"><span class="opt-letter">F.</span><span>F</span></div><div class="mc-opt" data-opt="G" onclick="selectOption(48, 'G')"><span class="opt-letter">G.</span><span>G</span></div></div><div id="sol-q48" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：C</span></div><div class="sol-body"><strong>解析：</strong>询问更多关于那达慕大会的信息，选 C。</div></div></div><div class="q-item" data-qnum="49"><div class="q-stem"><button type="button" id="btn-sol-q49" class="q-num-btn" onclick="toggleSol(49)" title="点击查看/隐藏解析">49.</button><span class="q-judge-badge"></span> 补全对话第 49 空：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(49, 'A')"><span class="opt-letter">A.</span><span>A</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(49, 'B')"><span class="opt-letter">B.</span><span>B</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(49, 'C')"><span class="opt-letter">C.</span><span>C</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(49, 'D')"><span class="opt-letter">D.</span><span>D</span></div><div class="mc-opt" data-opt="E" onclick="selectOption(49, 'E')"><span class="opt-letter">E.</span><span>E</span></div><div class="mc-opt" data-opt="F" onclick="selectOption(49, 'F')"><span class="opt-letter">F.</span><span>F</span></div><div class="mc-opt" data-opt="G" onclick="selectOption(49, 'G')"><span class="opt-letter">G.</span><span>G</span></div></div><div id="sol-q49" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：D</span></div><div class="sol-body"><strong>解析：</strong>引出下文 Such as singing and dancing，选 D。</div></div></div><div class="q-item" data-qnum="50"><div class="q-stem"><button type="button" id="btn-sol-q50" class="q-num-btn" onclick="toggleSol(50)" title="点击查看/隐藏解析">50.</button><span class="q-judge-badge"></span> 补全对话第 50 空：</div><div class="opts opts-2"><div class="mc-opt" data-opt="A" onclick="selectOption(50, 'A')"><span class="opt-letter">A.</span><span>A</span></div><div class="mc-opt" data-opt="B" onclick="selectOption(50, 'B')"><span class="opt-letter">B.</span><span>B</span></div><div class="mc-opt" data-opt="C" onclick="selectOption(50, 'C')"><span class="opt-letter">C.</span><span>C</span></div><div class="mc-opt" data-opt="D" onclick="selectOption(50, 'D')"><span class="opt-letter">D.</span><span>D</span></div><div class="mc-opt" data-opt="E" onclick="selectOption(50, 'E')"><span class="opt-letter">E.</span><span>E</span></div><div class="mc-opt" data-opt="F" onclick="selectOption(50, 'F')"><span class="opt-letter">F.</span><span>F</span></div><div class="mc-opt" data-opt="G" onclick="selectOption(50, 'G')"><span class="opt-letter">G.</span><span>G</span></div></div><div id="sol-q50" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：F</span></div><div class="sol-body"><strong>解析：</strong>由下句 Yes, I'd like to. 可知是发出同行邀请 F。</div></div></div><div class="sec-title">五、完成句子（本大题共 5 小题，每小题 2 分，共 10 分）</div><div class="sec-intro">根据所给中文意思完成句子，每空限填一词。</div><div class="q-item q-open" data-qnum="51"><div class="q-stem"><button type="button" id="btn-sol-q51" class="q-num-btn" onclick="toggleSol(51)" title="点击查看/隐藏解析">51.</button><span class="q-judge-badge"></span> 博物馆里有一艘古老的帆船。<br>There is an old ________ ________ in the museum.</div><div class="ans-area" data-qnum="51" style="min-height:75px;"></div><div id="sol-q51" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：sailing boat</span></div><div class="sol-body"><strong>解析：</strong>sailing boat</div></div></div><div class="q-item q-open" data-qnum="52"><div class="q-stem"><button type="button" id="btn-sol-q52" class="q-num-btn" onclick="toggleSol(52)" title="点击查看/隐藏解析">52.</button><span class="q-judge-badge"></span> 学生们正在大声朗读。<br>The students are ________ ________ aloud.</div><div class="ans-area" data-qnum="52" style="min-height:75px;"></div><div id="sol-q52" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：reading out</span></div><div class="sol-body"><strong>解析：</strong>reading out</div></div></div><div class="q-item q-open" data-qnum="53"><div class="q-stem"><button type="button" id="btn-sol-q53" class="q-num-btn" onclick="toggleSol(53)" title="点击查看/隐藏解析">53.</button><span class="q-judge-badge"></span> 在那个年代，书籍只能靠手工制作。<br>In those days, books were only produced ________ ________.</div><div class="ans-area" data-qnum="53" style="min-height:75px;"></div><div id="sol-q53" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：by hand</span></div><div class="sol-body"><strong>解析：</strong>by hand</div></div></div><div class="q-item q-open" data-qnum="54"><div class="q-stem"><button type="button" id="btn-sol-q54" class="q-num-btn" onclick="toggleSol(54)" title="点击查看/隐藏解析">54.</button><span class="q-judge-badge"></span> 请把海报张贴在教室的墙上。<br>Please ________ ________ the poster on the wall in the classroom.</div><div class="ans-area" data-qnum="54" style="min-height:75px;"></div><div id="sol-q54" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：put up</span></div><div class="sol-body"><strong>解析：</strong>put up</div></div></div><div class="q-item q-open" data-qnum="55"><div class="q-stem"><button type="button" id="btn-sol-q55" class="q-num-btn" onclick="toggleSol(55)" title="点击查看/隐藏解析">55.</button><span class="q-judge-badge"></span> ——UN代表什么？——联合国。<br>—What does UN ________ ________?　—United Nations.</div><div class="ans-area" data-qnum="55" style="min-height:75px;"></div><div id="sol-q55" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：stand for</span></div><div class="sol-body"><strong>解析：</strong>stand for</div></div></div><div class="sec-title">六、短文填空（本大题共 10 小题，每小题 1 分，共 10 分）</div><div class="sec-intro">根据短文内容及首字母提示，填写所缺单词。</div><div class="q-item q-open" data-qnum="56"><div class="sec-intro">六、短文填空（56–65 题，每题 1 分）</div><div class="mat-box">
+<p>根据短文内容及首字母提示，填写所缺单词，使短文意思完整。每空限填一词。</p>
+<p>New Zealand (新西兰), an island country in the South Pacific Ocean, is in the most southwestern part of Polynesia. It lies more than 1,000 miles (1,600 km) southeast of Australia, its nearest n<u>&nbsp;56&nbsp;</u>. The country is made up of two m<u>&nbsp;57&nbsp;</u> islands, the North and the South Island, and a number of small islands. The capital city is Wellington, but it is not the biggest city. And the biggest one is Auckland i<u>&nbsp;58&nbsp;</u>. They are both located on the North Island.</p>
+<p>New Zealand was the largest country in Polynesia when it was controlled by Great Britain in 1840. It did not become fully independent (独立的) u<u>&nbsp;59&nbsp;</u> 1947. Maoris (毛利人) are the people that have lived in New Zealand from the earliest times. They k<u>&nbsp;60&nbsp;</u> a strong cultural tradition. Maori families share what they own and look after e<u>&nbsp;61&nbsp;</u> other. New Zealand is an English-speaking country, t<u>&nbsp;62&nbsp;</u> English, Maori, and New Zealand Sign Language are official (官方的) languages. The Maori language is t<u>&nbsp;63&nbsp;</u> at some schools.</p>
+<p>With two large islands, 14 national parks, and lots of very different cities, there are many a<u>&nbsp;64&nbsp;</u> that people like and do in New Zealand. People may visit Auckland’s wild West Coast, which is near the city centre. People like c<u>&nbsp;65&nbsp;</u> Lion Rock at Piha Beach or watching the huge gannets (塘鹅) at Muriwai.</p>
+</div><div class="q-stem"><button type="button" id="btn-sol-q56" class="q-num-btn" onclick="toggleSol(56)" title="点击查看/隐藏解析">56.</button><span class="q-judge-badge"></span> 首字母填空第 56 空：n________</div><div class="ans-area" data-qnum="56" style="min-height:45px;"></div><div id="sol-q56" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：neighbour / neighbor</span></div><div class="sol-body"><strong>解析：</strong>neighbour / neighbor</div></div></div><div class="q-item q-open" data-qnum="57"><div class="q-stem"><button type="button" id="btn-sol-q57" class="q-num-btn" onclick="toggleSol(57)" title="点击查看/隐藏解析">57.</button><span class="q-judge-badge"></span> 首字母填空第 57 空：m________</div><div class="ans-area" data-qnum="57" style="min-height:45px;"></div><div id="sol-q57" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：main</span></div><div class="sol-body"><strong>解析：</strong>main</div></div></div><div class="q-item q-open" data-qnum="58"><div class="q-stem"><button type="button" id="btn-sol-q58" class="q-num-btn" onclick="toggleSol(58)" title="点击查看/隐藏解析">58.</button><span class="q-judge-badge"></span> 首字母填空第 58 空：i________</div><div class="ans-area" data-qnum="58" style="min-height:45px;"></div><div id="sol-q58" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：instead</span></div><div class="sol-body"><strong>解析：</strong>instead</div></div></div><div class="q-item q-open" data-qnum="59"><div class="q-stem"><button type="button" id="btn-sol-q59" class="q-num-btn" onclick="toggleSol(59)" title="点击查看/隐藏解析">59.</button><span class="q-judge-badge"></span> 首字母填空第 59 空：u________</div><div class="ans-area" data-qnum="59" style="min-height:45px;"></div><div id="sol-q59" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：until</span></div><div class="sol-body"><strong>解析：</strong>until</div></div></div><div class="q-item q-open" data-qnum="60"><div class="q-stem"><button type="button" id="btn-sol-q60" class="q-num-btn" onclick="toggleSol(60)" title="点击查看/隐藏解析">60.</button><span class="q-judge-badge"></span> 首字母填空第 60 空：k________</div><div class="ans-area" data-qnum="60" style="min-height:45px;"></div><div id="sol-q60" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：keep</span></div><div class="sol-body"><strong>解析：</strong>keep</div></div></div><div class="q-item q-open" data-qnum="61"><div class="q-stem"><button type="button" id="btn-sol-q61" class="q-num-btn" onclick="toggleSol(61)" title="点击查看/隐藏解析">61.</button><span class="q-judge-badge"></span> 首字母填空第 61 空：e________</div><div class="ans-area" data-qnum="61" style="min-height:45px;"></div><div id="sol-q61" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：each</span></div><div class="sol-body"><strong>解析：</strong>each</div></div></div><div class="q-item q-open" data-qnum="62"><div class="q-stem"><button type="button" id="btn-sol-q62" class="q-num-btn" onclick="toggleSol(62)" title="点击查看/隐藏解析">62.</button><span class="q-judge-badge"></span> 首字母填空第 62 空：t________</div><div class="ans-area" data-qnum="62" style="min-height:45px;"></div><div id="sol-q62" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：though</span></div><div class="sol-body"><strong>解析：</strong>though</div></div></div><div class="q-item q-open" data-qnum="63"><div class="q-stem"><button type="button" id="btn-sol-q63" class="q-num-btn" onclick="toggleSol(63)" title="点击查看/隐藏解析">63.</button><span class="q-judge-badge"></span> 首字母填空第 63 空：t________</div><div class="ans-area" data-qnum="63" style="min-height:45px;"></div><div id="sol-q63" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：taught</span></div><div class="sol-body"><strong>解析：</strong>taught</div></div></div><div class="q-item q-open" data-qnum="64"><div class="q-stem"><button type="button" id="btn-sol-q64" class="q-num-btn" onclick="toggleSol(64)" title="点击查看/隐藏解析">64.</button><span class="q-judge-badge"></span> 首字母填空第 64 空：a________</div><div class="ans-area" data-qnum="64" style="min-height:45px;"></div><div id="sol-q64" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：activities</span></div><div class="sol-body"><strong>解析：</strong>activities</div></div></div><div class="q-item q-open" data-qnum="65"><div class="q-stem"><button type="button" id="btn-sol-q65" class="q-num-btn" onclick="toggleSol(65)" title="点击查看/隐藏解析">65.</button><span class="q-judge-badge"></span> 首字母填空第 65 空：c________</div><div class="ans-area" data-qnum="65" style="min-height:45px;"></div><div id="sol-q65" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：climbing</span></div><div class="sol-body"><strong>解析：</strong>climbing</div></div></div><div class="sec-title">七、书面表达（本大题共 15 分）</div><div class="sec-intro">根据题目要求完成一篇 80–100 词的英语短文。</div><div class="q-item q-open" data-qnum="66"><div class="q-stem"><button type="button" id="btn-sol-q66" class="q-num-btn" onclick="toggleSol(66)" title="点击查看/隐藏解析">66.</button><span class="q-judge-badge"></span> 假设为宣传环保理念，践行环保措施，学校正在开展“环保从我做起”的演讲比赛。根据以下内容提示，写一篇英语演讲稿，向同学们发出环保倡议。<br>内容提示：（1）步行或骑自行车上学；（2）随手关灯，节约用水；（3）尽量不使用塑料制品；（4）使用可循环利用物品；（5）将废弃物分类后再丢弃；（6）其他做法……（补充一点）。<br>参考词汇：recyclable things 可循环利用物品<br>要求：（1）词数：80–100个；（2）开头和结尾已给出，不计入总词数；（3）要点齐全，行文连贯，可适当发挥。<br><em>Dear friends, Today I’m going to give a talk about environmental protection. As students, ... That’s all. Thanks for your listening.</em></div><div class="ans-area" data-qnum="66" style="min-height:180px;"></div><div id="sol-q66" class="sol-panel"><div class="sol-ans-row"><span class="sol-ans-pill">参考答案：<strong>【参考范文】</strong><br>Dear friends,<br>Today I’m going to give a talk about environmental protection.<br>As students, we should do our best to protect the earth in our daily lives. First, we can walk or ride a bike to school instead of taking a car. Second, remember to turn off the lights when leaving a room and try to save water. Third, we had better stop using plastic bags and use recyclable things as much as possible. Besides, we should divide waste into different groups before throwing it away. Finally, planting more trees and reusing paper on both sides are also great ways to help.<br>Small actions make a big difference. Let’s take action now!<br>That’s all. Thanks for your listening.</span></div><div class="sol-body"><strong>解析：</strong><strong>【参考范文】</strong><br>Dear friends,<br>Today I’m going to give a talk about environmental protection.<br>As students, we should do our best to protect the earth in our daily lives. First, we can walk or ride a bike to school instead of taking a car. Second, remember to turn off the lights when leaving a room and try to save water. Third, we had better stop using plastic bags and use recyclable things as much as possible. Besides, we should divide waste into different groups before throwing it away. Finally, planting more trees and reusing paper on both sides are also great ways to help.<br>Small actions make a big difference. Let’s take action now!<br>That’s all. Thanks for your listening.</div></div></div>
+</div>
+
+<script>
+(function() {
+  const MC_KEYS = {"1": "D", "2": "D", "3": "C", "4": "A", "5": "A", "6": "B", "7": "C", "8": "C", "9": "B", "10": "D", "11": "C", "12": "D", "13": "A", "14": "D", "15": "A", "16": "A", "17": "C", "18": "D", "19": "B", "20": "A", "21": "C", "22": "B", "23": "A", "24": "C", "25": "D", "26": "A", "27": "C", "28": "A", "29": "C", "30": "B", "31": "B", "32": "A", "33": "C", "34": "D", "35": "A", "36": "A", "37": "D", "38": "D", "39": "C", "40": "B", "41": "A", "42": "C", "43": "E", "44": "B", "45": "F", "46": "G", "47": "A", "48": "C", "49": "D", "50": "F"};
+  const userAnswers = {};
+  let allShown = false;
+  let graded = false;
+
+  function updateStatus() {
+    const statusEl = document.getElementById('ix-status');
+    const answered = Object.keys(userAnswers).length;
+    if (!graded) {
+      statusEl.className = 'ix-status';
+      statusEl.textContent = `选择题已作答：${answered} / 50 题`;
+    }
+  }
+
+  window.selectOption = function(qNum, letter) {
+    userAnswers[qNum] = letter;
+    const container = document.querySelector(`[data-qnum="${qNum}"]`);
+    if (!container) return;
+    container.querySelectorAll('.mc-opt').forEach(el => {
+      el.classList.remove('selected', 'correct', 'wrong');
+      const mk = el.querySelector('.opt-mark');
+      if (mk) mk.remove();
+      if (el.dataset.opt === letter) {
+        el.classList.add('selected');
+      }
+    });
+    if (graded) {
+      // Clear graded badge for this question until re-graded
+      const badge = container.querySelector('.q-judge-badge');
+      if (badge) { badge.className = 'q-judge-badge'; badge.textContent = ''; badge.parentElement.classList.remove('has-badge'); }
+      const panel = document.getElementById(`sol-q${qNum}`);
+      if (panel) panel.classList.remove('panel-wrong', 'panel-ok');
+    }
+    updateStatus();
+  };
+
+  window.toggleSol = function(qNum, forceState) {
+    const panel = document.getElementById(`sol-q${qNum}`);
+    const btn = document.getElementById(`btn-sol-q${qNum}`);
+    if (!panel) return;
+    const willOpen = (typeof forceState === 'boolean') ? forceState : !panel.classList.contains('open');
+    panel.classList.toggle('open', willOpen);
+    if (btn) btn.classList.toggle('open', willOpen);
+  };
+
+  window.gradeMC = function() {
+    graded = true;
+    let rightCount = 0;
+    let wrongCount = 0;
+    let missCount = 0;
+    let firstWrongEl = null;
+
+    for (let q = 1; q <= 12; q++) {
+      const correct = MC_KEYS[String(q)];
+      const chosen = userAnswers[q] || null;
+      const container = document.querySelector(`[data-qnum="${q}"]`);
+      const badge = container ? container.querySelector('.q-judge-badge') : null;
+      const panel = document.getElementById(`sol-q${q}`);
+
+      if (container) {
+        container.querySelectorAll('.mc-opt').forEach(el => {
+          el.classList.remove('selected', 'correct', 'wrong');
+          const oldMk = el.querySelector('.opt-mark');
+          if (oldMk) oldMk.remove();
+          const opt = el.dataset.opt;
+          if (opt === correct) {
+            el.classList.add('correct');
+            el.insertAdjacentHTML('beforeend', '<span class="opt-mark">✓</span>');
+          } else if (opt === chosen && chosen !== correct) {
+            el.classList.add('wrong');
+            el.insertAdjacentHTML('beforeend', '<span class="opt-mark">✗</span>');
+          }
+        });
+      }
+
+      if (chosen === correct) {
+        rightCount++;
+        if (badge) {
+          badge.className = 'q-judge-badge show-ok'; badge.parentElement.classList.add('has-badge');
+          badge.textContent = '✓ 正确 (+3分)';
+        }
+        if (panel) {
+          panel.classList.remove('panel-wrong');
+          panel.classList.add('panel-ok');
+          if (!allShown) toggleSol(q, false);
+        }
+      } else if (chosen === null) {
+        missCount++;
+        if (badge) {
+          badge.className = 'q-judge-badge show-miss'; badge.parentElement.classList.add('has-badge');
+          badge.textContent = `未作答 · 正确答案 ${correct}`;
+        }
+        if (panel) {
+          panel.classList.remove('panel-ok');
+          panel.classList.add('panel-wrong');
+          toggleSol(q, true);
+        }
+        if (!firstWrongEl && container) firstWrongEl = container;
+      } else {
+        wrongCount++;
+        if (badge) {
+          badge.className = 'q-judge-badge show-err'; badge.parentElement.classList.add('has-badge');
+          badge.textContent = `✗ 你选 ${chosen} · 正确答案 ${correct}`;
+        }
+        if (panel) {
+          panel.classList.remove('panel-ok');
+          panel.classList.add('panel-wrong');
+          toggleSol(q, true);
+        }
+        if (!firstWrongEl && container) firstWrongEl = container;
+      }
+    }
+
+    const score = rightCount * 3;
+    const statusEl = document.getElementById('ix-status');
+    statusEl.className = 'ix-status ' + (score >= 30 ? 'graded-good' : 'graded-mid');
+    statusEl.textContent = `选择题得分：${score} / 36 分（对 ${rightCount} · 错 ${wrongCount}${missCount ? ` · 未答 ${missCount}` : ''}）`;
+
+    if (firstWrongEl) {
+      firstWrongEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
+  window.toggleAllAnswers = function() {
+    allShown = !allShown;
+    const btn = document.getElementById('btn-toggle-all');
+    btn.classList.toggle('active', allShown);
+    btn.textContent = allShown ? '隐藏全部答案' : '显示全部答案';
+    for (let q = 1; q <= 25; q++) {
+      toggleSol(q, allShown);
+    }
+  };
+
+  window.resetAll = function() {
+    for (const k of Object.keys(userAnswers)) delete userAnswers[k];
+    graded = false;
+    allShown = false;
+    const btnAll = document.getElementById('btn-toggle-all');
+    btnAll.classList.remove('active');
+    btnAll.textContent = '显示全部答案';
+
+    document.querySelectorAll('.mc-opt').forEach(el => {
+      el.classList.remove('selected', 'correct', 'wrong');
+      const mk = el.querySelector('.opt-mark');
+      if (mk) mk.remove();
+    });
+    document.querySelectorAll('.q-judge-badge').forEach(b => {
+      b.className = 'q-judge-badge';
+      b.textContent = '';
+      b.parentElement.classList.remove('has-badge');
+    });
+    for (let q = 1; q <= 25; q++) {
+      const panel = document.getElementById(`sol-q${q}`);
+      if (panel) panel.classList.remove('panel-wrong', 'panel-ok');
+      toggleSol(q, false);
+    }
+    updateStatus();
+  };
+})();
+</script>
+<script>
+(function() {
+  const DATA_PREFIX = 'binhai_hw_v2::';
+  const PREF_KEY = 'binhai_hw_prefs_v2';
+
+  // Shared cross-question pen settings
+  const defaultPrefs = {
+    color: '#111827',
+    customColor: '#059669',
+    isCustomColor: false,
+    penType: 'ballpoint', // 'ballpoint' | 'fountain' | 'pencil' | 'highlighter' | 'eraser'
+    sizeTier: 'm',        // 's' | 'm' | 'l'
+    penOnly: true         // palm rejection ON by default
+  };
+  let prefs = Object.assign({}, defaultPrefs);
+  try {
+    const savedP = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
+    prefs = Object.assign(prefs, savedP);
+  } catch (_) {}
+
+  function savePrefs() {
+    try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (_) {}
+  }
+
+  let activePad = null;
+  const allPads = new Map(); // key -> padController
+
+  // Build single global floating dock (hidden until a pad is selected)
+  const dock = document.createElement('div');
+  dock.id = 'hw-floating-dock';
+  dock.setAttribute('role', 'toolbar');
+  dock.setAttribute('aria-label', '手写工具栏');
+  dock.innerHTML = `
+    <div class="hw-extra">
+      <div class="hw-swatch-group">
+        <button type="button" class="hw-sq" data-c="#111827" style="background:#111827" title="黑色"></button>
+        <button type="button" class="hw-sq" data-c="#1d4ed8" style="background:#1d4ed8" title="蓝色"></button>
+        <button type="button" class="hw-sq" data-c="#dc2626" style="background:#dc2626" title="红色"></button>
+        <label class="hw-picker-wrap" title="自定义颜色">
+          <span class="hw-picker-dot"></span>
+          <input type="color" id="hw-color-picker" value="${prefs.customColor}">
+        </label>
+      </div>
+      <span class="hw-sep"></span>
+      <div class="hw-tool-group">
+        <button type="button" class="hw-tool-btn" data-pen="ballpoint" title="中性笔（均匀清晰，适合公式与填空）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+          <span>中性笔</span>
+        </button>
+        <button type="button" class="hw-tool-btn" data-pen="fountain" title="钢笔（压感笔锋，自然书写）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          <span>钢笔</span>
+        </button>
+        <button type="button" class="hw-tool-btn" data-pen="pencil" title="铅笔（石墨质感，适合打草稿与批注）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>铅笔</span>
+        </button>
+        <button type="button" class="hw-tool-btn" data-pen="highlighter" title="荧光笔（半透明高亮标记）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+          <span>荧光笔</span>
+        </button>
+        <button type="button" class="hw-tool-btn" data-pen="eraser" title="橡皮擦（支持手写笔尾/双击切换）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+          <span>橡皮</span>
+        </button>
+      </div>
+      <span class="hw-sep"></span>
+      <div class="hw-tool-group">
+        <button type="button" class="hw-size-btn" data-sz="s" title="细"><span style="width:5px;height:5px"></span></button>
+        <button type="button" class="hw-size-btn" data-sz="m" title="中"><span style="width:8px;height:8px"></span></button>
+        <button type="button" class="hw-size-btn" data-sz="l" title="粗"><span style="width:12px;height:12px"></span></button>
+      </div>
+      <span class="hw-sep"></span>
+      <div class="hw-tool-group">
+        <button type="button" class="hw-act-btn" id="hw-btn-undo" title="撤销">撤销</button>
+        <button type="button" class="hw-act-btn" id="hw-btn-redo" title="重做">重做</button>
+        <button type="button" class="hw-act-btn" id="hw-btn-penonly" title="仅笔写模式：手写笔/鼠标书写，手指正常滚动页面（防误触）">仅笔写</button>
+      </div>
+      <span class="hw-sep"></span>
+    </div>
+    <div class="hw-tool-group">
+      <button type="button" class="hw-act-btn" id="hw-btn-grow" title="增加答题区高度">+加高</button>
+      <button type="button" class="hw-act-btn" id="hw-btn-clear" title="清空当前答题区">清空</button>
+      <button type="button" class="hw-more-btn" id="hw-btn-more" title="展开/收起笔具、颜色、橡皮与撤销设置"><span class="hw-more-dot" id="hw-more-dot"></span><span id="hw-more-txt">笔具 ▾</span></button>
+      <button type="button" class="hw-close-btn" id="hw-btn-close" title="收起工具栏">×</button>
+    </div>
+  `;
+  document.body.appendChild(dock);
+
+  const sqBtns = dock.querySelectorAll('.hw-sq');
+  const pickerWrap = dock.querySelector('.hw-picker-wrap');
+  const pickerDot = dock.querySelector('.hw-picker-dot');
+  const colorInput = dock.querySelector('#hw-color-picker');
+  const penBtns = dock.querySelectorAll('.hw-tool-btn');
+  const sizeBtns = dock.querySelectorAll('.hw-size-btn');
+  const undoBtn = dock.querySelector('#hw-btn-undo');
+  const redoBtn = dock.querySelector('#hw-btn-redo');
+  const clearBtn = dock.querySelector('#hw-btn-clear');
+  const growBtn = dock.querySelector('#hw-btn-grow');
+  const penOnlyBtn = dock.querySelector('#hw-btn-penonly');
+  const closeBtn = dock.querySelector('#hw-btn-close');
+  const moreBtn = dock.querySelector('#hw-btn-more');
+  const moreDot = dock.querySelector('#hw-more-dot');
+  const moreTxt = dock.querySelector('#hw-more-txt');
+  let dockExpanded = false;
+
+  function syncDockUI() {
+    sqBtns.forEach(b => {
+      b.classList.toggle('active', !prefs.isCustomColor && prefs.color.toLowerCase() === b.dataset.c.toLowerCase() && prefs.penType !== 'eraser');
+    });
+    pickerWrap.classList.toggle('active', prefs.isCustomColor && prefs.penType !== 'eraser');
+    pickerDot.style.background = prefs.customColor;
+    colorInput.value = prefs.customColor;
+
+    penBtns.forEach(b => b.classList.toggle('active', b.dataset.pen === prefs.penType));
+    sizeBtns.forEach(b => b.classList.toggle('active', b.dataset.sz === prefs.sizeTier));
+
+    penOnlyBtn.classList.toggle('active', prefs.penOnly);
+    penOnlyBtn.textContent = prefs.penOnly ? '仅笔写' : '触控+笔';
+    document.querySelectorAll('.hw-canvas').forEach(c => {
+      c.classList.toggle('touch-draw', !prefs.penOnly);
+    });
+
+    dock.classList.toggle('expanded', dockExpanded);
+    moreBtn.classList.toggle('active', dockExpanded);
+    moreDot.style.background = prefs.penType === 'eraser' ? '#f8fafc' : prefs.color;
+    moreTxt.textContent = dockExpanded ? '收起 ▴' : '笔具 ▾';
+    if (activePad) {
+      undoBtn.disabled = activePad.strokes.length === 0;
+      redoBtn.disabled = activePad.redoStack.length === 0;
+      clearBtn.disabled = activePad.strokes.length === 0;
+      growBtn.style.display = activePad.kind === 'ans' ? '' : 'none';
+    }
+  }
+
+  function positionDock() {
+    if (!activePad || !dock.classList.contains('visible')) return;
+    const rect = activePad.wrap.getBoundingClientRect();
+    const dockRect = dock.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    let top = rect.top - dockRect.height - 10;
+    if (top < 54) {
+      // If pad is near top of viewport, float cleanly below it or pinned at top-center
+      if (rect.bottom + dockRect.height + 14 < vh) {
+        top = rect.bottom + 8;
+      } else {
+        top = 56;
+      }
+    }
+    // Right-align to the active pad so it never overlaps the left "解：" label
+    let left = rect.right - dockRect.width;
+    left = Math.max(10, Math.min(vw - dockRect.width - 10, left));
+    dock.style.top = Math.round(top) + 'px';
+    dock.style.left = Math.round(left) + 'px';
+  }
+
+  function setActivePad(pad) {
+    if (activePad && activePad !== pad) {
+      activePad.wrap.classList.remove('hw-active');
+    }
+    activePad = pad;
+    if (pad) {
+      pad.wrap.classList.add('hw-active');
+      dock.classList.add('visible');
+      syncDockUI();
+      requestAnimationFrame(positionDock);
+    } else {
+      dockExpanded = false;
+      dock.classList.remove('visible', 'expanded');
+    }
+  }
+
+  // Dock event bindings
+  sqBtns.forEach(b => b.addEventListener('click', () => {
+    prefs.color = b.dataset.c;
+    prefs.isCustomColor = false;
+    if (prefs.penType === 'eraser') prefs.penType = 'ballpoint';
+    savePrefs();
+    syncDockUI();
+  }));
+
+  colorInput.addEventListener('input', () => {
+    prefs.customColor = colorInput.value;
+    prefs.color = colorInput.value;
+    prefs.isCustomColor = true;
+    if (prefs.penType === 'eraser') prefs.penType = 'ballpoint';
+    savePrefs();
+    syncDockUI();
+  });
+
+  penBtns.forEach(b => b.addEventListener('click', () => {
+    prefs.penType = b.dataset.pen;
+    savePrefs();
+    syncDockUI();
+  }));
+
+  sizeBtns.forEach(b => b.addEventListener('click', () => {
+    prefs.sizeTier = b.dataset.sz;
+    savePrefs();
+    syncDockUI();
+  }));
+
+  undoBtn.addEventListener('click', () => { if (activePad) { activePad.undo(); syncDockUI(); } });
+  redoBtn.addEventListener('click', () => { if (activePad) { activePad.redo(); syncDockUI(); } });
+  clearBtn.addEventListener('click', () => { if (activePad) { activePad.clear(); syncDockUI(); } });
+  growBtn.addEventListener('click', () => { if (activePad && activePad.kind === 'ans') { activePad.grow(); positionDock(); } });
+  penOnlyBtn.addEventListener('click', () => {
+    prefs.penOnly = !prefs.penOnly;
+    savePrefs();
+    syncDockUI();
+  });
+  moreBtn.addEventListener('click', () => {
+    dockExpanded = !dockExpanded;
+    syncDockUI();
+    requestAnimationFrame(positionDock);
+  });
+  closeBtn.addEventListener('click', () => { dockExpanded = false; setActivePad(null); });
+
+  // Click outside pads & dock hides floating dock
+  document.addEventListener('pointerdown', (e) => {
+    if (!activePad) return;
+    if (dock.contains(e.target)) return;
+    if (e.target.closest('.hw-wrap, .hw-blank-wrap')) return;
+    setActivePad(null);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activePad) setActivePad(null);
+  });
+  window.addEventListener('scroll', positionDock, { passive: true });
+  window.addEventListener('resize', positionDock, { passive: true });
+
+  // Stroke rendering engine supporting all 4 pen types + eraser
+  function getStrokeStyle(penType, sizeTier, pressure, isBlank) {
+    const mult = sizeTier === 's' ? 0.72 : (sizeTier === 'l' ? 1.48 : 1.0);
+    const blankScale = isBlank ? 0.84 : 1.0;
+    const p = (pressure && pressure > 0) ? pressure : 0.5;
+    if (penType === 'eraser') {
+      return { w: Math.round(16 * mult * 10) / 10, alpha: 1.0, eraser: true, cap: 'round' };
+    }
+    if (penType === 'highlighter') {
+      return { w: Math.round(13 * mult * blankScale * 10) / 10, alpha: 0.28, eraser: false, cap: 'square' };
+    }
+    if (penType === 'pencil') {
+      const w = (1.4 + p * 0.9) * mult * blankScale;
+      return { w: Math.round(w * 10) / 10, alpha: 0.68, eraser: false, cap: 'round' };
+    }
+    if (penType === 'fountain') {
+      const w = (0.95 + p * 2.5) * mult * blankScale;
+      return { w: Math.round(w * 10) / 10, alpha: 0.96, eraser: false, cap: 'round' };
+    }
+    // ballpoint (default)
+    const w = (1.65 + p * 0.65) * mult * blankScale;
+    return { w: Math.round(w * 10) / 10, alpha: 1.0, eraser: false, cap: 'round' };
+  }
+
+  function renderStroke(ctx, s) {
+    const pts = s.pts;
+    if (!pts || !pts.length) return;
+    ctx.save();
+    ctx.lineCap = s.cap || 'round';
+    ctx.lineJoin = 'round';
+    ctx.globalAlpha = s.a !== undefined ? s.a : 1.0;
+    if (s.eraser) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = 'rgba(0,0,0,1)';
+    } else {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = s.c || '#111827';
+    }
+    ctx.lineWidth = s.w || 2.0;
+
+    if (pts.length === 1) {
+      ctx.beginPath();
+      ctx.arc(pts[0][0], pts[0][1], ctx.lineWidth / 2, 0, Math.PI * 2);
+      ctx.fillStyle = s.eraser ? 'rgba(0,0,0,1)' : (s.c || '#111827');
+      ctx.fill();
+      ctx.restore();
+      return;
+    }
+
+    // For fountain pen with per-point pressure, draw variable-width segments; otherwise smooth quadratic Bezier
+    if (s.pen === 'fountain' && pts[0].length >= 3) {
+      for (let i = 1; i < pts.length; i++) {
+        const p0 = pts[i - 1], p1 = pts[i];
+        const segW = Math.max(0.8, (s.w || 2.0) * (0.55 + ((p0[2] + p1[2]) / 2) * 0.9));
+        ctx.beginPath();
+        ctx.lineWidth = segW;
+        ctx.moveTo(p0[0], p0[1]);
+        ctx.lineTo(p1[0], p1[1]);
+        ctx.stroke();
+      }
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length - 1; i++) {
+        const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+        const my = (pts[i][1] + pts[i + 1][1]) / 2;
+        ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+      }
+      const last = pts[pts.length - 1];
+      ctx.lineTo(last[0], last[1]);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function loadPadData(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return { h: 0, strokes: [] };
+      const parsed = JSON.parse(raw);
+      return { h: parsed.h || 0, strokes: parsed.strokes || [] };
+    } catch (_) {
+      return { h: 0, strokes: [] };
+    }
+  }
+
+  function savePadData(key, h, strokes) {
+    try {
+      if (!strokes.length && !h) localStorage.removeItem(key);
+      else localStorage.setItem(key, JSON.stringify({ h, strokes }));
+    } catch (_) {}
+  }
+
+  function buildPadKey(el, kind, subIdx) {
+    const qEl = el.closest('[data-qid], [data-qnum]');
+    const docId = (document.title || 'paper').replace(/\s+/g, '');
+    if (qEl) {
+      const qTag = qEl.dataset.qid || (docId + '::q' + qEl.dataset.qnum);
+      return DATA_PREFIX + qTag + '::' + kind + (subIdx > 0 ? '_' + subIdx : '');
+    }
+    return DATA_PREFIX + docId + '::' + kind + '_' + subIdx;
+  }
+
+  function attachPadController(wrap, key, kind, baseHeight, meta) {
+    const saved = loadPadData(key);
+    let padHeight = (kind === 'ans' && saved.h >= baseHeight) ? saved.h : baseHeight;
+    if (kind === 'ans') wrap.style.height = padHeight + 'px';
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'hw-canvas' + (prefs.penOnly ? '' : ' touch-draw');
+    wrap.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+
+    const pad = {
+      key, kind, wrap, canvas, meta,
+      strokes: saved.strokes || [],
+      redoStack: [],
+      resizeAndRedraw() {
+        const rect = wrap.getBoundingClientRect();
+        if (rect.width < 8) return;
+        const h = kind === 'ans' ? padHeight : rect.height;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, rect.width, h);
+        for (const s of pad.strokes) renderStroke(ctx, s);
+      },
+      undo() {
+        if (!pad.strokes.length) return;
+        pad.redoStack.push(pad.strokes.pop());
+        pad.resizeAndRedraw();
+        savePadData(key, padHeight > baseHeight ? padHeight : 0, pad.strokes);
+      },
+      redo() {
+        if (!pad.redoStack.length) return;
+        pad.strokes.push(pad.redoStack.pop());
+        pad.resizeAndRedraw();
+        savePadData(key, padHeight > baseHeight ? padHeight : 0, pad.strokes);
+      },
+      clear() {
+        if (!pad.strokes.length) return;
+        pad.redoStack = [];
+        pad.strokes = [];
+        pad.resizeAndRedraw();
+        savePadData(key, padHeight > baseHeight ? padHeight : 0, pad.strokes);
+      },
+      grow() {
+        padHeight += 112;
+        wrap.style.height = padHeight + 'px';
+        pad.resizeAndRedraw();
+        savePadData(key, padHeight, pad.strokes);
+      },
+      exportPngDataUrl() {
+        if (!pad.strokes.length) return null;
+        const rect = wrap.getBoundingClientRect();
+        const w = Math.max(120, Math.round(rect.width || 300));
+        const h = Math.max(40, Math.round(kind === 'ans' ? padHeight : (rect.height || 40)));
+        const tmp = document.createElement('canvas');
+        const scale = 2;
+        tmp.width = w * scale;
+        tmp.height = h * scale;
+        const tctx = tmp.getContext('2d');
+        tctx.scale(scale, scale);
+        tctx.fillStyle = '#ffffff';
+        tctx.fillRect(0, 0, w, h);
+        for (const s of pad.strokes) renderStroke(tctx, s);
+        return tmp.toDataURL('image/png');
+      }
+    };
+
+    allPads.set(key, pad);
+    requestAnimationFrame(() => pad.resizeAndRedraw());
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => pad.resizeAndRedraw()).observe(wrap);
+    }
+
+    let activePointerId = null;
+    let curStroke = null;
+
+    function shouldDraw(e) {
+      if (e.pointerType === 'pen' || e.pointerType === 'mouse') return true;
+      if (e.pointerType === 'touch') return !prefs.penOnly;
+      return true;
+    }
+
+    function getPos(e) {
+      const r = canvas.getBoundingClientRect();
+      const x = Math.round((e.clientX - r.left) * 10) / 10;
+      const y = Math.round((e.clientY - r.top) * 10) / 10;
+      const p = Math.round(((e.pressure && e.pressure > 0) ? e.pressure : 0.5) * 100) / 100;
+      return [x, y, p];
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      // Clicking/tapping always selects this pad and floats the dock!
+      setActivePad(pad);
+      if (!shouldDraw(e)) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      activePointerId = e.pointerId;
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+
+      const effectivePen = (e.button === 5) ? 'eraser' : prefs.penType;
+      const st = getStrokeStyle(effectivePen, prefs.sizeTier, e.pressure, kind === 'blank');
+      const pt = getPos(e);
+      curStroke = {
+        c: prefs.color,
+        pen: effectivePen,
+        w: st.w,
+        a: st.alpha,
+        cap: st.cap,
+        eraser: st.eraser,
+        pts: [pt]
+      };
+      renderStroke(ctx, curStroke);
+    }, { passive: false });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (activePointerId !== e.pointerId || !curStroke) return;
+      e.preventDefault();
+      const events = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : [e];
+      let added = false;
+      for (const ev of events) {
+        const pt = getPos(ev);
+        const prev = curStroke.pts[curStroke.pts.length - 1];
+        const dx = pt[0] - prev[0], dy = pt[1] - prev[1];
+        if (dx * dx + dy * dy >= 2.0) {
+          curStroke.pts.push(pt);
+          added = true;
+        }
+      }
+      if (!added) return;
+      const n = curStroke.pts.length;
+      if (n >= 2) {
+        ctx.save();
+        ctx.lineCap = curStroke.cap;
+        ctx.lineJoin = 'round';
+        ctx.globalAlpha = curStroke.a;
+        ctx.globalCompositeOperation = curStroke.eraser ? 'destination-out' : 'source-over';
+        ctx.strokeStyle = curStroke.eraser ? 'rgba(0,0,0,1)' : curStroke.c;
+        if (curStroke.pen === 'fountain') {
+          const p0 = curStroke.pts[n - 2], p1 = curStroke.pts[n - 1];
+          ctx.lineWidth = Math.max(0.8, curStroke.w * (0.55 + ((p0[2] + p1[2]) / 2) * 0.9));
+          ctx.beginPath();
+          ctx.moveTo(p0[0], p0[1]);
+          ctx.lineTo(p1[0], p1[1]);
+          ctx.stroke();
+        } else {
+          ctx.lineWidth = curStroke.w;
+          ctx.beginPath();
+          if (n === 2) {
+            ctx.moveTo(curStroke.pts[0][0], curStroke.pts[0][1]);
+            ctx.lineTo(curStroke.pts[1][0], curStroke.pts[1][1]);
+          } else {
+            const p0 = curStroke.pts[n - 3], p1 = curStroke.pts[n - 2], p2 = curStroke.pts[n - 1];
+            ctx.moveTo((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2);
+            ctx.quadraticCurveTo(p1[0], p1[1], (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }, { passive: false });
+
+    // iPadOS Safari Apple Pencil guard
+    canvas.addEventListener('touchstart', (e) => {
+      const t = e.touches && e.touches[0];
+      if (!prefs.penOnly || (t && t.touchType === 'stylus')) e.preventDefault();
+    }, { passive: false });
+    canvas.addEventListener('touchmove', (e) => {
+      const t = e.touches && e.touches[0];
+      if (!prefs.penOnly || (t && t.touchType === 'stylus')) e.preventDefault();
+    }, { passive: false });
+
+    function finishStroke(e) {
+      if (activePointerId !== e.pointerId || !curStroke) return;
+      pad.strokes.push(curStroke);
+      pad.redoStack = [];
+      curStroke = null;
+      activePointerId = null;
+      savePadData(key, padHeight > baseHeight ? padHeight : 0, pad.strokes);
+      syncDockUI();
+    }
+    canvas.addEventListener('pointerup', finishStroke);
+    canvas.addEventListener('pointercancel', finishStroke);
+
+    return pad;
+  }
+
+  // Initialize all 解答题 (.ans-area) and 填空题 (.blank / .blank-long) pads
+  window.initHandwritingPads = function(root) {
+    const scope = root || document;
+
+    // 1. 解答题 .ans-area
+    scope.querySelectorAll('.ans-area:not([data-hw-init="1"])').forEach((ansArea, idx) => {
+      ansArea.dataset.hwInit = '1';
+      const lineCount = ansArea.querySelectorAll('.ans-line').length;
+      const baseHeight = Math.max(112, (lineCount || 6) * 28);
+      const wrap = document.createElement('div');
+      wrap.className = 'hw-wrap';
+      const qEl = ansArea.closest('[data-qid], [data-qnum]');
+      const qnum = qEl ? (qEl.dataset.qid || ('Q' + qEl.dataset.qnum)) : ('ans' + idx);
+      const key = buildPadKey(ansArea, 'ans', 0);
+      ansArea.appendChild(wrap);
+      ansArea.classList.add('hw-ready');
+      attachPadController(wrap, key, 'ans', baseHeight, { qnum, kind: 'solve' });
+    });
+
+    // 2. 填空题与小题空格 (.blank, .blank-long inside questions or student-info)
+    const blankCounters = new Map();
+    scope.querySelectorAll('.blank:not([data-hw-init="1"]), .blank-long:not([data-hw-init="1"])').forEach((sp) => {
+      sp.dataset.hwInit = '1';
+      const qEl = sp.closest('[data-qid], [data-qnum]');
+      const scopeKey = qEl ? (qEl.dataset.qid || ('q' + qEl.dataset.qnum)) : 'hdr';
+      const subIdx = (blankCounters.get(scopeKey) || 0) + 1;
+      blankCounters.set(scopeKey, subIdx);
+
+      const isLong = sp.classList.contains('blank-long');
+      const wrap = document.createElement('span');
+      wrap.className = 'hw-blank-wrap' + (isLong ? ' hw-blank-long' : '');
+      if (sp.style.minWidth) wrap.style.minWidth = sp.style.minWidth;
+      sp.replaceWith(wrap);
+
+      const key = buildPadKey(wrap, 'blank', subIdx);
+      attachPadController(wrap, key, 'blank', 40, { qnum: scopeKey, subIdx, kind: 'blank' });
+    });
+  };
+
+  // AI Grading Export: packages all MC picks + crisp PNGs of all handwritten blanks & 解答题
+  window.exportForAIGrading = function() {
+    const payload = {
+      schema: 'tj_mock_math_ai_grading_v1',
+      title: document.title,
+      exported_at: new Date().toISOString(),
+      mc_selections: [],
+      handwritten_answers: []
+    };
+
+    // Collect MC selections from DOM
+    document.querySelectorAll('[data-qnum], [data-qid]').forEach(qEl => {
+      const sel = qEl.querySelector('.mc-opt.selected, .mc-opt.correct, .mc-opt.wrong');
+      const chosen = qEl.querySelector('.mc-opt.selected');
+      const qid = qEl.dataset.qid || ('Q' + qEl.dataset.qnum);
+      const hasOpts = qEl.querySelectorAll('.mc-opt').length > 0;
+      if (hasOpts) {
+        payload.mc_selections.push({
+          question: qid,
+          selected: chosen ? chosen.dataset.opt : null
+        });
+      }
+    });
+
+    // Collect all handwritten pads that have strokes
+    allPads.forEach((pad) => {
+      if (pad.strokes.length > 0 && document.body.contains(pad.wrap)) {
+        payload.handwritten_answers.push({
+          question: pad.meta.qnum,
+          kind: pad.meta.kind,
+          sub_index: pad.meta.subIdx || null,
+          stroke_count: pad.strokes.length,
+          image_png_data_url: pad.exportPngDataUrl()
+        });
+      }
+    });
+
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const safeTitle = (document.title || '答卷').replace(/[\\/:*?"<>|\s]+/g, '_');
+    a.href = url;
+    a.download = safeTitle + '_AI判分答卷.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  // Inject "导出AI判分包" button into existing top toolbar if present
+  function injectAIExportButton() {
+    const targetBar = document.querySelector('.ix-actions, .top-right');
+    if (targetBar && !document.getElementById('btn-ai-export')) {
+      const btn = document.createElement('button');
+      btn.id = 'btn-ai-export';
+      btn.type = 'button';
+      btn.className = targetBar.classList.contains('ix-actions') ? 'ix-btn' : 'timer-pill';
+      btn.textContent = '导出AI判分包';
+      btn.title = '导出含所有选择题作答与手写笔迹高清PNG的结构化JSON，方便交给AI整卷判分；也可直接点击“打印/存为PDF”导出含手写笔迹的整卷PDF';
+      btn.addEventListener('click', window.exportForAIGrading);
+      targetBar.prepend(btn);
+    }
+  }
+
+  function boot() {
+    window.initHandwritingPads(document);
+    injectAIExportButton();
+    syncDockUI();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+  const mo = new MutationObserver(() => {
+    if (document.querySelector('.ans-area:not([data-hw-init="1"]), .blank:not([data-hw-init="1"]), .blank-long:not([data-hw-init="1"])')) {
+      window.initHandwritingPads(document);
+    }
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+</body>
+</html>
