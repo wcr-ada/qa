@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天津九上期末 · 全六区七科总题库与试卷总览</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #f8fafc; color: #0f172a;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.55;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+.header {
+  background: linear-gradient(135deg, #0f296b, #1d4ed8);
+  color: #fff; border-radius: 18px; padding: 26px 30px; margin-bottom: 20px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+}
+.header h1 { margin: 0 0 6px; font-size: 25px; }
+.header p { margin: 0; opacity: 0.92; font-size: 13.5px; max-width: 680px; }
+.stats-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.big-stat {
+  background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 14px; padding: 10px 20px; text-align: center; min-width: 108px;
+}
+.big-stat .n { font-size: 26px; font-weight: 800; line-height: 1.1; }
+.big-stat .l { font-size: 11.5px; opacity: 0.9; margin-top: 2px; }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.tab {
+  cursor: pointer; border: 1.5px solid #e2e8f0; background: #fff;
+  padding: 9px 18px; border-radius: 11px; font-size: 14px; font-weight: 700;
+  color: #334155; transition: all 0.15s;
+}
+.tab:hover { border-color: #93c5fd; color: #1d4ed8; }
+.tab.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(315px, 1fr)); gap: 16px; }
+.scard {
+  text-decoration: none; color: inherit; background: #fff;
+  border: 1.5px solid var(--ab); border-radius: 16px; padding: 18px 20px;
+  display: flex; flex-direction: column; gap: 12px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.scard:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,23,42,0.08); }
+.sc-top { display: flex; align-items: center; gap: 12px; }
+.sc-icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  background: var(--as); border: 1px solid var(--ab);
+  display: flex; align-items: center; justify-content: center; font-size: 24px;
+}
+.sc-name { font-size: 18px; font-weight: 800; color: var(--ac); }
+.sc-yr { font-size: 12.5px; color: #64748b; }
+.sc-num { margin-left: auto; font-size: 24px; font-weight: 800; color: var(--ac); }
+.sc-num span { font-size: 12px; font-weight: 600; margin-left: 2px; color: #64748b; }
+.sc-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.dpill {
+  font-size: 11.5px; padding: 2px 8px; border-radius: 999px;
+  background: #f1f5f9; color: #475569; font-weight: 600;
+}
+.sc-foot { font-size: 13px; font-weight: 700; color: var(--ac); margin-top: auto; }
+
+.panel {
+  background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+  padding: 16px 18px; margin-bottom: 16px;
+}
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.filter-lbl { font-size: 12.5px; font-weight: 700; color: #475569; min-width: 42px; }
+.chip {
+  cursor: pointer; border: 1.5px solid #e2e8f0; background: #fff; color: #334155;
+  border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 600;
+  transition: all 0.12s;
+}
+.chip:hover { border-color: #93c5fd; }
+.chip.active { background: #eff6ff; color: #1d4ed8; border-color: #1d4ed8; }
+.search-row {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px;
+  padding-top: 10px; border-top: 1px dashed #e2e8f0;
+}
+.search-row select, .search-row input {
+  padding: 7px 11px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 13px; background: #fff;
+}
+.search-row input { flex: 1; min-width: 200px; }
+.pcount { margin-left: auto; font-size: 13px; color: #64748b; font-weight: 700; }
+
+.paper-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+.pcard {
+  background: #fff; border: 1px solid #e2e8f0; border-radius: 13px; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 9px; transition: border-color 0.15s;
+}
+.pcard:hover { border-color: #93c5fd; }
+.pcard-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.badge {
+  font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 6px;
+}
+.meta-pill {
+  font-size: 11.5px; color: #475569; background: #f8fafc;
+  border: 1px solid #e2e8f0; padding: 2px 7px; border-radius: 6px;
+}
+.pcard-title { font-size: 14.5px; font-weight: 800; color: #0f172a; }
+.pcard-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.plink {
+  text-decoration: none; font-size: 12px; font-weight: 600;
+  padding: 4px 9px; border-radius: 7px; background: #f1f5f9; color: #334155;
+  border: 1px solid #e2e8f0;
+}
+.plink:hover { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+.plink.primary { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.plink.primary:hover { opacity: 0.9; }
+
+.dgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 16px; }
+.dcard {
+  background: #fff; border: 1.5px solid #e2e8f0; border-radius: 15px; overflow: hidden;
+}
+.dcard-head {
+  background: var(--dbg); border-bottom: 1px solid #e2e8f0;
+  padding: 13px 18px; display: flex; justify-content: space-between; align-items: center;
+}
+.dcard-name { font-size: 17px; font-weight: 800; color: var(--dfg); }
+.dcard-stat { font-size: 12.5px; font-weight: 700; color: #475569; }
+.drows { padding: 8px 14px 12px; }
+.drow {
+  display: flex; align-items: center; gap: 8px; padding: 7px 4px;
+  border-bottom: 1px solid #f1f5f9; font-size: 13px;
+}
+.drow:last-child { border-bottom: none; }
+.drow-s { font-weight: 700; min-width: 68px; }
+.drow-m { font-size: 12px; color: #64748b; }
+.drow-a { margin-left: auto; display: flex; gap: 6px; }
+.drow-a a, .drow-a button {
+  text-decoration: none; font-size: 11.5px; font-weight: 600;
+  padding: 3px 8px; border-radius: 6px; background: #f1f5f9; color: #334155;
+  border: 1px solid #e2e8f0; cursor: pointer;
+}
+.drow-a a:hover, .drow-a button:hover { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <h1>🎯 天津九年级上学期期末 · 全六区七科总题库</h1>
+      <p>汇总部分区、和平区、南开区、河东区、河北区、红桥区全部期末试卷与提分题库，支持分科跨区刷题检索，也可一键查阅并打开任意区县、学科、学年的原卷、打印 PDF 与答案解析</p>
+    </div>
+    <div class="stats-row">
+      <div class="big-stat"><div class="n">6</div><div class="l">覆盖区县</div></div>
+      <div class="big-stat"><div class="n">126</div><div class="l">收录试卷套数</div></div>
+      <div class="big-stat"><div class="n">4,078</div><div class="l">全七科累计真题</div></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" id="tSubj" onclick="switchTab('subj')">📚 分科跨区总题库（7科刷题）</button>
+    <button class="tab" id="tPapers" onclick="switchTab('papers')">🗂️ 各区试卷总览与检索（126套原卷）</button>
+    <button class="tab" id="tDist" onclick="switchTab('dist')">🏫 按区县浏览（六区快捷矩阵）</button>
+  </div>
+
+  <div id="secSubj">
+    <div class="grid">
+        <a class="scard" href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E6%95%B0%E5%AD%A6%E6%80%BB%E9%A2%98%E5%BA%93.html" style="--ac:#1d4ed8;--as:#eff6ff;--ab:#bfdbfe;">
+          <div class="sc-top">
+            <span class="sc-icon">📐</span>
+            <div>
+              <div class="sc-name">数学跨区总题库</div>
+              <div class="sc-yr">2020–2026 · 6 区 · 21 套试卷</div>
+            </div>
+            <div class="sc-num">525<span>题</span></div>
+          </div>
+          <div class="sc-pills"><span class="dpill">部分区 150</span><span class="dpill">和平区 75</span><span class="dpill">南开区 75</span><span class="dpill">河东区 75</span><span class="dpill">河北区 75</span><span class="dpill">红桥区 75</span></div>
+          <div class="sc-foot">进入数学跨区刷题与原卷检索 →</div>
+        </a>
+        <a class="scard" href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E8%8B%B1%E8%AF%AD%E6%80%BB%E9%A2%98%E5%BA%93.html" style="--ac:#0369a1;--as:#f0f9ff;--ab:#bae6fd;">
+          <div class="sc-top">
+            <span class="sc-icon">🔤</span>
+            <div>
+              <div class="sc-name">英语跨区总题库</div>
+              <div class="sc-yr">2023–2026 · 6 区 · 18 套试卷</div>
+            </div>
+            <div class="sc-num">1,237<span>题</span></div>
+          </div>
+          <div class="sc-pills"><span class="dpill">部分区 248</span><span class="dpill">和平区 198</span><span class="dpill">南开区 198</span><span class="dpill">河东区 198</span><span class="dpill">河北区 197</span><span class="dpill">红桥区 198</span></div>
+          <div class="sc-foot">进入英语跨区刷题与原卷检索 →</div>
+        </a>
+        <a class="scard" href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E7%89%A9%E7%90%86%E6%80%BB%E9%A2%98%E5%BA%93.html" style="--ac:#1e40af;--as:#eef4ff;--ab:#bfdbfe;">
+          <div class="sc-top">
+            <span class="sc-icon">⚡</span>
+            <div>
+              <div class="sc-name">物理跨区总题库</div>
+              <div class="sc-yr">2023–2026 · 6 区 · 18 套试卷</div>
+            </div>
+            <div class="sc-num">451<span>题</span></div>
+          </div>
+          <div class="sc-pills"><span class="dpill">部分区 75</span><span class="dpill">和平区 76</span><span class="dpill">南开区 75</span><span class="dpill">河东区 75</span><span class="dpill">河北区 75</span><span class="dpill">红桥区 75</span></div>
+          <div class="sc-foot">进入物理跨区刷题与原卷检索 →</div>
+        </a>
+        <a class="scard" href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E5%8C%96%E5%AD%A6%E6%80%BB%E9%A2%98%E5%BA%93.html" style="--ac:#0f766e;--as:#f0fdfa;--ab:#99f6e4;">
+          <div class="sc-top">
+            <span class="sc-icon">🧪</span>
+            <div>
+              <div class="sc-name">化学跨区总题库</div>
+              <div class="sc-yr">2022–2026 · 6 区 · 18 套试卷</div>
+            </div>
+            <div class="sc-num">466<span>题</span></div>
+          </div>
+          <div class="sc-pills"><span class="dpill">部分区 104</span><span class="dpill">和平区 52</span><span class="dpill">南开区 78</span><span class="dpill">河东区 78</span><span class="dpill">河北区 78</span><span class="dpill">红桥区 76</span></div>
+          <div class="sc-foot">进入化学跨区刷题与原卷检索 →</div>
+        </a>
+        <a class="scard" href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E8%AF%AD%E6%96%87%E6%80%BB%E9%A2%98%E5%BA%93.html" style="--ac:#991b1b;--as:#fef2f2;--ab:#fecaca;">
+          <div class="sc-top">
+            <span class="sc-icon">📖</span>
+            <div>
+              <div class="sc-name">语文跨区总题库</div>
+              <div class="sc-yr">2023–2026 · 6 区 · 17 套试卷</div>
+            </div>
+            <div class="sc-num">412<span>题</span></div>
+          </div>
+          <div class="sc-pills"><span class="dpill">部分区 48</span><span class="dpill">和平区 76</span><span class="dpill">南开区 72</span><span class="dpill">河东区 72</span><span class="dpill">河北区 72</span><span class="dpill">红桥区 72</span></div>
+          <div class="sc-foot">进入语文跨区刷题与原卷检索 →</div>
+        </a>
+        <a class="scard" href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E5%8E%86%E5%8F%B2%E6%80%BB%E9%A2%98%E5%BA%93.html" style="--ac:#92400e;--as:#fffbeb;--ab:#fde68a;">
+          <div class="sc-top">
+            <span class="sc-icon">🏛️</span>
+            <div>
+              <div class="sc-name">历史跨区总题库</div>
+              <div class="sc-yr">2023–2026 · 6 区 · 17 套试卷</div>
+            </div>
+            <div class="sc-num">475<span>题</span></div>
+          </div>
+          <div class="sc-pills"><span class="dpill">部分区 56</span><span class="dpill">和平区 84</span><span class="dpill">南开区 84</span><span class="dpill">河东区 84</span><span class="dpill">河北区 84</span><span class="dpill">红桥区 83</span></div>
+          <div class="sc-foot">进入历史跨区刷题与原卷检索 →</div>
+        </a>
+        <a class="scard" href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E9%81%93%E6%B3%95%E6%80%BB%E9%A2%98%E5%BA%93.html" style="--ac:#6d28d9;--as:#f5f3ff;--ab:#ddd6fe;">
+          <div class="sc-top">
+            <span class="sc-icon">⚖️</span>
+            <div>
+              <div class="sc-name">道法跨区总题库</div>
+              <div class="sc-yr">2023–2026 · 6 区 · 17 套试卷</div>
+            </div>
+            <div class="sc-num">512<span>题</span></div>
+          </div>
+          <div class="sc-pills"><span class="dpill">部分区 64</span><span class="dpill">和平区 89</span><span class="dpill">南开区 90</span><span class="dpill">河东区 92</span><span class="dpill">河北区 87</span><span class="dpill">红桥区 90</span></div>
+          <div class="sc-foot">进入道法跨区刷题与原卷检索 →</div>
+        </a></div>
+  </div>
+
+  <div id="secPapers" style="display:none;">
+    <div class="panel">
+      <div class="filter-row">
+        <span class="filter-lbl">地区：</span>
+        <div id="pDistChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-lbl">学科：</span>
+        <div id="pSubjChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      </div>
+      <div class="search-row">
+        <select id="pYear"><option value="">全部学年</option></select>
+        <input id="pKw" type="search" placeholder="🔍 输入区名、学科或学年快速查找试卷（如：和平 英语 2025）...">
+        <button class="chip" onclick="resetPaperFilters()">↺ 重置</button>
+        <span class="pcount" id="pCount"></span>
+      </div>
+    </div>
+    <div class="paper-grid" id="pGrid"></div>
+  </div>
+
+  <div id="secDist" style="display:none;">
+    <div class="dgrid">
+        <div class="dcard" style="--dfg:#1d4ed8;--dbg:#eff6ff;">
+          <div class="dcard-head">
+            <div class="dcard-name">部分区</div>
+            <div class="dcard-stat">22 套试卷 · 745 题</div>
+          </div>
+          <div class="drows">
+              <div class="drow">
+                <span class="drow-s">📐 数学</span>
+                <span class="drow-m">6套 · 150题</span>
+                <div class="drow-a">
+                  <a href="%E9%83%A8%E5%88%86%E5%8C%BA/%E9%83%A8%E5%88%86%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E6%95%B0%E5%AD%A6%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E6%95%B0%E5%AD%A6%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E9%83%A8%E5%88%86%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('部分区','数学')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">🔤 英语</span>
+                <span class="drow-m">3套 · 248题</span>
+                <div class="drow-a">
+                  <a href="%E9%83%A8%E5%88%86%E5%8C%BA/%E9%83%A8%E5%88%86%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E8%8B%B1%E8%AF%AD%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E8%8B%B1%E8%AF%AD%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E9%83%A8%E5%88%86%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('部分区','英语')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">⚡ 物理</span>
+                <span class="drow-m">3套 · 75题</span>
+                <div class="drow-a">
+                  <a href="%E9%83%A8%E5%88%86%E5%8C%BA/%E9%83%A8%E5%88%86%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E7%89%A9%E7%90%86%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E7%89%A9%E7%90%86%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E9%83%A8%E5%88%86%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('部分区','物理')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">🧪 化学</span>
+                <span class="drow-m">4套 · 104题</span>
+                <div class="drow-a">
+                  <a href="%E9%83%A8%E5%88%86%E5%8C%BA/%E9%83%A8%E5%88%86%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E5%8C%96%E5%AD%A6%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E5%8C%96%E5%AD%A6%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E9%83%A8%E5%88%86%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('部分区','化学')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">📖 语文</span>
+                <span class="drow-m">2套 · 48题</span>
+                <div class="drow-a">
+                  <a href="%E9%83%A8%E5%88%86%E5%8C%BA/%E9%83%A8%E5%88%86%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E8%AF%AD%E6%96%87%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E8%AF%AD%E6%96%87%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E9%83%A8%E5%88%86%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('部分区','语文')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">🏛️ 历史</span>
+                <span class="drow-m">2套 · 56题</span>
+                <div class="drow-a">
+                  <a href="%E9%83%A8%E5%88%86%E5%8C%BA/%E9%83%A8%E5%88%86%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E5%8E%86%E5%8F%B2%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E5%8E%86%E5%8F%B2%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E9%83%A8%E5%88%86%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('部分区','历史')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">⚖️ 道法</span>
+                <span class="drow-m">2套 · 64题</span>
+                <div class="drow-a">
+                  <a href="%E9%83%A8%E5%88%86%E5%8C%BA/%E9%83%A8%E5%88%86%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E9%81%93%E6%B3%95%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E9%81%93%E6%B3%95%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E9%83%A8%E5%88%86%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('部分区','道法')">查试卷</button>
+                </div>
+              </div></div>
+        </div>
+        <div class="dcard" style="--dfg:#0f766e;--dbg:#f0fdfa;">
+          <div class="dcard-head">
+            <div class="dcard-name">和平区</div>
+            <div class="dcard-stat">20 套试卷 · 650 题</div>
+          </div>
+          <div class="drows">
+              <div class="drow">
+                <span class="drow-s">📐 数学</span>
+                <span class="drow-m">3套 · 75题</span>
+                <div class="drow-a">
+                  <a href="%E5%92%8C%E5%B9%B3%E5%8C%BA/%E6%95%B0%E5%AD%A6/%E5%92%8C%E5%B9%B3%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E6%95%B0%E5%AD%A6%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E6%95%B0%E5%AD%A6%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E5%92%8C%E5%B9%B3%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('和平区','数学')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">🔤 英语</span>
+                <span class="drow-m">3套 · 198题</span>
+                <div class="drow-a">
+                  <a href="%E5%92%8C%E5%B9%B3%E5%8C%BA/%E8%8B%B1%E8%AF%AD/%E5%92%8C%E5%B9%B3%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E8%8B%B1%E8%AF%AD%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E8%8B%B1%E8%AF%AD%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E5%92%8C%E5%B9%B3%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('和平区','英语')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">⚡ 物理</span>
+                <span class="drow-m">3套 · 76题</span>
+                <div class="drow-a">
+                  <a href="%E5%92%8C%E5%B9%B3%E5%8C%BA/%E7%89%A9%E7%90%86/%E5%92%8C%E5%B9%B3%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E7%89%A9%E7%90%86%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E7%89%A9%E7%90%86%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E5%92%8C%E5%B9%B3%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('和平区','物理')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">🧪 化学</span>
+                <span class="drow-m">2套 · 52题</span>
+                <div class="drow-a">
+                  <a href="%E5%92%8C%E5%B9%B3%E5%8C%BA/%E5%8C%96%E5%AD%A6/%E5%92%8C%E5%B9%B3%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E5%8C%96%E5%AD%A6%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E5%8C%96%E5%AD%A6%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E5%92%8C%E5%B9%B3%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('和平区','化学')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">📖 语文</span>
+                <span class="drow-m">3套 · 76题</span>
+                <div class="drow-a">
+                  <a href="%E5%92%8C%E5%B9%B3%E5%8C%BA/%E8%AF%AD%E6%96%87/%E5%92%8C%E5%B9%B3%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E8%AF%AD%E6%96%87%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E8%AF%AD%E6%96%87%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E5%92%8C%E5%B9%B3%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('和平区','语文')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">🏛️ 历史</span>
+                <span class="drow-m">3套 · 84题</span>
+                <div class="drow-a">
+                  <a href="%E5%92%8C%E5%B9%B3%E5%8C%BA/%E5%8E%86%E5%8F%B2/%E5%92%8C%E5%B9%B3%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E5%8E%86%E5%8F%B2%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E5%8E%86%E5%8F%B2%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E5%92%8C%E5%B9%B3%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('和平区','历史')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">⚖️ 道法</span>
+                <span class="drow-m">3套 · 89题</span>
+                <div class="drow-a">
+                  <a href="%E5%92%8C%E5%B9%B3%E5%8C%BA/%E9%81%93%E6%B3%95/%E5%92%8C%E5%B9%B3%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E9%81%93%E6%B3%95%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E9%81%93%E6%B3%95%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E5%92%8C%E5%B9%B3%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('和平区','道法')">查试卷</button>
+                </div>
+              </div></div>
+        </div>
+        <div class="dcard" style="--dfg:#7c3aed;--dbg:#f5f3ff;">
+          <div class="dcard-head">
+            <div class="dcard-name">南开区</div>
+            <div class="dcard-stat">21 套试卷 · 672 题</div>
+          </div>
+          <div class="drows">
+              <div class="drow">
+                <span class="drow-s">📐 数学</span>
+                <span class="drow-m">3套 · 75题</span>
+                <div class="drow-a">
+                  <a href="%E5%8D%97%E5%BC%80%E5%8C%BA/%E6%95%B0%E5%AD%A6/%E5%8D%97%E5%BC%80%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E6%95%B0%E5%AD%A6%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E6%95%B0%E5%AD%A6%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E5%8D%97%E5%BC%80%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('南开区','数学')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">🔤 英语</span>
+                <span class="drow-m">3套 · 198题</span>
+                <div class="drow-a">
+                  <a href="%E5%8D%97%E5%BC%80%E5%8C%BA/%E8%8B%B1%E8%AF%AD/%E5%8D%97%E5%BC%80%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E8%8B%B1%E8%AF%AD%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E8%8B%B1%E8%AF%AD%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E5%8D%97%E5%BC%80%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('南开区','英语')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">⚡ 物理</span>
+                <span class="drow-m">3套 · 75题</span>
+                <div class="drow-a">
+                  <a href="%E5%8D%97%E5%BC%80%E5%8C%BA/%E7%89%A9%E7%90%86/%E5%8D%97%E5%BC%80%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E7%89%A9%E7%90%86%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E7%89%A9%E7%90%86%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E5%8D%97%E5%BC%80%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('南开区','物理')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">🧪 化学</span>
+                <span class="drow-m">3套 · 78题</span>
+                <div class="drow-a">
+                  <a href="%E5%8D%97%E5%BC%80%E5%8C%BA/%E5%8C%96%E5%AD%A6/%E5%8D%97%E5%BC%80%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E5%8C%96%E5%AD%A6%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E5%8C%96%E5%AD%A6%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E5%8D%97%E5%BC%80%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('南开区','化学')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">📖 语文</span>
+                <span class="drow-m">3套 · 72题</span>
+                <div class="drow-a">
+                  <a href="%E5%8D%97%E5%BC%80%E5%8C%BA/%E8%AF%AD%E6%96%87/%E5%8D%97%E5%BC%80%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E8%AF%AD%E6%96%87%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E8%AF%AD%E6%96%87%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E5%8D%97%E5%BC%80%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('南开区','语文')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">🏛️ 历史</span>
+                <span class="drow-m">3套 · 84题</span>
+                <div class="drow-a">
+                  <a href="%E5%8D%97%E5%BC%80%E5%8C%BA/%E5%8E%86%E5%8F%B2/%E5%8D%97%E5%BC%80%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E5%8E%86%E5%8F%B2%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E5%8E%86%E5%8F%B2%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E5%8D%97%E5%BC%80%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('南开区','历史')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">⚖️ 道法</span>
+                <span class="drow-m">3套 · 90题</span>
+                <div class="drow-a">
+                  <a href="%E5%8D%97%E5%BC%80%E5%8C%BA/%E9%81%93%E6%B3%95/%E5%8D%97%E5%BC%80%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E9%81%93%E6%B3%95%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E9%81%93%E6%B3%95%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E5%8D%97%E5%BC%80%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('南开区','道法')">查试卷</button>
+                </div>
+              </div></div>
+        </div>
+        <div class="dcard" style="--dfg:#b45309;--dbg:#fffbeb;">
+          <div class="dcard-head">
+            <div class="dcard-name">河东区</div>
+            <div class="dcard-stat">21 套试卷 · 674 题</div>
+          </div>
+          <div class="drows">
+              <div class="drow">
+                <span class="drow-s">📐 数学</span>
+                <span class="drow-m">3套 · 75题</span>
+                <div class="drow-a">
+                  <a href="%E6%B2%B3%E4%B8%9C%E5%8C%BA/%E6%95%B0%E5%AD%A6/%E6%B2%B3%E4%B8%9C%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E6%95%B0%E5%AD%A6%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E6%95%B0%E5%AD%A6%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E6%B2%B3%E4%B8%9C%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('河东区','数学')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">🔤 英语</span>
+                <span class="drow-m">3套 · 198题</span>
+                <div class="drow-a">
+                  <a href="%E6%B2%B3%E4%B8%9C%E5%8C%BA/%E8%8B%B1%E8%AF%AD/%E6%B2%B3%E4%B8%9C%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E8%8B%B1%E8%AF%AD%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E8%8B%B1%E8%AF%AD%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E6%B2%B3%E4%B8%9C%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('河东区','英语')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">⚡ 物理</span>
+                <span class="drow-m">3套 · 75题</span>
+                <div class="drow-a">
+                  <a href="%E6%B2%B3%E4%B8%9C%E5%8C%BA/%E7%89%A9%E7%90%86/%E6%B2%B3%E4%B8%9C%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E7%89%A9%E7%90%86%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E7%89%A9%E7%90%86%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E6%B2%B3%E4%B8%9C%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('河东区','物理')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">🧪 化学</span>
+                <span class="drow-m">3套 · 78题</span>
+                <div class="drow-a">
+                  <a href="%E6%B2%B3%E4%B8%9C%E5%8C%BA/%E5%8C%96%E5%AD%A6/%E6%B2%B3%E4%B8%9C%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E5%8C%96%E5%AD%A6%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E5%8C%96%E5%AD%A6%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E6%B2%B3%E4%B8%9C%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('河东区','化学')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">📖 语文</span>
+                <span class="drow-m">3套 · 72题</span>
+                <div class="drow-a">
+                  <a href="%E6%B2%B3%E4%B8%9C%E5%8C%BA/%E8%AF%AD%E6%96%87/%E6%B2%B3%E4%B8%9C%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E8%AF%AD%E6%96%87%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E8%AF%AD%E6%96%87%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E6%B2%B3%E4%B8%9C%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('河东区','语文')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">🏛️ 历史</span>
+                <span class="drow-m">3套 · 84题</span>
+                <div class="drow-a">
+                  <a href="%E6%B2%B3%E4%B8%9C%E5%8C%BA/%E5%8E%86%E5%8F%B2/%E6%B2%B3%E4%B8%9C%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E5%8E%86%E5%8F%B2%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E5%8E%86%E5%8F%B2%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E6%B2%B3%E4%B8%9C%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('河东区','历史')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">⚖️ 道法</span>
+                <span class="drow-m">3套 · 92题</span>
+                <div class="drow-a">
+                  <a href="%E6%B2%B3%E4%B8%9C%E5%8C%BA/%E9%81%93%E6%B3%95/%E6%B2%B3%E4%B8%9C%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E9%81%93%E6%B3%95%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E9%81%93%E6%B3%95%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E6%B2%B3%E4%B8%9C%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('河东区','道法')">查试卷</button>
+                </div>
+              </div></div>
+        </div>
+        <div class="dcard" style="--dfg:#be123c;--dbg:#fff1f2;">
+          <div class="dcard-head">
+            <div class="dcard-name">河北区</div>
+            <div class="dcard-stat">21 套试卷 · 668 题</div>
+          </div>
+          <div class="drows">
+              <div class="drow">
+                <span class="drow-s">📐 数学</span>
+                <span class="drow-m">3套 · 75题</span>
+                <div class="drow-a">
+                  <a href="%E6%B2%B3%E5%8C%97%E5%8C%BA/%E6%95%B0%E5%AD%A6/%E6%B2%B3%E5%8C%97%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E6%95%B0%E5%AD%A6%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E6%95%B0%E5%AD%A6%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E6%B2%B3%E5%8C%97%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('河北区','数学')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">🔤 英语</span>
+                <span class="drow-m">3套 · 197题</span>
+                <div class="drow-a">
+                  <a href="%E6%B2%B3%E5%8C%97%E5%8C%BA/%E8%8B%B1%E8%AF%AD/%E6%B2%B3%E5%8C%97%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E8%8B%B1%E8%AF%AD%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E8%8B%B1%E8%AF%AD%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E6%B2%B3%E5%8C%97%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('河北区','英语')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">⚡ 物理</span>
+                <span class="drow-m">3套 · 75题</span>
+                <div class="drow-a">
+                  <a href="%E6%B2%B3%E5%8C%97%E5%8C%BA/%E7%89%A9%E7%90%86/%E6%B2%B3%E5%8C%97%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E7%89%A9%E7%90%86%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E7%89%A9%E7%90%86%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E6%B2%B3%E5%8C%97%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('河北区','物理')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">🧪 化学</span>
+                <span class="drow-m">3套 · 78题</span>
+                <div class="drow-a">
+                  <a href="%E6%B2%B3%E5%8C%97%E5%8C%BA/%E5%8C%96%E5%AD%A6/%E6%B2%B3%E5%8C%97%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E5%8C%96%E5%AD%A6%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E5%8C%96%E5%AD%A6%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E6%B2%B3%E5%8C%97%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('河北区','化学')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">📖 语文</span>
+                <span class="drow-m">3套 · 72题</span>
+                <div class="drow-a">
+                  <a href="%E6%B2%B3%E5%8C%97%E5%8C%BA/%E8%AF%AD%E6%96%87/%E6%B2%B3%E5%8C%97%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E8%AF%AD%E6%96%87%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E8%AF%AD%E6%96%87%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E6%B2%B3%E5%8C%97%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('河北区','语文')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">🏛️ 历史</span>
+                <span class="drow-m">3套 · 84题</span>
+                <div class="drow-a">
+                  <a href="%E6%B2%B3%E5%8C%97%E5%8C%BA/%E5%8E%86%E5%8F%B2/%E6%B2%B3%E5%8C%97%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E5%8E%86%E5%8F%B2%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E5%8E%86%E5%8F%B2%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E6%B2%B3%E5%8C%97%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('河北区','历史')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">⚖️ 道法</span>
+                <span class="drow-m">3套 · 87题</span>
+                <div class="drow-a">
+                  <a href="%E6%B2%B3%E5%8C%97%E5%8C%BA/%E9%81%93%E6%B3%95/%E6%B2%B3%E5%8C%97%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E9%81%93%E6%B3%95%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E9%81%93%E6%B3%95%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E6%B2%B3%E5%8C%97%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('河北区','道法')">查试卷</button>
+                </div>
+              </div></div>
+        </div>
+        <div class="dcard" style="--dfg:#0369a1;--dbg:#f0f9ff;">
+          <div class="dcard-head">
+            <div class="dcard-name">红桥区</div>
+            <div class="dcard-stat">21 套试卷 · 669 题</div>
+          </div>
+          <div class="drows">
+              <div class="drow">
+                <span class="drow-s">📐 数学</span>
+                <span class="drow-m">3套 · 75题</span>
+                <div class="drow-a">
+                  <a href="%E7%BA%A2%E6%A1%A5%E5%8C%BA/%E6%95%B0%E5%AD%A6/%E7%BA%A2%E6%A1%A5%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E6%95%B0%E5%AD%A6%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E6%95%B0%E5%AD%A6%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E7%BA%A2%E6%A1%A5%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('红桥区','数学')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">🔤 英语</span>
+                <span class="drow-m">3套 · 198题</span>
+                <div class="drow-a">
+                  <a href="%E7%BA%A2%E6%A1%A5%E5%8C%BA/%E8%8B%B1%E8%AF%AD/%E7%BA%A2%E6%A1%A5%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E8%8B%B1%E8%AF%AD%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E8%8B%B1%E8%AF%AD%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E7%BA%A2%E6%A1%A5%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('红桥区','英语')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">⚡ 物理</span>
+                <span class="drow-m">3套 · 75题</span>
+                <div class="drow-a">
+                  <a href="%E7%BA%A2%E6%A1%A5%E5%8C%BA/%E7%89%A9%E7%90%86/%E7%BA%A2%E6%A1%A5%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E7%89%A9%E7%90%86%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E7%89%A9%E7%90%86%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E7%BA%A2%E6%A1%A5%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('红桥区','物理')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">🧪 化学</span>
+                <span class="drow-m">3套 · 76题</span>
+                <div class="drow-a">
+                  <a href="%E7%BA%A2%E6%A1%A5%E5%8C%BA/%E5%8C%96%E5%AD%A6/%E7%BA%A2%E6%A1%A5%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E5%8C%96%E5%AD%A6%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E5%8C%96%E5%AD%A6%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E7%BA%A2%E6%A1%A5%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('红桥区','化学')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">📖 语文</span>
+                <span class="drow-m">3套 · 72题</span>
+                <div class="drow-a">
+                  <a href="%E7%BA%A2%E6%A1%A5%E5%8C%BA/%E8%AF%AD%E6%96%87/%E7%BA%A2%E6%A1%A5%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E8%AF%AD%E6%96%87%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E8%AF%AD%E6%96%87%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E7%BA%A2%E6%A1%A5%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('红桥区','语文')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">🏛️ 历史</span>
+                <span class="drow-m">3套 · 83题</span>
+                <div class="drow-a">
+                  <a href="%E7%BA%A2%E6%A1%A5%E5%8C%BA/%E5%8E%86%E5%8F%B2/%E7%BA%A2%E6%A1%A5%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E5%8E%86%E5%8F%B2%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E5%8E%86%E5%8F%B2%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E7%BA%A2%E6%A1%A5%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('红桥区','历史')">查试卷</button>
+                </div>
+              </div>
+              <div class="drow">
+                <span class="drow-s">⚖️ 道法</span>
+                <span class="drow-m">3套 · 90题</span>
+                <div class="drow-a">
+                  <a href="%E7%BA%A2%E6%A1%A5%E5%8C%BA/%E9%81%93%E6%B3%95/%E7%BA%A2%E6%A1%A5%E5%8C%BA%C2%B7%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%E9%81%93%E6%B3%95%E6%8F%90%E5%88%86%E9%A2%98%E5%BA%93.html" target="_blank">区级题库</a>
+                  <a href="分科题库/%E5%A4%A9%E6%B4%A5%E4%B9%9D%E4%B8%8A%E6%9C%9F%E6%9C%AB%C2%B7%E9%81%93%E6%B3%95%E6%80%BB%E9%A2%98%E5%BA%93.html?district=%E7%BA%A2%E6%A1%A5%E5%8C%BA">跨区对比</a>
+                  <button onclick="filterDistrictSubject('红桥区','道法')">查试卷</button>
+                </div>
+              </div></div>
+        </div></div>
+  </div>
+</div>
+
+<script>
+const PAPERS = [{"district": "部分区", "subject": "数学", "year": "2025-2026", "paper_html": "部分区/2025-2026学年天津部分区·九上期末·数学·试卷.html", "paper_pdf": "部分区/2025-2026学年天津部分区·九上期末·数学·试卷.pdf", "ans_html": "部分区/2025-2026学年天津部分区·九上期末·数学·答案.html", "ans_pdf": "部分区/2025-2026学年天津部分区·九上期末·数学·答案.pdf", "scan_pdf": "部分区/2025-2026学年天津部分区·九上期末·数学·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末数学提分题库.html", "q_count": 25}, {"district": "部分区", "subject": "英语", "year": "2025-2026", "paper_html": "部分区/2025-2026学年天津部分区·九上期末·英语·试卷.html", "paper_pdf": "部分区/2025-2026学年天津部分区·九上期末·英语·试卷.pdf", "ans_html": "部分区/2025-2026学年天津部分区·九上期末·英语·答案.html", "ans_pdf": "部分区/2025-2026学年天津部分区·九上期末·英语·答案.pdf", "scan_pdf": "部分区/2025-2026学年天津部分区·九上期末·英语·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末英语提分题库.html", "q_count": 82}, {"district": "部分区", "subject": "物理", "year": "2025-2026", "paper_html": "部分区/2025-2026学年天津部分区·九上期末·物理·试卷.html", "paper_pdf": "部分区/2025-2026学年天津部分区·九上期末·物理·试卷.pdf", "ans_html": "部分区/2025-2026学年天津部分区·九上期末·物理·答案.html", "ans_pdf": "部分区/2025-2026学年天津部分区·九上期末·物理·答案.pdf", "scan_pdf": "部分区/2025-2026学年天津部分区·九上期末·物理·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末物理提分题库.html", "q_count": 25}, {"district": "部分区", "subject": "化学", "year": "2025-2026", "paper_html": "部分区/2025-2026学年天津部分区·九上期末·化学·试卷.html", "paper_pdf": "部分区/2025-2026学年天津部分区·九上期末·化学·试卷.pdf", "ans_html": "部分区/2025-2026学年天津部分区·九上期末·化学·答案.html", "ans_pdf": "部分区/2025-2026学年天津部分区·九上期末·化学·答案.pdf", "scan_pdf": "部分区/2025-2026学年天津部分区·九上期末·化学·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末化学提分题库.html", "q_count": 26}, {"district": "部分区", "subject": "语文", "year": "2025-2026", "paper_html": "部分区/2025-2026学年天津部分区·九上期末·语文·试卷.html", "paper_pdf": "部分区/2025-2026学年天津部分区·九上期末·语文·试卷.pdf", "ans_html": "部分区/2025-2026学年天津部分区·九上期末·语文·答案.html", "ans_pdf": "部分区/2025-2026学年天津部分区·九上期末·语文·答案.pdf", "scan_pdf": "部分区/2025-2026学年天津部分区·九上期末·语文·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末语文提分题库.html", "q_count": 24}, {"district": "部分区", "subject": "历史", "year": "2025-2026", "paper_html": "部分区/2025-2026学年天津部分区·九上期末·历史·试卷.html", "paper_pdf": "部分区/2025-2026学年天津部分区·九上期末·历史·试卷.pdf", "ans_html": "部分区/2025-2026学年天津部分区·九上期末·历史·答案.html", "ans_pdf": "部分区/2025-2026学年天津部分区·九上期末·历史·答案.pdf", "scan_pdf": "部分区/2025-2026学年天津部分区·九上期末·历史·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末历史提分题库.html", "q_count": 28}, {"district": "部分区", "subject": "道法", "year": "2025-2026", "paper_html": "部分区/2025-2026学年天津部分区·九上期末·道法·试卷.html", "paper_pdf": "部分区/2025-2026学年天津部分区·九上期末·道法·试卷.pdf", "ans_html": "部分区/2025-2026学年天津部分区·九上期末·道法·答案.html", "ans_pdf": "部分区/2025-2026学年天津部分区·九上期末·道法·答案.pdf", "scan_pdf": "部分区/2025-2026学年天津部分区·九上期末·道法·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末道法提分题库.html", "q_count": 32}, {"district": "和平区", "subject": "数学", "year": "2025-2026", "paper_html": "和平区/数学/2025-2026学年天津和平区·九上期末·数学·试卷.html", "paper_pdf": "和平区/数学/2025-2026学年天津和平区·九上期末·数学·试卷.pdf", "ans_html": "和平区/数学/2025-2026学年天津和平区·九上期末·数学·答案.html", "ans_pdf": "和平区/数学/2025-2026学年天津和平区·九上期末·数学·答案.pdf", "scan_pdf": "和平区/数学/2025-2026学年天津和平区·九上期末·数学·扫描版.pdf", "qbank_html": "和平区/数学/和平区·九上期末数学提分题库.html", "q_count": 25}, {"district": "和平区", "subject": "英语", "year": "2025-2026", "paper_html": "和平区/英语/2025-2026学年天津和平区·九上期末·英语·试卷.html", "paper_pdf": "和平区/英语/2025-2026学年天津和平区·九上期末·英语·试卷.pdf", "ans_html": "和平区/英语/2025-2026学年天津和平区·九上期末·英语·答案.html", "ans_pdf": "和平区/英语/2025-2026学年天津和平区·九上期末·英语·答案.pdf", "scan_pdf": "和平区/英语/2025-2026学年天津和平区·九上期末·英语·扫描版.pdf", "qbank_html": "和平区/英语/和平区·九上期末英语提分题库.html", "q_count": 66}, {"district": "和平区", "subject": "物理", "year": "2025-2026", "paper_html": "和平区/物理/2025-2026学年天津和平区·九上期末·物理·试卷.html", "paper_pdf": "和平区/物理/2025-2026学年天津和平区·九上期末·物理·试卷.pdf", "ans_html": "和平区/物理/2025-2026学年天津和平区·九上期末·物理·答案.html", "ans_pdf": "和平区/物理/2025-2026学年天津和平区·九上期末·物理·答案.pdf", "scan_pdf": "和平区/物理/2025-2026学年天津和平区·九上期末·物理·扫描版.pdf", "qbank_html": "和平区/物理/和平区·九上期末物理提分题库.html", "q_count": 25}, {"district": "和平区", "subject": "化学", "year": "2025-2026", "paper_html": "和平区/化学/2025-2026学年天津和平区·九上期末·化学·试卷.html", "paper_pdf": "和平区/化学/2025-2026学年天津和平区·九上期末·化学·试卷.pdf", "ans_html": "和平区/化学/2025-2026学年天津和平区·九上期末·化学·答案.html", "ans_pdf": "和平区/化学/2025-2026学年天津和平区·九上期末·化学·答案.pdf", "scan_pdf": "和平区/化学/2025-2026学年天津和平区·九上期末·化学·扫描版.pdf", "qbank_html": "和平区/化学/和平区·九上期末化学提分题库.html", "q_count": 26}, {"district": "和平区", "subject": "语文", "year": "2025-2026", "paper_html": "和平区/语文/2025-2026学年天津和平区·九上期末·语文·试卷.html", "paper_pdf": "和平区/语文/2025-2026学年天津和平区·九上期末·语文·试卷.pdf", "ans_html": "和平区/语文/2025-2026学年天津和平区·九上期末·语文·答案.html", "ans_pdf": "和平区/语文/2025-2026学年天津和平区·九上期末·语文·答案.pdf", "scan_pdf": "和平区/语文/2025-2026学年天津和平区·九上期末·语文·扫描版.pdf", "qbank_html": "和平区/语文/和平区·九上期末语文提分题库.html", "q_count": 29}, {"district": "和平区", "subject": "历史", "year": "2025-2026", "paper_html": "和平区/历史/2025-2026学年天津和平区·九上期末·历史·试卷.html", "paper_pdf": "和平区/历史/2025-2026学年天津和平区·九上期末·历史·试卷.pdf", "ans_html": "和平区/历史/2025-2026学年天津和平区·九上期末·历史·答案.html", "ans_pdf": "和平区/历史/2025-2026学年天津和平区·九上期末·历史·答案.pdf", "scan_pdf": "和平区/历史/2025-2026学年天津和平区·九上期末·历史·扫描版.pdf", "qbank_html": "和平区/历史/和平区·九上期末历史提分题库.html", "q_count": 28}, {"district": "和平区", "subject": "道法", "year": "2025-2026", "paper_html": "和平区/道法/2025-2026学年天津和平区·九上期末·道法·试卷.html", "paper_pdf": "和平区/道法/2025-2026学年天津和平区·九上期末·道法·试卷.pdf", "ans_html": "和平区/道法/2025-2026学年天津和平区·九上期末·道法·答案.html", "ans_pdf": "和平区/道法/2025-2026学年天津和平区·九上期末·道法·答案.pdf", "scan_pdf": "和平区/道法/2025-2026学年天津和平区·九上期末·道法·扫描版.pdf", "qbank_html": "和平区/道法/和平区·九上期末道法提分题库.html", "q_count": 32}, {"district": "南开区", "subject": "数学", "year": "2025-2026", "paper_html": "南开区/数学/2025-2026学年天津南开区·九上期末·数学·试卷.html", "paper_pdf": "南开区/数学/2025-2026学年天津南开区·九上期末·数学·试卷.pdf", "ans_html": "南开区/数学/2025-2026学年天津南开区·九上期末·数学·答案.html", "ans_pdf": "南开区/数学/2025-2026学年天津南开区·九上期末·数学·答案.pdf", "scan_pdf": "南开区/数学/2025-2026学年天津南开区·九上期末·数学·扫描版.pdf", "qbank_html": "南开区/数学/南开区·九上期末数学提分题库.html", "q_count": 25}, {"district": "南开区", "subject": "英语", "year": "2025-2026", "paper_html": "南开区/英语/2025-2026学年天津南开区·九上期末·英语·试卷.html", "paper_pdf": "南开区/英语/2025-2026学年天津南开区·九上期末·英语·试卷.pdf", "ans_html": "南开区/英语/2025-2026学年天津南开区·九上期末·英语·答案.html", "ans_pdf": "南开区/英语/2025-2026学年天津南开区·九上期末·英语·答案.pdf", "scan_pdf": "南开区/英语/2025-2026学年天津南开区·九上期末·英语·扫描版.pdf", "qbank_html": "南开区/英语/南开区·九上期末英语提分题库.html", "q_count": 66}, {"district": "南开区", "subject": "物理", "year": "2025-2026", "paper_html": "南开区/物理/2025-2026学年天津南开区·九上期末·物理·试卷.html", "paper_pdf": "南开区/物理/2025-2026学年天津南开区·九上期末·物理·试卷.pdf", "ans_html": "南开区/物理/2025-2026学年天津南开区·九上期末·物理·答案.html", "ans_pdf": "南开区/物理/2025-2026学年天津南开区·九上期末·物理·答案.pdf", "scan_pdf": "南开区/物理/2025-2026学年天津南开区·九上期末·物理·扫描版.pdf", "qbank_html": "南开区/物理/南开区·九上期末物理提分题库.html", "q_count": 25}, {"district": "南开区", "subject": "化学", "year": "2025-2026", "paper_html": "南开区/化学/2025-2026学年天津南开区·九上期末·化学·试卷.html", "paper_pdf": "南开区/化学/2025-2026学年天津南开区·九上期末·化学·试卷.pdf", "ans_html": "南开区/化学/2025-2026学年天津南开区·九上期末·化学·答案.html", "ans_pdf": "南开区/化学/2025-2026学年天津南开区·九上期末·化学·答案.pdf", "scan_pdf": "南开区/化学/2025-2026学年天津南开区·九上期末·化学·扫描版.pdf", "qbank_html": "南开区/化学/南开区·九上期末化学提分题库.html", "q_count": 26}, {"district": "南开区", "subject": "语文", "year": "2025-2026", "paper_html": "南开区/语文/2025-2026学年天津南开区·九上期末·语文·试卷.html", "paper_pdf": "南开区/语文/2025-2026学年天津南开区·九上期末·语文·试卷.pdf", "ans_html": "南开区/语文/2025-2026学年天津南开区·九上期末·语文·答案.html", "ans_pdf": "南开区/语文/2025-2026学年天津南开区·九上期末·语文·答案.pdf", "scan_pdf": "南开区/语文/2025-2026学年天津南开区·九上期末·语文·扫描版.pdf", "qbank_html": "南开区/语文/南开区·九上期末语文提分题库.html", "q_count": 24}, {"district": "南开区", "subject": "历史", "year": "2025-2026", "paper_html": "南开区/历史/2025-2026学年天津南开区·九上期末·历史·试卷.html", "paper_pdf": "南开区/历史/2025-2026学年天津南开区·九上期末·历史·试卷.pdf", "ans_html": "南开区/历史/2025-2026学年天津南开区·九上期末·历史·答案.html", "ans_pdf": "南开区/历史/2025-2026学年天津南开区·九上期末·历史·答案.pdf", "scan_pdf": "南开区/历史/2025-2026学年天津南开区·九上期末·历史·扫描版.pdf", "qbank_html": "南开区/历史/南开区·九上期末历史提分题库.html", "q_count": 28}, {"district": "南开区", "subject": "道法", "year": "2025-2026", "paper_html": "南开区/道法/2025-2026学年天津南开区·九上期末·道法·试卷.html", "paper_pdf": "南开区/道法/2025-2026学年天津南开区·九上期末·道法·试卷.pdf", "ans_html": "南开区/道法/2025-2026学年天津南开区·九上期末·道法·答案.html", "ans_pdf": "南开区/道法/2025-2026学年天津南开区·九上期末·道法·答案.pdf", "scan_pdf": "南开区/道法/2025-2026学年天津南开区·九上期末·道法·扫描版.pdf", "qbank_html": "南开区/道法/南开区·九上期末道法提分题库.html", "q_count": 32}, {"district": "河东区", "subject": "数学", "year": "2025-2026", "paper_html": "河东区/数学/2025-2026学年天津河东区·九上期末·数学·试卷.html", "paper_pdf": "河东区/数学/2025-2026学年天津河东区·九上期末·数学·试卷.pdf", "ans_html": "河东区/数学/2025-2026学年天津河东区·九上期末·数学·答案.html", "ans_pdf": "河东区/数学/2025-2026学年天津河东区·九上期末·数学·答案.pdf", "scan_pdf": "河东区/数学/2025-2026学年天津河东区·九上期末·数学·扫描版.pdf", "qbank_html": "河东区/数学/河东区·九上期末数学提分题库.html", "q_count": 25}, {"district": "河东区", "subject": "英语", "year": "2025-2026", "paper_html": "河东区/英语/2025-2026学年天津河东区·九上期末·英语·试卷.html", "paper_pdf": "河东区/英语/2025-2026学年天津河东区·九上期末·英语·试卷.pdf", "ans_html": "河东区/英语/2025-2026学年天津河东区·九上期末·英语·答案.html", "ans_pdf": "河东区/英语/2025-2026学年天津河东区·九上期末·英语·答案.pdf", "scan_pdf": "河东区/英语/2025-2026学年天津河东区·九上期末·英语·扫描版.pdf", "qbank_html": "河东区/英语/河东区·九上期末英语提分题库.html", "q_count": 66}, {"district": "河东区", "subject": "物理", "year": "2025-2026", "paper_html": "河东区/物理/2025-2026学年天津河东区·九上期末·物理·试卷.html", "paper_pdf": "河东区/物理/2025-2026学年天津河东区·九上期末·物理·试卷.pdf", "ans_html": "河东区/物理/2025-2026学年天津河东区·九上期末·物理·答案.html", "ans_pdf": "河东区/物理/2025-2026学年天津河东区·九上期末·物理·答案.pdf", "scan_pdf": "河东区/物理/2025-2026学年天津河东区·九上期末·物理·扫描版.pdf", "qbank_html": "河东区/物理/河东区·九上期末物理提分题库.html", "q_count": 25}, {"district": "河东区", "subject": "化学", "year": "2025-2026", "paper_html": "河东区/化学/2025-2026学年天津河东区·九上期末·化学·试卷.html", "paper_pdf": "河东区/化学/2025-2026学年天津河东区·九上期末·化学·试卷.pdf", "ans_html": "河东区/化学/2025-2026学年天津河东区·九上期末·化学·答案.html", "ans_pdf": "河东区/化学/2025-2026学年天津河东区·九上期末·化学·答案.pdf", "scan_pdf": "河东区/化学/2025-2026学年天津河东区·九上期末·化学·扫描版.pdf", "qbank_html": "河东区/化学/河东区·九上期末化学提分题库.html", "q_count": 26}, {"district": "河东区", "subject": "语文", "year": "2025-2026", "paper_html": "河东区/语文/2025-2026学年天津河东区·九上期末·语文·试卷.html", "paper_pdf": "河东区/语文/2025-2026学年天津河东区·九上期末·语文·试卷.pdf", "ans_html": "河东区/语文/2025-2026学年天津河东区·九上期末·语文·答案.html", "ans_pdf": "河东区/语文/2025-2026学年天津河东区·九上期末·语文·答案.pdf", "scan_pdf": "河东区/语文/2025-2026学年天津河东区·九上期末·语文·扫描版.pdf", "qbank_html": "河东区/语文/河东区·九上期末语文提分题库.html", "q_count": 24}, {"district": "河东区", "subject": "历史", "year": "2025-2026", "paper_html": "河东区/历史/2025-2026学年天津河东区·九上期末·历史·试卷.html", "paper_pdf": "河东区/历史/2025-2026学年天津河东区·九上期末·历史·试卷.pdf", "ans_html": "河东区/历史/2025-2026学年天津河东区·九上期末·历史·答案.html", "ans_pdf": "河东区/历史/2025-2026学年天津河东区·九上期末·历史·答案.pdf", "scan_pdf": "河东区/历史/2025-2026学年天津河东区·九上期末·历史·扫描版.pdf", "qbank_html": "河东区/历史/河东区·九上期末历史提分题库.html", "q_count": 28}, {"district": "河东区", "subject": "道法", "year": "2025-2026", "paper_html": "河东区/道法/2025-2026学年天津河东区·九上期末·道法·试卷.html", "paper_pdf": "河东区/道法/2025-2026学年天津河东区·九上期末·道法·试卷.pdf", "ans_html": "河东区/道法/2025-2026学年天津河东区·九上期末·道法·答案.html", "ans_pdf": "河东区/道法/2025-2026学年天津河东区·九上期末·道法·答案.pdf", "scan_pdf": "河东区/道法/2025-2026学年天津河东区·九上期末·道法·扫描版.pdf", "qbank_html": "河东区/道法/河东区·九上期末道法提分题库.html", "q_count": 29}, {"district": "河北区", "subject": "数学", "year": "2025-2026", "paper_html": "河北区/数学/2025-2026学年天津河北区·九上期末·数学·试卷.html", "paper_pdf": "河北区/数学/2025-2026学年天津河北区·九上期末·数学·试卷.pdf", "ans_html": "河北区/数学/2025-2026学年天津河北区·九上期末·数学·答案.html", "ans_pdf": "河北区/数学/2025-2026学年天津河北区·九上期末·数学·答案.pdf", "scan_pdf": "河北区/数学/2025-2026学年天津河北区·九上期末·数学·扫描版.pdf", "qbank_html": "河北区/数学/河北区·九上期末数学提分题库.html", "q_count": 25}, {"district": "河北区", "subject": "英语", "year": "2025-2026", "paper_html": "河北区/英语/2025-2026学年天津河北区·九上期末·英语·试卷.html", "paper_pdf": "河北区/英语/2025-2026学年天津河北区·九上期末·英语·试卷.pdf", "ans_html": "河北区/英语/2025-2026学年天津河北区·九上期末·英语·答案.html", "ans_pdf": "河北区/英语/2025-2026学年天津河北区·九上期末·英语·答案.pdf", "scan_pdf": "河北区/英语/2025-2026学年天津河北区·九上期末·英语·扫描版.pdf", "qbank_html": "河北区/英语/河北区·九上期末英语提分题库.html", "q_count": 66}, {"district": "河北区", "subject": "物理", "year": "2025-2026", "paper_html": "河北区/物理/2025-2026学年天津河北区·九上期末·物理·试卷.html", "paper_pdf": "河北区/物理/2025-2026学年天津河北区·九上期末·物理·试卷.pdf", "ans_html": "河北区/物理/2025-2026学年天津河北区·九上期末·物理·答案.html", "ans_pdf": "河北区/物理/2025-2026学年天津河北区·九上期末·物理·答案.pdf", "scan_pdf": "河北区/物理/2025-2026学年天津河北区·九上期末·物理·扫描版.pdf", "qbank_html": "河北区/物理/河北区·九上期末物理提分题库.html", "q_count": 25}, {"district": "河北区", "subject": "化学", "year": "2025-2026", "paper_html": "河北区/化学/2025-2026学年天津河北区·九上期末·化学·试卷.html", "paper_pdf": "河北区/化学/2025-2026学年天津河北区·九上期末·化学·试卷.pdf", "ans_html": "河北区/化学/2025-2026学年天津河北区·九上期末·化学·答案.html", "ans_pdf": "河北区/化学/2025-2026学年天津河北区·九上期末·化学·答案.pdf", "scan_pdf": "河北区/化学/2025-2026学年天津河北区·九上期末·化学·扫描版.pdf", "qbank_html": "河北区/化学/河北区·九上期末化学提分题库.html", "q_count": 26}, {"district": "河北区", "subject": "语文", "year": "2025-2026", "paper_html": "河北区/语文/2025-2026学年天津河北区·九上期末·语文·试卷.html", "paper_pdf": "河北区/语文/2025-2026学年天津河北区·九上期末·语文·试卷.pdf", "ans_html": "河北区/语文/2025-2026学年天津河北区·九上期末·语文·答案.html", "ans_pdf": "河北区/语文/2025-2026学年天津河北区·九上期末·语文·答案.pdf", "scan_pdf": "河北区/语文/2025-2026学年天津河北区·九上期末·语文·扫描版.pdf", "qbank_html": "河北区/语文/河北区·九上期末语文提分题库.html", "q_count": 24}, {"district": "河北区", "subject": "历史", "year": "2025-2026", "paper_html": "河北区/历史/2025-2026学年天津河北区·九上期末·历史·试卷.html", "paper_pdf": "河北区/历史/2025-2026学年天津河北区·九上期末·历史·试卷.pdf", "ans_html": "河北区/历史/2025-2026学年天津河北区·九上期末·历史·答案.html", "ans_pdf": "河北区/历史/2025-2026学年天津河北区·九上期末·历史·答案.pdf", "scan_pdf": "河北区/历史/2025-2026学年天津河北区·九上期末·历史·扫描版.pdf", "qbank_html": "河北区/历史/河北区·九上期末历史提分题库.html", "q_count": 28}, {"district": "河北区", "subject": "道法", "year": "2025-2026", "paper_html": "河北区/道法/2025-2026学年天津河北区·九上期末·道法·试卷.html", "paper_pdf": "河北区/道法/2025-2026学年天津河北区·九上期末·道法·试卷.pdf", "ans_html": "河北区/道法/2025-2026学年天津河北区·九上期末·道法·答案.html", "ans_pdf": "河北区/道法/2025-2026学年天津河北区·九上期末·道法·答案.pdf", "scan_pdf": "河北区/道法/2025-2026学年天津河北区·九上期末·道法·扫描版.pdf", "qbank_html": "河北区/道法/河北区·九上期末道法提分题库.html", "q_count": 29}, {"district": "红桥区", "subject": "数学", "year": "2025-2026", "paper_html": "红桥区/数学/2025-2026学年天津红桥区·九上期末·数学·试卷.html", "paper_pdf": "红桥区/数学/2025-2026学年天津红桥区·九上期末·数学·试卷.pdf", "ans_html": "红桥区/数学/2025-2026学年天津红桥区·九上期末·数学·答案.html", "ans_pdf": "红桥区/数学/2025-2026学年天津红桥区·九上期末·数学·答案.pdf", "scan_pdf": "红桥区/数学/2025-2026学年天津红桥区·九上期末·数学·扫描版.pdf", "qbank_html": "红桥区/数学/红桥区·九上期末数学提分题库.html", "q_count": 25}, {"district": "红桥区", "subject": "英语", "year": "2025-2026", "paper_html": "红桥区/英语/2025-2026学年天津红桥区·九上期末·英语·试卷.html", "paper_pdf": "红桥区/英语/2025-2026学年天津红桥区·九上期末·英语·试卷.pdf", "ans_html": "红桥区/英语/2025-2026学年天津红桥区·九上期末·英语·答案.html", "ans_pdf": "红桥区/英语/2025-2026学年天津红桥区·九上期末·英语·答案.pdf", "scan_pdf": "红桥区/英语/2025-2026学年天津红桥区·九上期末·英语·扫描版.pdf", "qbank_html": "红桥区/英语/红桥区·九上期末英语提分题库.html", "q_count": 66}, {"district": "红桥区", "subject": "物理", "year": "2025-2026", "paper_html": "红桥区/物理/2025-2026学年天津红桥区·九上期末·物理·试卷.html", "paper_pdf": "红桥区/物理/2025-2026学年天津红桥区·九上期末·物理·试卷.pdf", "ans_html": "红桥区/物理/2025-2026学年天津红桥区·九上期末·物理·答案.html", "ans_pdf": "红桥区/物理/2025-2026学年天津红桥区·九上期末·物理·答案.pdf", "scan_pdf": "红桥区/物理/2025-2026学年天津红桥区·九上期末·物理·扫描版.pdf", "qbank_html": "红桥区/物理/红桥区·九上期末物理提分题库.html", "q_count": 25}, {"district": "红桥区", "subject": "化学", "year": "2025-2026", "paper_html": "红桥区/化学/2025-2026学年天津红桥区·九上期末·化学·试卷.html", "paper_pdf": "红桥区/化学/2025-2026学年天津红桥区·九上期末·化学·试卷.pdf", "ans_html": "红桥区/化学/2025-2026学年天津红桥区·九上期末·化学·答案.html", "ans_pdf": "红桥区/化学/2025-2026学年天津红桥区·九上期末·化学·答案.pdf", "scan_pdf": "红桥区/化学/2025-2026学年天津红桥区·九上期末·化学·扫描版.pdf", "qbank_html": "红桥区/化学/红桥区·九上期末化学提分题库.html", "q_count": 25}, {"district": "红桥区", "subject": "语文", "year": "2025-2026", "paper_html": "红桥区/语文/2025-2026学年天津红桥区·九上期末·语文·试卷.html", "paper_pdf": "红桥区/语文/2025-2026学年天津红桥区·九上期末·语文·试卷.pdf", "ans_html": "红桥区/语文/2025-2026学年天津红桥区·九上期末·语文·答案.html", "ans_pdf": "红桥区/语文/2025-2026学年天津红桥区·九上期末·语文·答案.pdf", "scan_pdf": "红桥区/语文/2025-2026学年天津红桥区·九上期末·语文·扫描版.pdf", "qbank_html": "红桥区/语文/红桥区·九上期末语文提分题库.html", "q_count": 24}, {"district": "红桥区", "subject": "历史", "year": "2025-2026", "paper_html": "红桥区/历史/2025-2026学年天津红桥区·九上期末·历史·试卷.html", "paper_pdf": "红桥区/历史/2025-2026学年天津红桥区·九上期末·历史·试卷.pdf", "ans_html": "红桥区/历史/2025-2026学年天津红桥区·九上期末·历史·答案.html", "ans_pdf": "红桥区/历史/2025-2026学年天津红桥区·九上期末·历史·答案.pdf", "scan_pdf": "红桥区/历史/2025-2026学年天津红桥区·九上期末·历史·扫描版.pdf", "qbank_html": "红桥区/历史/红桥区·九上期末历史提分题库.html", "q_count": 28}, {"district": "红桥区", "subject": "道法", "year": "2025-2026", "paper_html": "红桥区/道法/2025-2026学年天津红桥区·九上期末·道法·试卷.html", "paper_pdf": "红桥区/道法/2025-2026学年天津红桥区·九上期末·道法·试卷.pdf", "ans_html": "红桥区/道法/2025-2026学年天津红桥区·九上期末·道法·答案.html", "ans_pdf": "红桥区/道法/2025-2026学年天津红桥区·九上期末·道法·答案.pdf", "scan_pdf": "红桥区/道法/2025-2026学年天津红桥区·九上期末·道法·扫描版.pdf", "qbank_html": "红桥区/道法/红桥区·九上期末道法提分题库.html", "q_count": 32}, {"district": "部分区", "subject": "数学", "year": "2024-2025", "paper_html": "部分区/2024-2025学年天津部分区·九上期末·数学·试卷.html", "paper_pdf": "部分区/2024-2025学年天津部分区·九上期末·数学·试卷.pdf", "ans_html": "部分区/2024-2025学年天津部分区·九上期末·数学·答案.html", "ans_pdf": "部分区/2024-2025学年天津部分区·九上期末·数学·答案.pdf", "scan_pdf": "部分区/2024-2025学年天津部分区·九上期末·数学·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末数学提分题库.html", "q_count": 25}, {"district": "部分区", "subject": "英语", "year": "2024-2025", "paper_html": "部分区/2024-2025学年天津部分区·九上期末·英语·试卷.html", "paper_pdf": "部分区/2024-2025学年天津部分区·九上期末·英语·试卷.pdf", "ans_html": "部分区/2024-2025学年天津部分区·九上期末·英语·答案.html", "ans_pdf": "部分区/2024-2025学年天津部分区·九上期末·英语·答案.pdf", "scan_pdf": "部分区/2024-2025学年天津部分区·九上期末·英语·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末英语提分题库.html", "q_count": 86}, {"district": "部分区", "subject": "物理", "year": "2024-2025", "paper_html": "部分区/2024-2025学年天津部分区·九上期末·物理·试卷.html", "paper_pdf": "部分区/2024-2025学年天津部分区·九上期末·物理·试卷.pdf", "ans_html": "部分区/2024-2025学年天津部分区·九上期末·物理·答案.html", "ans_pdf": "部分区/2024-2025学年天津部分区·九上期末·物理·答案.pdf", "scan_pdf": "部分区/2024-2025学年天津部分区·九上期末·物理·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末物理提分题库.html", "q_count": 25}, {"district": "部分区", "subject": "化学", "year": "2024-2025", "paper_html": "部分区/2024-2025学年天津部分区·九上期末·化学·试卷.html", "paper_pdf": "部分区/2024-2025学年天津部分区·九上期末·化学·试卷.pdf", "ans_html": "部分区/2024-2025学年天津部分区·九上期末·化学·答案.html", "ans_pdf": "部分区/2024-2025学年天津部分区·九上期末·化学·答案.pdf", "scan_pdf": "部分区/2024-2025学年天津部分区·九上期末·化学·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末化学提分题库.html", "q_count": 26}, {"district": "部分区", "subject": "语文", "year": "2024-2025", "paper_html": "部分区/2024-2025学年天津部分区·九上期末·语文·试卷.html", "paper_pdf": "部分区/2024-2025学年天津部分区·九上期末·语文·试卷.pdf", "ans_html": "部分区/2024-2025学年天津部分区·九上期末·语文·答案.html", "ans_pdf": "部分区/2024-2025学年天津部分区·九上期末·语文·答案.pdf", "scan_pdf": "部分区/2024-2025学年天津部分区·九上期末·语文·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末语文提分题库.html", "q_count": 24}, {"district": "部分区", "subject": "历史", "year": "2024-2025", "paper_html": "部分区/2024-2025学年天津部分区·九上期末·历史·试卷.html", "paper_pdf": "部分区/2024-2025学年天津部分区·九上期末·历史·试卷.pdf", "ans_html": "部分区/2024-2025学年天津部分区·九上期末·历史·答案.html", "ans_pdf": "部分区/2024-2025学年天津部分区·九上期末·历史·答案.pdf", "scan_pdf": "部分区/2024-2025学年天津部分区·九上期末·历史·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末历史提分题库.html", "q_count": 28}, {"district": "部分区", "subject": "道法", "year": "2024-2025", "paper_html": "部分区/2024-2025学年天津部分区·九上期末·道法·试卷.html", "paper_pdf": "部分区/2024-2025学年天津部分区·九上期末·道法·试卷.pdf", "ans_html": "部分区/2024-2025学年天津部分区·九上期末·道法·答案.html", "ans_pdf": "部分区/2024-2025学年天津部分区·九上期末·道法·答案.pdf", "scan_pdf": "部分区/2024-2025学年天津部分区·九上期末·道法·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末道法提分题库.html", "q_count": 32}, {"district": "和平区", "subject": "数学", "year": "2024-2025", "paper_html": "和平区/数学/2024-2025学年天津和平区·九上期末·数学·试卷.html", "paper_pdf": "和平区/数学/2024-2025学年天津和平区·九上期末·数学·试卷.pdf", "ans_html": "和平区/数学/2024-2025学年天津和平区·九上期末·数学·答案.html", "ans_pdf": "和平区/数学/2024-2025学年天津和平区·九上期末·数学·答案.pdf", "scan_pdf": "和平区/数学/2024-2025学年天津和平区·九上期末·数学·扫描版.pdf", "qbank_html": "和平区/数学/和平区·九上期末数学提分题库.html", "q_count": 25}, {"district": "和平区", "subject": "英语", "year": "2024-2025", "paper_html": "和平区/英语/2024-2025学年天津和平区·九上期末·英语·试卷.html", "paper_pdf": "和平区/英语/2024-2025学年天津和平区·九上期末·英语·试卷.pdf", "ans_html": "和平区/英语/2024-2025学年天津和平区·九上期末·英语·答案.html", "ans_pdf": "和平区/英语/2024-2025学年天津和平区·九上期末·英语·答案.pdf", "scan_pdf": "和平区/英语/2024-2025学年天津和平区·九上期末·英语·扫描版.pdf", "qbank_html": "和平区/英语/和平区·九上期末英语提分题库.html", "q_count": 66}, {"district": "和平区", "subject": "物理", "year": "2024-2025", "paper_html": "和平区/物理/2024-2025学年天津和平区·九上期末·物理·试卷.html", "paper_pdf": "和平区/物理/2024-2025学年天津和平区·九上期末·物理·试卷.pdf", "ans_html": "和平区/物理/2024-2025学年天津和平区·九上期末·物理·答案.html", "ans_pdf": "和平区/物理/2024-2025学年天津和平区·九上期末·物理·答案.pdf", "scan_pdf": "和平区/物理/2024-2025学年天津和平区·九上期末·物理·扫描版.pdf", "qbank_html": "和平区/物理/和平区·九上期末物理提分题库.html", "q_count": 26}, {"district": "和平区", "subject": "化学", "year": "2024-2025", "paper_html": "和平区/化学/2024-2025学年天津和平区·九上期末·化学·试卷.html", "paper_pdf": "和平区/化学/2024-2025学年天津和平区·九上期末·化学·试卷.pdf", "ans_html": "和平区/化学/2024-2025学年天津和平区·九上期末·化学·答案.html", "ans_pdf": "和平区/化学/2024-2025学年天津和平区·九上期末·化学·答案.pdf", "scan_pdf": "和平区/化学/2024-2025学年天津和平区·九上期末·化学·扫描版.pdf", "qbank_html": "和平区/化学/和平区·九上期末化学提分题库.html", "q_count": 26}, {"district": "和平区", "subject": "语文", "year": "2024-2025", "paper_html": "和平区/语文/2024-2025学年天津和平区·九上期末·语文·试卷.html", "paper_pdf": "和平区/语文/2024-2025学年天津和平区·九上期末·语文·试卷.pdf", "ans_html": "和平区/语文/2024-2025学年天津和平区·九上期末·语文·答案.html", "ans_pdf": "和平区/语文/2024-2025学年天津和平区·九上期末·语文·答案.pdf", "scan_pdf": "和平区/语文/2024-2025学年天津和平区·九上期末·语文·扫描版.pdf", "qbank_html": "和平区/语文/和平区·九上期末语文提分题库.html", "q_count": 23}, {"district": "和平区", "subject": "历史", "year": "2024-2025", "paper_html": "和平区/历史/2024-2025学年天津和平区·九上期末·历史·试卷.html", "paper_pdf": "和平区/历史/2024-2025学年天津和平区·九上期末·历史·试卷.pdf", "ans_html": "和平区/历史/2024-2025学年天津和平区·九上期末·历史·答案.html", "ans_pdf": "和平区/历史/2024-2025学年天津和平区·九上期末·历史·答案.pdf", "scan_pdf": "和平区/历史/2024-2025学年天津和平区·九上期末·历史·扫描版.pdf", "qbank_html": "和平区/历史/和平区·九上期末历史提分题库.html", "q_count": 28}, {"district": "和平区", "subject": "道法", "year": "2024-2025", "paper_html": "和平区/道法/2024-2025学年天津和平区·九上期末·道法·试卷.html", "paper_pdf": "和平区/道法/2024-2025学年天津和平区·九上期末·道法·试卷.pdf", "ans_html": "和平区/道法/2024-2025学年天津和平区·九上期末·道法·答案.html", "ans_pdf": "和平区/道法/2024-2025学年天津和平区·九上期末·道法·答案.pdf", "scan_pdf": "和平区/道法/2024-2025学年天津和平区·九上期末·道法·扫描版.pdf", "qbank_html": "和平区/道法/和平区·九上期末道法提分题库.html", "q_count": 28}, {"district": "南开区", "subject": "数学", "year": "2024-2025", "paper_html": "南开区/数学/2024-2025学年天津南开区·九上期末·数学·试卷.html", "paper_pdf": "南开区/数学/2024-2025学年天津南开区·九上期末·数学·试卷.pdf", "ans_html": "南开区/数学/2024-2025学年天津南开区·九上期末·数学·答案.html", "ans_pdf": "南开区/数学/2024-2025学年天津南开区·九上期末·数学·答案.pdf", "scan_pdf": "南开区/数学/2024-2025学年天津南开区·九上期末·数学·扫描版.pdf", "qbank_html": "南开区/数学/南开区·九上期末数学提分题库.html", "q_count": 25}, {"district": "南开区", "subject": "英语", "year": "2024-2025", "paper_html": "南开区/英语/2024-2025学年天津南开区·九上期末·英语·试卷.html", "paper_pdf": "南开区/英语/2024-2025学年天津南开区·九上期末·英语·试卷.pdf", "ans_html": "南开区/英语/2024-2025学年天津南开区·九上期末·英语·答案.html", "ans_pdf": "南开区/英语/2024-2025学年天津南开区·九上期末·英语·答案.pdf", "scan_pdf": "南开区/英语/2024-2025学年天津南开区·九上期末·英语·扫描版.pdf", "qbank_html": "南开区/英语/南开区·九上期末英语提分题库.html", "q_count": 66}, {"district": "南开区", "subject": "物理", "year": "2024-2025", "paper_html": "南开区/物理/2024-2025学年天津南开区·九上期末·物理·试卷.html", "paper_pdf": "南开区/物理/2024-2025学年天津南开区·九上期末·物理·试卷.pdf", "ans_html": "南开区/物理/2024-2025学年天津南开区·九上期末·物理·答案.html", "ans_pdf": "南开区/物理/2024-2025学年天津南开区·九上期末·物理·答案.pdf", "scan_pdf": "南开区/物理/2024-2025学年天津南开区·九上期末·物理·扫描版.pdf", "qbank_html": "南开区/物理/南开区·九上期末物理提分题库.html", "q_count": 25}, {"district": "南开区", "subject": "化学", "year": "2024-2025", "paper_html": "南开区/化学/2024-2025学年天津南开区·九上期末·化学·试卷.html", "paper_pdf": "南开区/化学/2024-2025学年天津南开区·九上期末·化学·试卷.pdf", "ans_html": "南开区/化学/2024-2025学年天津南开区·九上期末·化学·答案.html", "ans_pdf": "南开区/化学/2024-2025学年天津南开区·九上期末·化学·答案.pdf", "scan_pdf": "南开区/化学/2024-2025学年天津南开区·九上期末·化学·扫描版.pdf", "qbank_html": "南开区/化学/南开区·九上期末化学提分题库.html", "q_count": 26}, {"district": "南开区", "subject": "语文", "year": "2024-2025", "paper_html": "南开区/语文/2024-2025学年天津南开区·九上期末·语文·试卷.html", "paper_pdf": "南开区/语文/2024-2025学年天津南开区·九上期末·语文·试卷.pdf", "ans_html": "南开区/语文/2024-2025学年天津南开区·九上期末·语文·答案.html", "ans_pdf": "南开区/语文/2024-2025学年天津南开区·九上期末·语文·答案.pdf", "scan_pdf": "南开区/语文/2024-2025学年天津南开区·九上期末·语文·扫描版.pdf", "qbank_html": "南开区/语文/南开区·九上期末语文提分题库.html", "q_count": 24}, {"district": "南开区", "subject": "历史", "year": "2024-2025", "paper_html": "南开区/历史/2024-2025学年天津南开区·九上期末·历史·试卷.html", "paper_pdf": "南开区/历史/2024-2025学年天津南开区·九上期末·历史·试卷.pdf", "ans_html": "南开区/历史/2024-2025学年天津南开区·九上期末·历史·答案.html", "ans_pdf": "南开区/历史/2024-2025学年天津南开区·九上期末·历史·答案.pdf", "scan_pdf": "南开区/历史/2024-2025学年天津南开区·九上期末·历史·扫描版.pdf", "qbank_html": "南开区/历史/南开区·九上期末历史提分题库.html", "q_count": 28}, {"district": "南开区", "subject": "道法", "year": "2024-2025", "paper_html": "南开区/道法/2024-2025学年天津南开区·九上期末·道法·试卷.html", "paper_pdf": "南开区/道法/2024-2025学年天津南开区·九上期末·道法·试卷.pdf", "ans_html": "南开区/道法/2024-2025学年天津南开区·九上期末·道法·答案.html", "ans_pdf": "南开区/道法/2024-2025学年天津南开区·九上期末·道法·答案.pdf", "scan_pdf": "南开区/道法/2024-2025学年天津南开区·九上期末·道法·扫描版.pdf", "qbank_html": "南开区/道法/南开区·九上期末道法提分题库.html", "q_count": 29}, {"district": "河东区", "subject": "数学", "year": "2024-2025", "paper_html": "河东区/数学/2024-2025学年天津河东区·九上期末·数学·试卷.html", "paper_pdf": "河东区/数学/2024-2025学年天津河东区·九上期末·数学·试卷.pdf", "ans_html": "河东区/数学/2024-2025学年天津河东区·九上期末·数学·答案.html", "ans_pdf": "河东区/数学/2024-2025学年天津河东区·九上期末·数学·答案.pdf", "scan_pdf": "河东区/数学/2024-2025学年天津河东区·九上期末·数学·扫描版.pdf", "qbank_html": "河东区/数学/河东区·九上期末数学提分题库.html", "q_count": 25}, {"district": "河东区", "subject": "英语", "year": "2024-2025", "paper_html": "河东区/英语/2024-2025学年天津河东区·九上期末·英语·试卷.html", "paper_pdf": "河东区/英语/2024-2025学年天津河东区·九上期末·英语·试卷.pdf", "ans_html": "河东区/英语/2024-2025学年天津河东区·九上期末·英语·答案.html", "ans_pdf": "河东区/英语/2024-2025学年天津河东区·九上期末·英语·答案.pdf", "scan_pdf": "河东区/英语/2024-2025学年天津河东区·九上期末·英语·扫描版.pdf", "qbank_html": "河东区/英语/河东区·九上期末英语提分题库.html", "q_count": 66}, {"district": "河东区", "subject": "物理", "year": "2024-2025", "paper_html": "河东区/物理/2024-2025学年天津河东区·九上期末·物理·试卷.html", "paper_pdf": "河东区/物理/2024-2025学年天津河东区·九上期末·物理·试卷.pdf", "ans_html": "河东区/物理/2024-2025学年天津河东区·九上期末·物理·答案.html", "ans_pdf": "河东区/物理/2024-2025学年天津河东区·九上期末·物理·答案.pdf", "scan_pdf": "河东区/物理/2024-2025学年天津河东区·九上期末·物理·扫描版.pdf", "qbank_html": "河东区/物理/河东区·九上期末物理提分题库.html", "q_count": 25}, {"district": "河东区", "subject": "化学", "year": "2024-2025", "paper_html": "河东区/化学/2024-2025学年天津河东区·九上期末·化学·试卷.html", "paper_pdf": "河东区/化学/2024-2025学年天津河东区·九上期末·化学·试卷.pdf", "ans_html": "河东区/化学/2024-2025学年天津河东区·九上期末·化学·答案.html", "ans_pdf": "河东区/化学/2024-2025学年天津河东区·九上期末·化学·答案.pdf", "scan_pdf": "河东区/化学/2024-2025学年天津河东区·九上期末·化学·扫描版.pdf", "qbank_html": "河东区/化学/河东区·九上期末化学提分题库.html", "q_count": 26}, {"district": "河东区", "subject": "语文", "year": "2024-2025", "paper_html": "河东区/语文/2024-2025学年天津河东区·九上期末·语文·试卷.html", "paper_pdf": "河东区/语文/2024-2025学年天津河东区·九上期末·语文·试卷.pdf", "ans_html": "河东区/语文/2024-2025学年天津河东区·九上期末·语文·答案.html", "ans_pdf": "河东区/语文/2024-2025学年天津河东区·九上期末·语文·答案.pdf", "scan_pdf": "河东区/语文/2024-2025学年天津河东区·九上期末·语文·扫描版.pdf", "qbank_html": "河东区/语文/河东区·九上期末语文提分题库.html", "q_count": 24}, {"district": "河东区", "subject": "历史", "year": "2024-2025", "paper_html": "河东区/历史/2024-2025学年天津河东区·九上期末·历史·试卷.html", "paper_pdf": "河东区/历史/2024-2025学年天津河东区·九上期末·历史·试卷.pdf", "ans_html": "河东区/历史/2024-2025学年天津河东区·九上期末·历史·答案.html", "ans_pdf": "河东区/历史/2024-2025学年天津河东区·九上期末·历史·答案.pdf", "scan_pdf": "河东区/历史/2024-2025学年天津河东区·九上期末·历史·扫描版.pdf", "qbank_html": "河东区/历史/河东区·九上期末历史提分题库.html", "q_count": 28}, {"district": "河东区", "subject": "道法", "year": "2024-2025", "paper_html": "河东区/道法/2024-2025学年天津河东区·九上期末·道法·试卷.html", "paper_pdf": "河东区/道法/2024-2025学年天津河东区·九上期末·道法·试卷.pdf", "ans_html": "河东区/道法/2024-2025学年天津河东区·九上期末·道法·答案.html", "ans_pdf": "河东区/道法/2024-2025学年天津河东区·九上期末·道法·答案.pdf", "scan_pdf": "河东区/道法/2024-2025学年天津河东区·九上期末·道法·扫描版.pdf", "qbank_html": "河东区/道法/河东区·九上期末道法提分题库.html", "q_count": 32}, {"district": "河北区", "subject": "数学", "year": "2024-2025", "paper_html": "河北区/数学/2024-2025学年天津河北区·九上期末·数学·试卷.html", "paper_pdf": "河北区/数学/2024-2025学年天津河北区·九上期末·数学·试卷.pdf", "ans_html": "河北区/数学/2024-2025学年天津河北区·九上期末·数学·答案.html", "ans_pdf": "河北区/数学/2024-2025学年天津河北区·九上期末·数学·答案.pdf", "scan_pdf": "河北区/数学/2024-2025学年天津河北区·九上期末·数学·扫描版.pdf", "qbank_html": "河北区/数学/河北区·九上期末数学提分题库.html", "q_count": 25}, {"district": "河北区", "subject": "英语", "year": "2024-2025", "paper_html": "河北区/英语/2024-2025学年天津河北区·九上期末·英语·试卷.html", "paper_pdf": "河北区/英语/2024-2025学年天津河北区·九上期末·英语·试卷.pdf", "ans_html": "河北区/英语/2024-2025学年天津河北区·九上期末·英语·答案.html", "ans_pdf": "河北区/英语/2024-2025学年天津河北区·九上期末·英语·答案.pdf", "scan_pdf": "河北区/英语/2024-2025学年天津河北区·九上期末·英语·扫描版.pdf", "qbank_html": "河北区/英语/河北区·九上期末英语提分题库.html", "q_count": 66}, {"district": "河北区", "subject": "物理", "year": "2024-2025", "paper_html": "河北区/物理/2024-2025学年天津河北区·九上期末·物理·试卷.html", "paper_pdf": "河北区/物理/2024-2025学年天津河北区·九上期末·物理·试卷.pdf", "ans_html": "河北区/物理/2024-2025学年天津河北区·九上期末·物理·答案.html", "ans_pdf": "河北区/物理/2024-2025学年天津河北区·九上期末·物理·答案.pdf", "scan_pdf": "河北区/物理/2024-2025学年天津河北区·九上期末·物理·扫描版.pdf", "qbank_html": "河北区/物理/河北区·九上期末物理提分题库.html", "q_count": 25}, {"district": "河北区", "subject": "化学", "year": "2024-2025", "paper_html": "河北区/化学/2024-2025学年天津河北区·九上期末·化学·试卷.html", "paper_pdf": "河北区/化学/2024-2025学年天津河北区·九上期末·化学·试卷.pdf", "ans_html": "河北区/化学/2024-2025学年天津河北区·九上期末·化学·答案.html", "ans_pdf": "河北区/化学/2024-2025学年天津河北区·九上期末·化学·答案.pdf", "scan_pdf": "河北区/化学/2024-2025学年天津河北区·九上期末·化学·扫描版.pdf", "qbank_html": "河北区/化学/河北区·九上期末化学提分题库.html", "q_count": 26}, {"district": "河北区", "subject": "语文", "year": "2024-2025", "paper_html": "河北区/语文/2024-2025学年天津河北区·九上期末·语文·试卷.html", "paper_pdf": "河北区/语文/2024-2025学年天津河北区·九上期末·语文·试卷.pdf", "ans_html": "河北区/语文/2024-2025学年天津河北区·九上期末·语文·答案.html", "ans_pdf": "河北区/语文/2024-2025学年天津河北区·九上期末·语文·答案.pdf", "scan_pdf": "河北区/语文/2024-2025学年天津河北区·九上期末·语文·扫描版.pdf", "qbank_html": "河北区/语文/河北区·九上期末语文提分题库.html", "q_count": 24}, {"district": "河北区", "subject": "历史", "year": "2024-2025", "paper_html": "河北区/历史/2024-2025学年天津河北区·九上期末·历史·试卷.html", "paper_pdf": "河北区/历史/2024-2025学年天津河北区·九上期末·历史·试卷.pdf", "ans_html": "河北区/历史/2024-2025学年天津河北区·九上期末·历史·答案.html", "ans_pdf": "河北区/历史/2024-2025学年天津河北区·九上期末·历史·答案.pdf", "scan_pdf": "河北区/历史/2024-2025学年天津河北区·九上期末·历史·扫描版.pdf", "qbank_html": "河北区/历史/河北区·九上期末历史提分题库.html", "q_count": 28}, {"district": "河北区", "subject": "道法", "year": "2024-2025", "paper_html": "河北区/道法/2024-2025学年天津河北区·九上期末·道法·试卷.html", "paper_pdf": "河北区/道法/2024-2025学年天津河北区·九上期末·道法·试卷.pdf", "ans_html": "河北区/道法/2024-2025学年天津河北区·九上期末·道法·答案.html", "ans_pdf": "河北区/道法/2024-2025学年天津河北区·九上期末·道法·答案.pdf", "scan_pdf": "河北区/道法/2024-2025学年天津河北区·九上期末·道法·扫描版.pdf", "qbank_html": "河北区/道法/河北区·九上期末道法提分题库.html", "q_count": 29}, {"district": "红桥区", "subject": "数学", "year": "2024-2025", "paper_html": "红桥区/数学/2024-2025学年天津红桥区·九上期末·数学·试卷.html", "paper_pdf": "红桥区/数学/2024-2025学年天津红桥区·九上期末·数学·试卷.pdf", "ans_html": "红桥区/数学/2024-2025学年天津红桥区·九上期末·数学·答案.html", "ans_pdf": "红桥区/数学/2024-2025学年天津红桥区·九上期末·数学·答案.pdf", "scan_pdf": "红桥区/数学/2024-2025学年天津红桥区·九上期末·数学·扫描版.pdf", "qbank_html": "红桥区/数学/红桥区·九上期末数学提分题库.html", "q_count": 25}, {"district": "红桥区", "subject": "英语", "year": "2024-2025", "paper_html": "红桥区/英语/2024-2025学年天津红桥区·九上期末·英语·试卷.html", "paper_pdf": "红桥区/英语/2024-2025学年天津红桥区·九上期末·英语·试卷.pdf", "ans_html": "红桥区/英语/2024-2025学年天津红桥区·九上期末·英语·答案.html", "ans_pdf": "红桥区/英语/2024-2025学年天津红桥区·九上期末·英语·答案.pdf", "scan_pdf": "红桥区/英语/2024-2025学年天津红桥区·九上期末·英语·扫描版.pdf", "qbank_html": "红桥区/英语/红桥区·九上期末英语提分题库.html", "q_count": 66}, {"district": "红桥区", "subject": "物理", "year": "2024-2025", "paper_html": "红桥区/物理/2024-2025学年天津红桥区·九上期末·物理·试卷.html", "paper_pdf": "红桥区/物理/2024-2025学年天津红桥区·九上期末·物理·试卷.pdf", "ans_html": "红桥区/物理/2024-2025学年天津红桥区·九上期末·物理·答案.html", "ans_pdf": "红桥区/物理/2024-2025学年天津红桥区·九上期末·物理·答案.pdf", "scan_pdf": "红桥区/物理/2024-2025学年天津红桥区·九上期末·物理·扫描版.pdf", "qbank_html": "红桥区/物理/红桥区·九上期末物理提分题库.html", "q_count": 25}, {"district": "红桥区", "subject": "化学", "year": "2024-2025", "paper_html": "红桥区/化学/2024-2025学年天津红桥区·九上期末·化学·试卷.html", "paper_pdf": "红桥区/化学/2024-2025学年天津红桥区·九上期末·化学·试卷.pdf", "ans_html": "红桥区/化学/2024-2025学年天津红桥区·九上期末·化学·答案.html", "ans_pdf": "红桥区/化学/2024-2025学年天津红桥区·九上期末·化学·答案.pdf", "scan_pdf": "红桥区/化学/2024-2025学年天津红桥区·九上期末·化学·扫描版.pdf", "qbank_html": "红桥区/化学/红桥区·九上期末化学提分题库.html", "q_count": 25}, {"district": "红桥区", "subject": "语文", "year": "2024-2025", "paper_html": "红桥区/语文/2024-2025学年天津红桥区·九上期末·语文·试卷.html", "paper_pdf": "红桥区/语文/2024-2025学年天津红桥区·九上期末·语文·试卷.pdf", "ans_html": "红桥区/语文/2024-2025学年天津红桥区·九上期末·语文·答案.html", "ans_pdf": "红桥区/语文/2024-2025学年天津红桥区·九上期末·语文·答案.pdf", "scan_pdf": "红桥区/语文/2024-2025学年天津红桥区·九上期末·语文·扫描版.pdf", "qbank_html": "红桥区/语文/红桥区·九上期末语文提分题库.html", "q_count": 24}, {"district": "红桥区", "subject": "历史", "year": "2024-2025", "paper_html": "红桥区/历史/2024-2025学年天津红桥区·九上期末·历史·试卷.html", "paper_pdf": "红桥区/历史/2024-2025学年天津红桥区·九上期末·历史·试卷.pdf", "ans_html": "红桥区/历史/2024-2025学年天津红桥区·九上期末·历史·答案.html", "ans_pdf": "红桥区/历史/2024-2025学年天津红桥区·九上期末·历史·答案.pdf", "scan_pdf": "红桥区/历史/2024-2025学年天津红桥区·九上期末·历史·扫描版.pdf", "qbank_html": "红桥区/历史/红桥区·九上期末历史提分题库.html", "q_count": 27}, {"district": "红桥区", "subject": "道法", "year": "2024-2025", "paper_html": "红桥区/道法/2024-2025学年天津红桥区·九上期末·道法·试卷.html", "paper_pdf": "红桥区/道法/2024-2025学年天津红桥区·九上期末·道法·试卷.pdf", "ans_html": "红桥区/道法/2024-2025学年天津红桥区·九上期末·道法·答案.html", "ans_pdf": "红桥区/道法/2024-2025学年天津红桥区·九上期末·道法·答案.pdf", "scan_pdf": "红桥区/道法/2024-2025学年天津红桥区·九上期末·道法·扫描版.pdf", "qbank_html": "红桥区/道法/红桥区·九上期末道法提分题库.html", "q_count": 29}, {"district": "部分区", "subject": "数学", "year": "2023-2024", "paper_html": "部分区/2023-2024学年天津部分区·九上期末·数学·试卷.html", "paper_pdf": "部分区/2023-2024学年天津部分区·九上期末·数学·试卷.pdf", "ans_html": "部分区/2023-2024学年天津部分区·九上期末·数学·答案.html", "ans_pdf": "部分区/2023-2024学年天津部分区·九上期末·数学·答案.pdf", "scan_pdf": "部分区/2023-2024学年天津部分区·九上期末·数学·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末数学提分题库.html", "q_count": 25}, {"district": "部分区", "subject": "英语", "year": "2023-2024", "paper_html": "部分区/2023-2024学年天津部分区·九上期末·英语·试卷.html", "paper_pdf": "部分区/2023-2024学年天津部分区·九上期末·英语·试卷.pdf", "ans_html": "部分区/2023-2024学年天津部分区·九上期末·英语·答案.html", "ans_pdf": "部分区/2023-2024学年天津部分区·九上期末·英语·答案.pdf", "scan_pdf": "部分区/2023-2024学年天津部分区·九上期末·英语·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末英语提分题库.html", "q_count": 80}, {"district": "部分区", "subject": "物理", "year": "2023-2024", "paper_html": "部分区/2023-2024学年天津部分区·九上期末·物理·试卷.html", "paper_pdf": "部分区/2023-2024学年天津部分区·九上期末·物理·试卷.pdf", "ans_html": "部分区/2023-2024学年天津部分区·九上期末·物理·答案.html", "ans_pdf": "部分区/2023-2024学年天津部分区·九上期末·物理·答案.pdf", "scan_pdf": "部分区/2023-2024学年天津部分区·九上期末·物理·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末物理提分题库.html", "q_count": 25}, {"district": "部分区", "subject": "化学", "year": "2023-2024", "paper_html": "部分区/2023-2024学年天津部分区·九上期末·化学·试卷.html", "paper_pdf": "部分区/2023-2024学年天津部分区·九上期末·化学·试卷.pdf", "ans_html": "部分区/2023-2024学年天津部分区·九上期末·化学·答案.html", "ans_pdf": "部分区/2023-2024学年天津部分区·九上期末·化学·答案.pdf", "scan_pdf": "部分区/2023-2024学年天津部分区·九上期末·化学·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末化学提分题库.html", "q_count": 26}, {"district": "和平区", "subject": "数学", "year": "2023-2024", "paper_html": "和平区/数学/2023-2024学年天津和平区·九上期末·数学·试卷.html", "paper_pdf": "和平区/数学/2023-2024学年天津和平区·九上期末·数学·试卷.pdf", "ans_html": "和平区/数学/2023-2024学年天津和平区·九上期末·数学·答案.html", "ans_pdf": "和平区/数学/2023-2024学年天津和平区·九上期末·数学·答案.pdf", "scan_pdf": "和平区/数学/2023-2024学年天津和平区·九上期末·数学·扫描版.pdf", "qbank_html": "和平区/数学/和平区·九上期末数学提分题库.html", "q_count": 25}, {"district": "和平区", "subject": "英语", "year": "2023-2024", "paper_html": "和平区/英语/2023-2024学年天津和平区·九上期末·英语·试卷.html", "paper_pdf": "和平区/英语/2023-2024学年天津和平区·九上期末·英语·试卷.pdf", "ans_html": "和平区/英语/2023-2024学年天津和平区·九上期末·英语·答案.html", "ans_pdf": "和平区/英语/2023-2024学年天津和平区·九上期末·英语·答案.pdf", "scan_pdf": "和平区/英语/2023-2024学年天津和平区·九上期末·英语·扫描版.pdf", "qbank_html": "和平区/英语/和平区·九上期末英语提分题库.html", "q_count": 66}, {"district": "和平区", "subject": "物理", "year": "2023-2024", "paper_html": "和平区/物理/2023-2024学年天津和平区·九上期末·物理·试卷.html", "paper_pdf": "和平区/物理/2023-2024学年天津和平区·九上期末·物理·试卷.pdf", "ans_html": "和平区/物理/2023-2024学年天津和平区·九上期末·物理·答案.html", "ans_pdf": "和平区/物理/2023-2024学年天津和平区·九上期末·物理·答案.pdf", "scan_pdf": "和平区/物理/2023-2024学年天津和平区·九上期末·物理·扫描版.pdf", "qbank_html": "和平区/物理/和平区·九上期末物理提分题库.html", "q_count": 25}, {"district": "和平区", "subject": "语文", "year": "2023-2024", "paper_html": "和平区/语文/2023-2024学年天津和平区·九上期末·语文·试卷.html", "paper_pdf": "和平区/语文/2023-2024学年天津和平区·九上期末·语文·试卷.pdf", "ans_html": "和平区/语文/2023-2024学年天津和平区·九上期末·语文·答案.html", "ans_pdf": "和平区/语文/2023-2024学年天津和平区·九上期末·语文·答案.pdf", "scan_pdf": "和平区/语文/2023-2024学年天津和平区·九上期末·语文·扫描版.pdf", "qbank_html": "和平区/语文/和平区·九上期末语文提分题库.html", "q_count": 24}, {"district": "和平区", "subject": "历史", "year": "2023-2024", "paper_html": "和平区/历史/2023-2024学年天津和平区·九上期末·历史·试卷.html", "paper_pdf": "和平区/历史/2023-2024学年天津和平区·九上期末·历史·试卷.pdf", "ans_html": "和平区/历史/2023-2024学年天津和平区·九上期末·历史·答案.html", "ans_pdf": "和平区/历史/2023-2024学年天津和平区·九上期末·历史·答案.pdf", "scan_pdf": "和平区/历史/2023-2024学年天津和平区·九上期末·历史·扫描版.pdf", "qbank_html": "和平区/历史/和平区·九上期末历史提分题库.html", "q_count": 28}, {"district": "和平区", "subject": "道法", "year": "2023-2024", "paper_html": "和平区/道法/2023-2024学年天津和平区·九上期末·道法·试卷.html", "paper_pdf": "和平区/道法/2023-2024学年天津和平区·九上期末·道法·试卷.pdf", "ans_html": "和平区/道法/2023-2024学年天津和平区·九上期末·道法·答案.html", "ans_pdf": "和平区/道法/2023-2024学年天津和平区·九上期末·道法·答案.pdf", "scan_pdf": "和平区/道法/2023-2024学年天津和平区·九上期末·道法·扫描版.pdf", "qbank_html": "和平区/道法/和平区·九上期末道法提分题库.html", "q_count": 29}, {"district": "南开区", "subject": "数学", "year": "2023-2024", "paper_html": "南开区/数学/2023-2024学年天津南开区·九上期末·数学·试卷.html", "paper_pdf": "南开区/数学/2023-2024学年天津南开区·九上期末·数学·试卷.pdf", "ans_html": "南开区/数学/2023-2024学年天津南开区·九上期末·数学·答案.html", "ans_pdf": "南开区/数学/2023-2024学年天津南开区·九上期末·数学·答案.pdf", "scan_pdf": "南开区/数学/2023-2024学年天津南开区·九上期末·数学·扫描版.pdf", "qbank_html": "南开区/数学/南开区·九上期末数学提分题库.html", "q_count": 25}, {"district": "南开区", "subject": "英语", "year": "2023-2024", "paper_html": "南开区/英语/2023-2024学年天津南开区·九上期末·英语·试卷.html", "paper_pdf": "南开区/英语/2023-2024学年天津南开区·九上期末·英语·试卷.pdf", "ans_html": "南开区/英语/2023-2024学年天津南开区·九上期末·英语·答案.html", "ans_pdf": "南开区/英语/2023-2024学年天津南开区·九上期末·英语·答案.pdf", "scan_pdf": "南开区/英语/2023-2024学年天津南开区·九上期末·英语·扫描版.pdf", "qbank_html": "南开区/英语/南开区·九上期末英语提分题库.html", "q_count": 66}, {"district": "南开区", "subject": "物理", "year": "2023-2024", "paper_html": "南开区/物理/2023-2024学年天津南开区·九上期末·物理·试卷.html", "paper_pdf": "南开区/物理/2023-2024学年天津南开区·九上期末·物理·试卷.pdf", "ans_html": "南开区/物理/2023-2024学年天津南开区·九上期末·物理·答案.html", "ans_pdf": "南开区/物理/2023-2024学年天津南开区·九上期末·物理·答案.pdf", "scan_pdf": "南开区/物理/2023-2024学年天津南开区·九上期末·物理·扫描版.pdf", "qbank_html": "南开区/物理/南开区·九上期末物理提分题库.html", "q_count": 25}, {"district": "南开区", "subject": "化学", "year": "2023-2024", "paper_html": "南开区/化学/2023-2024学年天津南开区·九上期末·化学·试卷.html", "paper_pdf": "南开区/化学/2023-2024学年天津南开区·九上期末·化学·试卷.pdf", "ans_html": "南开区/化学/2023-2024学年天津南开区·九上期末·化学·答案.html", "ans_pdf": "南开区/化学/2023-2024学年天津南开区·九上期末·化学·答案.pdf", "scan_pdf": "南开区/化学/2023-2024学年天津南开区·九上期末·化学·扫描版.pdf", "qbank_html": "南开区/化学/南开区·九上期末化学提分题库.html", "q_count": 26}, {"district": "南开区", "subject": "语文", "year": "2023-2024", "paper_html": "南开区/语文/2023-2024学年天津南开区·九上期末·语文·试卷.html", "paper_pdf": "南开区/语文/2023-2024学年天津南开区·九上期末·语文·试卷.pdf", "ans_html": "南开区/语文/2023-2024学年天津南开区·九上期末·语文·答案.html", "ans_pdf": "南开区/语文/2023-2024学年天津南开区·九上期末·语文·答案.pdf", "scan_pdf": "南开区/语文/2023-2024学年天津南开区·九上期末·语文·扫描版.pdf", "qbank_html": "南开区/语文/南开区·九上期末语文提分题库.html", "q_count": 24}, {"district": "南开区", "subject": "历史", "year": "2023-2024", "paper_html": "南开区/历史/2023-2024学年天津南开区·九上期末·历史·试卷.html", "paper_pdf": "南开区/历史/2023-2024学年天津南开区·九上期末·历史·试卷.pdf", "ans_html": "南开区/历史/2023-2024学年天津南开区·九上期末·历史·答案.html", "ans_pdf": "南开区/历史/2023-2024学年天津南开区·九上期末·历史·答案.pdf", "scan_pdf": "南开区/历史/2023-2024学年天津南开区·九上期末·历史·扫描版.pdf", "qbank_html": "南开区/历史/南开区·九上期末历史提分题库.html", "q_count": 28}, {"district": "南开区", "subject": "道法", "year": "2023-2024", "paper_html": "南开区/道法/2023-2024学年天津南开区·九上期末·道法·试卷.html", "paper_pdf": "南开区/道法/2023-2024学年天津南开区·九上期末·道法·试卷.pdf", "ans_html": "南开区/道法/2023-2024学年天津南开区·九上期末·道法·答案.html", "ans_pdf": "南开区/道法/2023-2024学年天津南开区·九上期末·道法·答案.pdf", "scan_pdf": "南开区/道法/2023-2024学年天津南开区·九上期末·道法·扫描版.pdf", "qbank_html": "南开区/道法/南开区·九上期末道法提分题库.html", "q_count": 29}, {"district": "河东区", "subject": "数学", "year": "2023-2024", "paper_html": "河东区/数学/2023-2024学年天津河东区·九上期末·数学·试卷.html", "paper_pdf": "河东区/数学/2023-2024学年天津河东区·九上期末·数学·试卷.pdf", "ans_html": "河东区/数学/2023-2024学年天津河东区·九上期末·数学·答案.html", "ans_pdf": "河东区/数学/2023-2024学年天津河东区·九上期末·数学·答案.pdf", "scan_pdf": "河东区/数学/2023-2024学年天津河东区·九上期末·数学·扫描版.pdf", "qbank_html": "河东区/数学/河东区·九上期末数学提分题库.html", "q_count": 25}, {"district": "河东区", "subject": "英语", "year": "2023-2024", "paper_html": "河东区/英语/2023-2024学年天津河东区·九上期末·英语·试卷.html", "paper_pdf": "河东区/英语/2023-2024学年天津河东区·九上期末·英语·试卷.pdf", "ans_html": "河东区/英语/2023-2024学年天津河东区·九上期末·英语·答案.html", "ans_pdf": "河东区/英语/2023-2024学年天津河东区·九上期末·英语·答案.pdf", "scan_pdf": "河东区/英语/2023-2024学年天津河东区·九上期末·英语·扫描版.pdf", "qbank_html": "河东区/英语/河东区·九上期末英语提分题库.html", "q_count": 66}, {"district": "河东区", "subject": "物理", "year": "2023-2024", "paper_html": "河东区/物理/2023-2024学年天津河东区·九上期末·物理·试卷.html", "paper_pdf": "河东区/物理/2023-2024学年天津河东区·九上期末·物理·试卷.pdf", "ans_html": "河东区/物理/2023-2024学年天津河东区·九上期末·物理·答案.html", "ans_pdf": "河东区/物理/2023-2024学年天津河东区·九上期末·物理·答案.pdf", "scan_pdf": "河东区/物理/2023-2024学年天津河东区·九上期末·物理·扫描版.pdf", "qbank_html": "河东区/物理/河东区·九上期末物理提分题库.html", "q_count": 25}, {"district": "河东区", "subject": "化学", "year": "2023-2024", "paper_html": "河东区/化学/2023-2024学年天津河东区·九上期末·化学·试卷.html", "paper_pdf": "河东区/化学/2023-2024学年天津河东区·九上期末·化学·试卷.pdf", "ans_html": "河东区/化学/2023-2024学年天津河东区·九上期末·化学·答案.html", "ans_pdf": "河东区/化学/2023-2024学年天津河东区·九上期末·化学·答案.pdf", "scan_pdf": "河东区/化学/2023-2024学年天津河东区·九上期末·化学·扫描版.pdf", "qbank_html": "河东区/化学/河东区·九上期末化学提分题库.html", "q_count": 26}, {"district": "河东区", "subject": "语文", "year": "2023-2024", "paper_html": "河东区/语文/2023-2024学年天津河东区·九上期末·语文·试卷.html", "paper_pdf": "河东区/语文/2023-2024学年天津河东区·九上期末·语文·试卷.pdf", "ans_html": "河东区/语文/2023-2024学年天津河东区·九上期末·语文·答案.html", "ans_pdf": "河东区/语文/2023-2024学年天津河东区·九上期末·语文·答案.pdf", "scan_pdf": "河东区/语文/2023-2024学年天津河东区·九上期末·语文·扫描版.pdf", "qbank_html": "河东区/语文/河东区·九上期末语文提分题库.html", "q_count": 24}, {"district": "河东区", "subject": "历史", "year": "2023-2024", "paper_html": "河东区/历史/2023-2024学年天津河东区·九上期末·历史·试卷.html", "paper_pdf": "河东区/历史/2023-2024学年天津河东区·九上期末·历史·试卷.pdf", "ans_html": "河东区/历史/2023-2024学年天津河东区·九上期末·历史·答案.html", "ans_pdf": "河东区/历史/2023-2024学年天津河东区·九上期末·历史·答案.pdf", "scan_pdf": "河东区/历史/2023-2024学年天津河东区·九上期末·历史·扫描版.pdf", "qbank_html": "河东区/历史/河东区·九上期末历史提分题库.html", "q_count": 28}, {"district": "河东区", "subject": "道法", "year": "2023-2024", "paper_html": "河东区/道法/2023-2024学年天津河东区·九上期末·道法·试卷.html", "paper_pdf": "河东区/道法/2023-2024学年天津河东区·九上期末·道法·试卷.pdf", "ans_html": "河东区/道法/2023-2024学年天津河东区·九上期末·道法·答案.html", "ans_pdf": "河东区/道法/2023-2024学年天津河东区·九上期末·道法·答案.pdf", "scan_pdf": "河东区/道法/2023-2024学年天津河东区·九上期末·道法·扫描版.pdf", "qbank_html": "河东区/道法/河东区·九上期末道法提分题库.html", "q_count": 31}, {"district": "河北区", "subject": "数学", "year": "2023-2024", "paper_html": "河北区/数学/2023-2024学年天津河北区·九上期末·数学·试卷.html", "paper_pdf": "河北区/数学/2023-2024学年天津河北区·九上期末·数学·试卷.pdf", "ans_html": "河北区/数学/2023-2024学年天津河北区·九上期末·数学·答案.html", "ans_pdf": "河北区/数学/2023-2024学年天津河北区·九上期末·数学·答案.pdf", "scan_pdf": "河北区/数学/2023-2024学年天津河北区·九上期末·数学·扫描版.pdf", "qbank_html": "河北区/数学/河北区·九上期末数学提分题库.html", "q_count": 25}, {"district": "河北区", "subject": "英语", "year": "2023-2024", "paper_html": "河北区/英语/2023-2024学年天津河北区·九上期末·英语·试卷.html", "paper_pdf": "河北区/英语/2023-2024学年天津河北区·九上期末·英语·试卷.pdf", "ans_html": "河北区/英语/2023-2024学年天津河北区·九上期末·英语·答案.html", "ans_pdf": "河北区/英语/2023-2024学年天津河北区·九上期末·英语·答案.pdf", "scan_pdf": "河北区/英语/2023-2024学年天津河北区·九上期末·英语·扫描版.pdf", "qbank_html": "河北区/英语/河北区·九上期末英语提分题库.html", "q_count": 65}, {"district": "河北区", "subject": "物理", "year": "2023-2024", "paper_html": "河北区/物理/2023-2024学年天津河北区·九上期末·物理·试卷.html", "paper_pdf": "河北区/物理/2023-2024学年天津河北区·九上期末·物理·试卷.pdf", "ans_html": "河北区/物理/2023-2024学年天津河北区·九上期末·物理·答案.html", "ans_pdf": "河北区/物理/2023-2024学年天津河北区·九上期末·物理·答案.pdf", "scan_pdf": "河北区/物理/2023-2024学年天津河北区·九上期末·物理·扫描版.pdf", "qbank_html": "河北区/物理/河北区·九上期末物理提分题库.html", "q_count": 25}, {"district": "河北区", "subject": "化学", "year": "2023-2024", "paper_html": "河北区/化学/2023-2024学年天津河北区·九上期末·化学·试卷.html", "paper_pdf": "河北区/化学/2023-2024学年天津河北区·九上期末·化学·试卷.pdf", "ans_html": "河北区/化学/2023-2024学年天津河北区·九上期末·化学·答案.html", "ans_pdf": "河北区/化学/2023-2024学年天津河北区·九上期末·化学·答案.pdf", "scan_pdf": "河北区/化学/2023-2024学年天津河北区·九上期末·化学·扫描版.pdf", "qbank_html": "河北区/化学/河北区·九上期末化学提分题库.html", "q_count": 26}, {"district": "河北区", "subject": "语文", "year": "2023-2024", "paper_html": "河北区/语文/2023-2024学年天津河北区·九上期末·语文·试卷.html", "paper_pdf": "河北区/语文/2023-2024学年天津河北区·九上期末·语文·试卷.pdf", "ans_html": "河北区/语文/2023-2024学年天津河北区·九上期末·语文·答案.html", "ans_pdf": "河北区/语文/2023-2024学年天津河北区·九上期末·语文·答案.pdf", "scan_pdf": "河北区/语文/2023-2024学年天津河北区·九上期末·语文·扫描版.pdf", "qbank_html": "河北区/语文/河北区·九上期末语文提分题库.html", "q_count": 24}, {"district": "河北区", "subject": "历史", "year": "2023-2024", "paper_html": "河北区/历史/2023-2024学年天津河北区·九上期末·历史·试卷.html", "paper_pdf": "河北区/历史/2023-2024学年天津河北区·九上期末·历史·试卷.pdf", "ans_html": "河北区/历史/2023-2024学年天津河北区·九上期末·历史·答案.html", "ans_pdf": "河北区/历史/2023-2024学年天津河北区·九上期末·历史·答案.pdf", "scan_pdf": "河北区/历史/2023-2024学年天津河北区·九上期末·历史·扫描版.pdf", "qbank_html": "河北区/历史/河北区·九上期末历史提分题库.html", "q_count": 28}, {"district": "河北区", "subject": "道法", "year": "2023-2024", "paper_html": "河北区/道法/2023-2024学年天津河北区·九上期末·道法·试卷.html", "paper_pdf": "河北区/道法/2023-2024学年天津河北区·九上期末·道法·试卷.pdf", "ans_html": "河北区/道法/2023-2024学年天津河北区·九上期末·道法·答案.html", "ans_pdf": "河北区/道法/2023-2024学年天津河北区·九上期末·道法·答案.pdf", "scan_pdf": "河北区/道法/2023-2024学年天津河北区·九上期末·道法·扫描版.pdf", "qbank_html": "河北区/道法/河北区·九上期末道法提分题库.html", "q_count": 29}, {"district": "红桥区", "subject": "数学", "year": "2023-2024", "paper_html": "红桥区/数学/2023-2024学年天津红桥区·九上期末·数学·试卷.html", "paper_pdf": "红桥区/数学/2023-2024学年天津红桥区·九上期末·数学·试卷.pdf", "ans_html": "红桥区/数学/2023-2024学年天津红桥区·九上期末·数学·答案.html", "ans_pdf": "红桥区/数学/2023-2024学年天津红桥区·九上期末·数学·答案.pdf", "scan_pdf": "红桥区/数学/2023-2024学年天津红桥区·九上期末·数学·扫描版.pdf", "qbank_html": "红桥区/数学/红桥区·九上期末数学提分题库.html", "q_count": 25}, {"district": "红桥区", "subject": "英语", "year": "2023-2024", "paper_html": "红桥区/英语/2023-2024学年天津红桥区·九上期末·英语·试卷.html", "paper_pdf": "红桥区/英语/2023-2024学年天津红桥区·九上期末·英语·试卷.pdf", "ans_html": "红桥区/英语/2023-2024学年天津红桥区·九上期末·英语·答案.html", "ans_pdf": "红桥区/英语/2023-2024学年天津红桥区·九上期末·英语·答案.pdf", "scan_pdf": "红桥区/英语/2023-2024学年天津红桥区·九上期末·英语·扫描版.pdf", "qbank_html": "红桥区/英语/红桥区·九上期末英语提分题库.html", "q_count": 66}, {"district": "红桥区", "subject": "物理", "year": "2023-2024", "paper_html": "红桥区/物理/2023-2024学年天津红桥区·九上期末·物理·试卷.html", "paper_pdf": "红桥区/物理/2023-2024学年天津红桥区·九上期末·物理·试卷.pdf", "ans_html": "红桥区/物理/2023-2024学年天津红桥区·九上期末·物理·答案.html", "ans_pdf": "红桥区/物理/2023-2024学年天津红桥区·九上期末·物理·答案.pdf", "scan_pdf": "红桥区/物理/2023-2024学年天津红桥区·九上期末·物理·扫描版.pdf", "qbank_html": "红桥区/物理/红桥区·九上期末物理提分题库.html", "q_count": 25}, {"district": "红桥区", "subject": "化学", "year": "2023-2024", "paper_html": "红桥区/化学/2023-2024学年天津红桥区·九上期末·化学·试卷.html", "paper_pdf": "红桥区/化学/2023-2024学年天津红桥区·九上期末·化学·试卷.pdf", "ans_html": "红桥区/化学/2023-2024学年天津红桥区·九上期末·化学·答案.html", "ans_pdf": "红桥区/化学/2023-2024学年天津红桥区·九上期末·化学·答案.pdf", "scan_pdf": "红桥区/化学/2023-2024学年天津红桥区·九上期末·化学·扫描版.pdf", "qbank_html": "红桥区/化学/红桥区·九上期末化学提分题库.html", "q_count": 26}, {"district": "红桥区", "subject": "语文", "year": "2023-2024", "paper_html": "红桥区/语文/2023-2024学年天津红桥区·九上期末·语文·试卷.html", "paper_pdf": "红桥区/语文/2023-2024学年天津红桥区·九上期末·语文·试卷.pdf", "ans_html": "红桥区/语文/2023-2024学年天津红桥区·九上期末·语文·答案.html", "ans_pdf": "红桥区/语文/2023-2024学年天津红桥区·九上期末·语文·答案.pdf", "scan_pdf": "红桥区/语文/2023-2024学年天津红桥区·九上期末·语文·扫描版.pdf", "qbank_html": "红桥区/语文/红桥区·九上期末语文提分题库.html", "q_count": 24}, {"district": "红桥区", "subject": "历史", "year": "2023-2024", "paper_html": "红桥区/历史/2023-2024学年天津红桥区·九上期末·历史·试卷.html", "paper_pdf": "红桥区/历史/2023-2024学年天津红桥区·九上期末·历史·试卷.pdf", "ans_html": "红桥区/历史/2023-2024学年天津红桥区·九上期末·历史·答案.html", "ans_pdf": "红桥区/历史/2023-2024学年天津红桥区·九上期末·历史·答案.pdf", "scan_pdf": "红桥区/历史/2023-2024学年天津红桥区·九上期末·历史·扫描版.pdf", "qbank_html": "红桥区/历史/红桥区·九上期末历史提分题库.html", "q_count": 28}, {"district": "红桥区", "subject": "道法", "year": "2023-2024", "paper_html": "红桥区/道法/2023-2024学年天津红桥区·九上期末·道法·试卷.html", "paper_pdf": "红桥区/道法/2023-2024学年天津红桥区·九上期末·道法·试卷.pdf", "ans_html": "红桥区/道法/2023-2024学年天津红桥区·九上期末·道法·答案.html", "ans_pdf": "红桥区/道法/2023-2024学年天津红桥区·九上期末·道法·答案.pdf", "scan_pdf": "红桥区/道法/2023-2024学年天津红桥区·九上期末·道法·扫描版.pdf", "qbank_html": "红桥区/道法/红桥区·九上期末道法提分题库.html", "q_count": 29}, {"district": "部分区", "subject": "数学", "year": "2022-2023", "paper_html": "部分区/2022-2023学年天津部分区·九上期末·数学·试卷.html", "paper_pdf": "部分区/2022-2023学年天津部分区·九上期末·数学·试卷.pdf", "ans_html": "部分区/2022-2023学年天津部分区·九上期末·数学·答案.html", "ans_pdf": "部分区/2022-2023学年天津部分区·九上期末·数学·答案.pdf", "scan_pdf": "部分区/2022-2023学年天津部分区·九上期末·数学·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末数学提分题库.html", "q_count": 25}, {"district": "部分区", "subject": "化学", "year": "2022-2023", "paper_html": "部分区/2022-2023学年天津部分区·九上期末·化学·试卷.html", "paper_pdf": "部分区/2022-2023学年天津部分区·九上期末·化学·试卷.pdf", "ans_html": "部分区/2022-2023学年天津部分区·九上期末·化学·答案.html", "ans_pdf": "部分区/2022-2023学年天津部分区·九上期末·化学·答案.pdf", "scan_pdf": "部分区/2022-2023学年天津部分区·九上期末·化学·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末化学提分题库.html", "q_count": 26}, {"district": "部分区", "subject": "数学", "year": "2021-2022", "paper_html": "部分区/2021-2022学年天津部分区·九上期末·数学·试卷.html", "paper_pdf": "部分区/2021-2022学年天津部分区·九上期末·数学·试卷.pdf", "ans_html": "部分区/2021-2022学年天津部分区·九上期末·数学·答案.html", "ans_pdf": "部分区/2021-2022学年天津部分区·九上期末·数学·答案.pdf", "scan_pdf": "部分区/2021-2022学年天津部分区·九上期末·数学·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末数学提分题库.html", "q_count": 25}, {"district": "部分区", "subject": "数学", "year": "2020-2021", "paper_html": "部分区/2020-2021学年天津部分区·九上期末·数学·试卷.html", "paper_pdf": "部分区/2020-2021学年天津部分区·九上期末·数学·试卷.pdf", "ans_html": "部分区/2020-2021学年天津部分区·九上期末·数学·答案.html", "ans_pdf": "部分区/2020-2021学年天津部分区·九上期末·数学·答案.pdf", "scan_pdf": "部分区/2020-2021学年天津部分区·九上期末·数学·扫描版.pdf", "qbank_html": "部分区/部分区·九上期末数学提分题库.html", "q_count": 25}];
+const DISTRICTS = ["部分区", "和平区", "南开区", "河东区", "河北区", "红桥区"];
+const SUBJECTS = ["数学", "英语", "物理", "化学", "语文", "历史", "道法"];
+const DIST_COLORS = {"部分区": ["#1d4ed8", "#eff6ff"], "和平区": ["#0f766e", "#f0fdfa"], "南开区": ["#7c3aed", "#f5f3ff"], "河东区": ["#b45309", "#fffbeb"], "河北区": ["#be123c", "#fff1f2"], "红桥区": ["#0369a1", "#f0f9ff"]};
+const SUBJ_META = {"数学": {"icon": "📐", "ac": "#1d4ed8", "as": "#eff6ff", "ab": "#bfdbfe"}, "英语": {"icon": "🔤", "ac": "#0369a1", "as": "#f0f9ff", "ab": "#bae6fd"}, "物理": {"icon": "⚡", "ac": "#1e40af", "as": "#eef4ff", "ab": "#bfdbfe"}, "化学": {"icon": "🧪", "ac": "#0f766e", "as": "#f0fdfa", "ab": "#99f6e4"}, "语文": {"icon": "📖", "ac": "#991b1b", "as": "#fef2f2", "ab": "#fecaca"}, "历史": {"icon": "🏛️", "ac": "#92400e", "as": "#fffbeb", "ab": "#fde68a"}, "道法": {"icon": "⚖️", "ac": "#6d28d9", "as": "#f5f3ff", "ab": "#ddd6fe"}};
+const PREFIX_ROOT = "";
+
+let selD = new Set();
+let selS = "";
+
+function enc(p) {
+  if (!p) return "";
+  return PREFIX_ROOT + p.split("/").map(seg => encodeURIComponent(seg)).join("/");
+}
+function switchTab(t) {
+  document.getElementById("secSubj").style.display = t === "subj" ? "" : "none";
+  document.getElementById("secPapers").style.display = t === "papers" ? "" : "none";
+  document.getElementById("secDist").style.display = t === "dist" ? "" : "none";
+  document.getElementById("tSubj").classList.toggle("active", t === "subj");
+  document.getElementById("tPapers").classList.toggle("active", t === "papers");
+  document.getElementById("tDist").classList.toggle("active", t === "dist");
+}
+function initPaperExplorer() {
+  const dc = document.getElementById("pDistChips");
+  dc.innerHTML = `<button class="chip active" data-d="__ALL__" onclick="toggleD('__ALL__')">全部六区</button>` +
+    DISTRICTS.map(d => `<button class="chip" data-d="${d}" onclick="toggleD('${d}')">${d}</button>`).join("");
+
+  const sc = document.getElementById("pSubjChips");
+  sc.innerHTML = `<button class="chip active" data-s="" onclick="pickS('')">全部七科</button>` +
+    SUBJECTS.map(s => `<button class="chip" data-s="${s}" onclick="pickS('${s}')">${SUBJ_META[s].icon} ${s}</button>`).join("");
+
+  const yrs = [...new Set(PAPERS.map(p => p.year))].sort().reverse();
+  const py = document.getElementById("pYear");
+  yrs.forEach(y => { const o = document.createElement("option"); o.value = y; o.textContent = y + "学年"; py.appendChild(o); });
+  py.addEventListener("change", renderPapers);
+  document.getElementById("pKw").addEventListener("input", renderPapers);
+  renderPapers();
+}
+function toggleD(d) {
+  if (d === "__ALL__") selD.clear();
+  else if (selD.has(d)) selD.delete(d);
+  else selD.add(d);
+  document.querySelectorAll("#pDistChips .chip").forEach(b => {
+    const v = b.getAttribute("data-d");
+    b.classList.toggle("active", v === "__ALL__" ? selD.size === 0 : selD.has(v));
+  });
+  renderPapers();
+}
+function pickS(s) {
+  selS = s;
+  document.querySelectorAll("#pSubjChips .chip").forEach(b => {
+    b.classList.toggle("active", b.getAttribute("data-s") === s);
+  });
+  renderPapers();
+}
+function filterDistrictSubject(d, s) {
+  selD = new Set([d]);
+  selS = s;
+  document.querySelectorAll("#pDistChips .chip").forEach(b => {
+    const v = b.getAttribute("data-d");
+    b.classList.toggle("active", v !== "__ALL__" && selD.has(v));
+  });
+  document.querySelectorAll("#pSubjChips .chip").forEach(b => {
+    b.classList.toggle("active", b.getAttribute("data-s") === s);
+  });
+  switchTab("papers");
+  renderPapers();
+}
+function resetPaperFilters() {
+  selD.clear(); selS = "";
+  document.getElementById("pYear").value = "";
+  document.getElementById("pKw").value = "";
+  toggleD("__ALL__");
+  pickS("");
+}
+function renderPapers() {
+  const yr = document.getElementById("pYear").value;
+  const kw = document.getElementById("pKw").value.trim().toLowerCase();
+  const list = PAPERS.filter(p => {
+    if (selD.size > 0 && !selD.has(p.district)) return false;
+    if (selS && p.subject !== selS) return false;
+    if (yr && p.year !== yr) return false;
+    if (kw) {
+      const h = (p.district + " " + p.subject + " " + p.year).toLowerCase();
+      for (const tok of kw.split(/\s+/)) { if (tok && !h.includes(tok)) return false; }
+    }
+    return true;
+  });
+  document.getElementById("pCount").textContent = `共 ${list.length} 套试卷`;
+  document.getElementById("pGrid").innerHTML = list.map(p => {
+    const [fg, bg] = DIST_COLORS[p.district] || ["#1d4ed8", "#eff6ff"];
+    const sm = SUBJ_META[p.subject] || {icon: "📄", ac: "#1d4ed8", as: "#eff6ff"};
+    const links = [];
+    if (p.paper_html) links.push(`<a class="plink primary" href="${enc(p.paper_html)}" target="_blank">📄 交互试卷</a>`);
+    if (p.paper_pdf) links.push(`<a class="plink" href="${enc(p.paper_pdf)}" target="_blank">🖨️ 打印PDF</a>`);
+    if (p.ans_html) links.push(`<a class="plink" href="${enc(p.ans_html)}" target="_blank">✅ 总结答案</a>`);
+    if (p.ans_pdf) links.push(`<a class="plink" href="${enc(p.ans_pdf)}" target="_blank">📑 答案PDF</a>`);
+    if (p.scan_pdf) links.push(`<a class="plink" href="${enc(p.scan_pdf)}" target="_blank">📷 扫描原卷</a>`);
+    if (p.qbank_html) links.push(`<a class="plink" href="${enc(p.qbank_html)}" target="_blank">📚 区级题库</a>`);
+    return `<div class="pcard">
+      <div class="pcard-top">
+        <span class="badge" style="color:${fg};background:${bg};">${p.district}</span>
+        <span class="badge" style="color:${sm.ac};background:${sm.as};">${sm.icon} ${p.subject}</span>
+        <span class="meta-pill">${p.year}学年</span>
+        <span class="meta-pill">${p.q_count} 题</span>
+      </div>
+      <div class="pcard-title">${p.year}学年天津${p.district}·九上期末·${p.subject}</div>
+      <div class="pcard-links">${links.join("")}</div>
+    </div>`;
+  }).join("");
+}
+initPaperExplorer();
+</script>
+</body>
+</html>
