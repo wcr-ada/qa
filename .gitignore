@@ -1,0 +1,14 @@
+# Exclude all rawdata folders
+**/rawdata/
+rawdata/
+
+# Exclude all PDF files except those under 资料/
+*.pdf
+*.PDF
+!资料/**/*.pdf
+!资料/**/*.PDF
+!资料/*.pdf
+!资料/*.PDF
+
+# macOS metadata
+.DS_Store

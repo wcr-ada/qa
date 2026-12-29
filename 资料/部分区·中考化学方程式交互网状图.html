@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天津中考化学 · 方程式交互网状图（物质转化关系网络）</title>
+<style>
+:root {
+  --bg: #0f172a; --panel: #111c33; --panel2: #172542; --line: #263656;
+  --ink: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --gold: #f59e0b;
+  --ok: #22c55e; --bad: #ef4444;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font-family: -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 13px; }
+.app { display: flex; flex-direction: column; height: 100vh; }
+
+/* Top toolbar */
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 9px 14px; background: #0b1222; border-bottom: 1px solid var(--line); z-index: 20;
+}
+.brand { font-weight: 800; font-size: 15px; color: #fff; margin-right: 6px; white-space: nowrap; }
+.brand span { color: var(--accent); }
+.pill-group { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.pbtn {
+  border: 1px solid #334155; background: #1e293b; color: #cbd5e1;
+  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.pbtn:hover { border-color: var(--accent); color: #fff; }
+.pbtn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+.pbtn.quiz-on { background: #b45309; border-color: #fbbf24; color: #fff; }
+.search-box {
+  background: #1e293b; border: 1px solid #334155; color: #fff;
+  padding: 4px 10px; border-radius: 7px; font-size: 12.5px; width: 175px; outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+select.ctrl {
+  background: #1e293b; border: 1px solid #334155; color: #e2e8f0;
+  padding: 4px 8px; border-radius: 7px; font-size: 12px; outline: none;
+}
+
+/* Path finder bar */
+.pathbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 6px 14px; background: #111c33; border-bottom: 1px solid var(--line); font-size: 12px;
+}
+.pathbar label { color: var(--muted); font-weight: 600; }
+.btn-gold { background: #d97706; border: 1px solid #fbbf24; color: #fff; padding: 4px 11px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 12px; }
+.btn-gold:hover { background: #b45309; }
+.btn-ghost { background: transparent; border: 1px solid #334155; color: #cbd5e1; padding: 4px 9px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+.btn-ghost:hover { border-color: var(--accent); color: #fff; }
+.legend { margin-left: auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 11.5px; color: #cbd5e1; }
+.leg-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+.leg-line { display: inline-block; width: 16px; height: 2.5px; margin-right: 4px; vertical-align: middle; border-radius: 2px; }
+
+/* Main split workspace */
+.main { display: flex; flex: 1; min-height: 0; position: relative; }
+.stage { flex: 1; position: relative; overflow: hidden; background: radial-gradient(circle at 35% 35%, #16233f 0%, #0b1222 100%); cursor: grab; }
+.stage:active { cursor: grabbing; }
+svg#graph { width: 100%; height: 100%; display: block; user-select: none; }
+
+/* Floating zoom controls */
+.zoom-ctrls {
+  position: absolute; left: 14px; bottom: 14px; display: flex; gap: 6px; z-index: 10;
+}
+.zbtn {
+  width: 32px; height: 32px; border-radius: 8px; border: 1px solid #334155;
+  background: rgba(15, 23, 42, 0.88); color: #e2e8f0; font-size: 15px; font-weight: 700;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.zbtn:hover { border-color: var(--accent); color: #fff; }
+.hint-chip {
+  position: absolute; left: 14px; top: 12px; background: rgba(15,23,42,0.82);
+  border: 1px solid #334155; color: #94a3b8; padding: 4px 10px; border-radius: 7px;
+  font-size: 11.5px; pointer-events: none;
+}
+
+/* Right inspector panel */
+.inspector {
+  width: 390px; max-width: 44vw; background: var(--panel); border-left: 1px solid var(--line);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.ins-head {
+  padding: 12px 15px; background: #0d1629; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.ins-head h2 { margin: 0; font-size: 15px; color: #fff; }
+.ins-body { flex: 1; overflow-y: auto; padding: 13px 15px 24px; }
+.ins-body::-webkit-scrollbar { width: 6px; }
+.ins-body::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.stat-card { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; text-align: center; }
+.stat-card .v { font-size: 18px; font-weight: 800; color: var(--accent); }
+.stat-card .l { font-size: 11px; color: var(--muted); }
+
+.node-banner {
+  background: linear-gradient(135deg, #172542 0%, #1e293b 100%);
+  border: 1px solid #334155; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px;
+}
+.nb-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.nb-formula { font-size: 24px; font-weight: 800; color: #fff; }
+.nb-name { font-size: 14px; font-weight: 700; color: var(--accent); }
+.nb-cat { font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 700; margin-left: auto; }
+.nb-meta { margin-top: 6px; font-size: 12.5px; color: #cbd5e1; line-height: 1.6; }
+
+.sec-h { font-size: 12.5px; font-weight: 700; color: #94a3b8; margin: 12px 0 7px; display: flex; justify-content: space-between; align-items: center; }
+.eq-card {
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; margin-bottom: 8px; cursor: pointer; transition: border-color .15s;
+}
+.eq-card:hover { border-color: var(--accent); }
+.eq-card.selected { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(245,158,11,0.35); }
+.eq-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
+.eq-dir { font-size: 12px; font-weight: 700; color: #e2e8f0; }
+.rtype-pill { font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
+.eq-formula {
+  font-family: "SF Mono", "Menlo", "Consolas", monospace; font-size: 13.5px; font-weight: 700;
+  color: #7dd3fc; background: #0b1222; padding: 6px 9px; border-radius: 6px; margin: 5px 0;
+  word-break: break-word; line-height: 1.5;
+}
+.eq-formula.masked { color: #fbbf24; cursor: pointer; text-align: center; border: 1px dashed #b45309; }
+.eq-info { font-size: 12px; color: #cbd5e1; line-height: 1.55; margin-top: 4px; }
+.eq-trap { font-size: 11.8px; color: #fed7aa; background: rgba(180, 83, 9, 0.22); border-left: 3px solid #f59e0b; padding: 4px 8px; border-radius: 4px; margin-top: 5px; }
+.eq-actions { display: flex; gap: 6px; margin-top: 7px; }
+.mbtn { border: 1px solid #334155; background: #0f172a; color: #cbd5e1; padding: 2px 8px; border-radius: 5px; font-size: 11px; cursor: pointer; font-weight: 600; }
+.mbtn.ok { background: rgba(34,197,94,0.2); border-color: #22c55e; color: #86efac; }
+.mbtn.bad { background: rgba(239,68,68,0.2); border-color: #ef4444; color: #fca5a5; }
+
+.clue-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.clue-chip {
+  border: 1px solid #334155; background: #1e293b; color: #e2e8f0;
+  padding: 4px 9px; border-radius: 6px; font-size: 11.5px; cursor: pointer;
+}
+.clue-chip:hover { border-color: var(--accent); color: #fff; }
+
+/* SVG styles */
+.edge-path { fill: none; stroke-width: 1.9; opacity: 0.62; transition: opacity .2s, stroke-width .2s; cursor: pointer; }
+.edge-hit { fill: none; stroke: transparent; stroke-width: 14; cursor: pointer; }
+.edge-path.dim { opacity: 0.08; }
+.edge-path.hl { opacity: 0.98; stroke-width: 3.1; }
+.edge-path.path-hl { stroke: #fbbf24 !important; opacity: 1 !important; stroke-width: 4 !important; stroke-dasharray: 8 4; animation: dashflow 0.9s linear infinite; }
+@keyframes dashflow { to { stroke-dashoffset: -24; } }
+
+.edge-lbl { font-size: 10px; fill: #94a3b8; pointer-events: none; text-anchor: middle; opacity: 0; transition: opacity .2s; }
+.edge-lbl.show { opacity: 1; fill: #f8fafc; font-weight: 700; }
+
+.node-g { cursor: pointer; transition: opacity .2s; }
+.node-g.dim { opacity: 0.14; }
+.node-circle { stroke-width: 2.2; transition: r .15s, stroke-width .15s; }
+.node-g:hover .node-circle { stroke-width: 3.5; filter: drop-shadow(0 0 8px rgba(56,189,248,0.7)); }
+.node-g.selected .node-circle { stroke: #fbbf24 !important; stroke-width: 4; filter: drop-shadow(0 0 12px rgba(251,191,36,0.85)); }
+.node-g.path-node .node-circle { stroke: #fbbf24 !important; stroke-width: 3.8; }
+.node-formula { font-size: 13px; font-weight: 800; fill: #ffffff; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.node-sub { font-size: 10px; fill: #cbd5e1; text-anchor: middle; pointer-events: none; }
+
+@media (max-width: 900px) {
+  .main { flex-direction: column; }
+  .inspector { width: 100%; max-width: 100%; height: 44vh; border-left: none; border-top: 1px solid var(--line); }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">⚗️ 中考化学<span>方程式网状图</span></div>
+    <div class="pill-group" id="netPills">
+      <button class="pbtn active" data-net="all" onclick="setNet('all',this)">🌐 全网 (37物质·68反应)</button>
+      <button class="pbtn" data-net="carbon" onclick="setNet('carbon',this)">⚫ 碳三角</button>
+      <button class="pbtn" data-net="ca" onclick="setNet('ca',this)">🪨 钙三角</button>
+      <button class="pbtn" data-net="o2" onclick="setNet('o2',this)">💧 氧水三角</button>
+      <button class="pbtn" data-net="metal" onclick="setNet('metal',this)">⚙️ 铁铜金属网</button>
+      <button class="pbtn" data-net="acid" onclick="setNet('acid',this)">🧪 酸碱盐核心网</button>
+      <button class="pbtn" data-net="salt" onclick="setNet('salt',this)">🧂 粗盐提纯链</button>
+    </div>
+    <select id="rtypeFilter" class="ctrl" onchange="applyFilters()">
+      <option value="all">全部反应类型</option>
+      <option value="comb">化合反应</option>
+      <option value="decomp">分解反应</option>
+      <option value="disp">置换反应</option>
+      <option value="double">复分解反应</option>
+      <option value="redox">还原/燃烧氧化</option>
+      <option value="other">非金属氧化物+碱</option>
+    </select>
+    <input id="searchBox" class="search-box" placeholder="搜化学式/颜色/俗名(如纯碱)..." oninput="applyFilters()">
+    <button id="quizBtn" class="pbtn" onclick="toggleQuiz()">🧠 默写自测：关</button>
+    <button id="layoutBtn" class="pbtn" onclick="toggleLayout()">⚡ 切换力导向布局</button>
+  </div>
+
+  <div class="pathbar">
+    <label>🔍 框图转化路径查找：</label>
+    <select id="pathStart" class="ctrl"></select>
+    <span style="color:#fbbf24;font-weight:800;">→</span>
+    <select id="pathEnd" class="ctrl"></select>
+    <button class="btn-gold" onclick="findPath()">查找最短转化链</button>
+    <button class="btn-ghost" onclick="clearSelection()">清除高亮</button>
+    <div class="legend">
+      <span><i class="leg-dot" style="background:#f97316;"></i>金属</span>
+      <span><i class="leg-dot" style="background:#38bdf8;"></i>非金属</span>
+      <span><i class="leg-dot" style="background:#a855f7;"></i>氧化物</span>
+      <span><i class="leg-dot" style="background:#ef4444;"></i>酸</span>
+      <span><i class="leg-dot" style="background:#22c55e;"></i>碱</span>
+      <span><i class="leg-dot" style="background:#eab308;"></i>盐</span>
+      <span><i class="leg-line" style="background:#38bdf8;"></i>化合</span>
+      <span><i class="leg-line" style="background:#f472b6;"></i>分解</span>
+      <span><i class="leg-line" style="background:#fb923c;"></i>置换</span>
+      <span><i class="leg-line" style="background:#4ade80;"></i>复分解</span>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="stage" id="stage">
+      <div class="hint-chip">滚轮缩放 · 拖拽画布平移 · 拖动任意节点排布 · 点击节点/箭头查看完整配平与易错点</div>
+      <svg id="graph" viewBox="0 0 1400 880">
+        <defs id="svgDefs"></defs>
+        <g id="viewport">
+          <g id="edgesLayer"></g>
+          <g id="edgeLabelsLayer"></g>
+          <g id="nodesLayer"></g>
+        </g>
+      </svg>
+      <div class="zoom-ctrls">
+        <button class="zbtn" onclick="zoomBy(1.18)" title="放大">+</button>
+        <button class="zbtn" onclick="zoomBy(0.85)" title="缩小">−</button>
+        <button class="zbtn" onclick="resetView()" title="重置视角" style="width:auto;padding:0 10px;font-size:12px;">重置视图</button>
+      </div>
+    </div>
+
+    <aside class="inspector">
+      <div class="ins-head">
+        <h2 id="insTitle">📊 网状图总览与高频题眼</h2>
+        <button class="btn-ghost" onclick="clearSelection()" style="font-size:11.5px;">回总览</button>
+      </div>
+      <div class="ins-body" id="insBody"></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const NODES = [{"id": "KMnO4", "formula": "KMnO₄", "name": "高锰酸钾", "alias": "紫黑色固体", "cat": "salt", "color": "紫黑色固体（水溶液紫红）", "x": 110, "y": 110, "nets": ["o2"]}, {"id": "KClO3", "formula": "KClO₃", "name": "氯酸钾", "alias": "白色固体", "cat": "salt", "color": "白色固体", "x": 110, "y": 215, "nets": ["o2"]}, {"id": "H2O2", "formula": "H₂O₂", "name": "过氧化氢", "alias": "双氧水", "cat": "oxide", "color": "无色液体", "x": 240, "y": 110, "nets": ["o2"]}, {"id": "O2", "formula": "O₂", "name": "氧气", "alias": "助燃气体", "cat": "nonmetal", "color": "无色无味气体（使带火星木条复燃）", "x": 380, "y": 175, "nets": ["o2", "carbon", "metal"]}, {"id": "H2O", "formula": "H₂O", "name": "水", "alias": "常见溶剂", "cat": "oxide", "color": "无色液体", "x": 280, "y": 310, "nets": ["o2", "carbon", "ca", "acid"]}, {"id": "H2", "formula": "H₂", "name": "氢气", "alias": "最清洁燃料", "cat": "nonmetal", "color": "无色气体（淡蓝色火焰，最轻）", "x": 450, "y": 310, "nets": ["o2", "metal"]}, {"id": "CH4", "formula": "CH₄", "name": "甲烷", "alias": "天然气/沼气主要成分", "cat": "organic", "color": "无色气体（蓝色火焰）", "x": 570, "y": 95, "nets": ["carbon"]}, {"id": "C", "formula": "C", "name": "碳单质", "alias": "木炭/活性炭", "cat": "nonmetal", "color": "黑色固体", "x": 690, "y": 110, "nets": ["carbon", "metal"]}, {"id": "CO", "formula": "CO", "name": "一氧化碳", "alias": "煤气主要成分（有毒）", "cat": "oxide", "color": "无色有毒气体（蓝色火焰）", "x": 800, "y": 220, "nets": ["carbon", "metal"]}, {"id": "CO2", "formula": "CO₂", "name": "二氧化碳", "alias": "干冰（固态）", "cat": "oxide", "color": "无色气体（使澄清石灰水变浑浊）", "x": 590, "y": 265, "nets": ["carbon", "ca", "acid"]}, {"id": "H2CO3", "formula": "H₂CO₃", "name": "碳酸", "alias": "汽水显酸性原因", "cat": "acid", "color": "无色弱酸溶液（易分解）", "x": 470, "y": 410, "nets": ["carbon"]}, {"id": "Mg", "formula": "Mg", "name": "镁", "alias": "活泼金属", "cat": "metal", "color": "银白色金属（燃烧耀眼白光）", "x": 960, "y": 95, "nets": ["metal"]}, {"id": "MgO", "formula": "MgO", "name": "氧化镁", "alias": "白色固体", "cat": "oxide", "color": "白色固体", "x": 1110, "y": 95, "nets": ["metal"]}, {"id": "Zn", "formula": "Zn", "name": "锌", "alias": "实验室制氢气", "cat": "metal", "color": "银白色金属", "x": 1240, "y": 155, "nets": ["metal"]}, {"id": "Fe", "formula": "Fe", "name": "铁", "alias": "应用最广金属", "cat": "metal", "color": "银白色（铁粉黑色）", "x": 970, "y": 235, "nets": ["metal"]}, {"id": "Fe3O4", "formula": "Fe₃O₄", "name": "四氧化三铁", "alias": "磁铁矿主要成分", "cat": "oxide", "color": "黑色固体（火星四射产物）", "x": 1120, "y": 200, "nets": ["metal"]}, {"id": "Fe2O3", "formula": "Fe₂O₃", "name": "氧化铁", "alias": "铁锈/赤铁矿主要成分", "cat": "oxide", "color": "红棕色粉末", "x": 1130, "y": 305, "nets": ["metal", "acid"]}, {"id": "FeSO4", "formula": "FeSO₄", "name": "硫酸亚铁", "alias": "浅绿色溶液", "cat": "salt", "color": "浅绿色溶液（含Fe²⁺）", "x": 1280, "y": 325, "nets": ["metal"]}, {"id": "FeCl3", "formula": "FeCl₃", "name": "氯化铁", "alias": "黄色溶液", "cat": "salt", "color": "黄色溶液（含Fe³⁺）", "x": 1280, "y": 430, "nets": ["metal", "acid"]}, {"id": "Cu", "formula": "Cu", "name": "铜", "alias": "紫红色金属", "cat": "metal", "color": "紫红色固体（不与稀酸反应）", "x": 945, "y": 385, "nets": ["metal"]}, {"id": "CuO", "formula": "CuO", "name": "氧化铜", "alias": "黑色粉末", "cat": "oxide", "color": "黑色固体", "x": 1075, "y": 445, "nets": ["metal", "acid"]}, {"id": "CuSO4", "formula": "CuSO₄", "name": "硫酸铜", "alias": "蓝色溶液（波尔多液）", "cat": "salt", "color": "蓝色溶液（含Cu²⁺）", "x": 1180, "y": 555, "nets": ["metal", "acid"]}, {"id": "CuOH2", "formula": "Cu(OH)₂", "name": "氢氧化铜", "alias": "蓝色沉淀", "cat": "base", "color": "蓝色絮状沉淀", "x": 1300, "y": 640, "nets": ["metal", "acid"]}, {"id": "CaCO3", "formula": "CaCO₃", "name": "碳酸钙", "alias": "石灰石/大理石（补钙剂）", "cat": "salt", "color": "白色沉淀/固体", "x": 220, "y": 545, "nets": ["ca", "carbon", "acid", "salt"]}, {"id": "CaO", "formula": "CaO", "name": "氧化钙", "alias": "生石灰（食品干燥剂）", "cat": "oxide", "color": "白色固体（遇水剧烈放热）", "x": 115, "y": 690, "nets": ["ca"]}, {"id": "CaOH2", "formula": "Ca(OH)₂", "name": "氢氧化钙", "alias": "熟石灰/消石灰（改良酸性土）", "cat": "base", "color": "白色微溶粉末（澄清石灰水）", "x": 355, "y": 715, "nets": ["ca", "acid", "salt"]}, {"id": "CaCl2", "formula": "CaCl₂", "name": "氯化钙", "alias": "常用干燥剂", "cat": "salt", "color": "白色固体/无色溶液", "x": 220, "y": 795, "nets": ["ca", "salt"]}, {"id": "HCl", "formula": "HCl", "name": "稀盐酸", "alias": "胃酸主要成分（易挥发）", "cat": "acid", "color": "无色液体（浓盐酸有白雾）", "x": 635, "y": 465, "nets": ["acid", "metal", "ca", "salt"]}, {"id": "H2SO4", "formula": "H₂SO₄", "name": "稀硫酸", "alias": "浓硫酸具吸水性/脱水性", "cat": "acid", "color": "无色液体（稀释酸入水）", "x": 825, "y": 485, "nets": ["acid", "metal"]}, {"id": "NaOH", "formula": "NaOH", "name": "氢氧化钠", "alias": "烧碱/火碱/苛性钠", "cat": "base", "color": "白色固体（易潮解/溶解放热）", "x": 750, "y": 660, "nets": ["acid", "salt"]}, {"id": "Na2CO3", "formula": "Na₂CO₃", "name": "碳酸钠", "alias": "纯碱/苏打（溶液显碱性）", "cat": "salt", "color": "白色粉末（盐类但显碱性！）", "x": 545, "y": 655, "nets": ["acid", "ca", "salt"]}, {"id": "NaHCO3", "formula": "NaHCO₃", "name": "碳酸氢钠", "alias": "小苏打（发酵粉/治胃酸）", "cat": "salt", "color": "白色粉末（受热易分解）", "x": 495, "y": 800, "nets": ["acid", "carbon"]}, {"id": "NaCl", "formula": "NaCl", "name": "氯化钠", "alias": "食盐（生理盐水0.9%）", "cat": "salt", "color": "白色晶体/无色溶液", "x": 700, "y": 815, "nets": ["acid", "salt"]}, {"id": "Na2SO4", "formula": "Na₂SO₄", "name": "硫酸钠", "alias": "粗盐杂质之一", "cat": "salt", "color": "无色溶液", "x": 925, "y": 670, "nets": ["acid", "salt"]}, {"id": "BaCl2", "formula": "BaCl₂", "name": "氯化钡", "alias": "检验/除去SO₄²⁻", "cat": "salt", "color": "无色溶液（重金属盐有毒）", "x": 910, "y": 810, "nets": ["salt", "acid"]}, {"id": "BaSO4", "formula": "BaSO₄", "name": "硫酸钡", "alias": "不溶于酸的白色沉淀", "cat": "salt", "color": "白色沉淀（不溶于稀硝酸！）", "x": 1075, "y": 785, "nets": ["salt", "acid"]}, {"id": "AgNO3", "formula": "AgNO₃", "name": "硝酸银", "alias": "检验Cl⁻（生成AgCl↓）", "cat": "salt", "color": "无色溶液（需避光保存）", "x": 570, "y": 555, "nets": ["acid"]}];
+const EDGES = [{"s": "KMnO4", "t": "O2", "eq": "2KMnO₄ =(△) K₂MnO₄ + MnO₂ + O₂↑", "reagent": "加热 △", "rtype": "decomp", "phen": "紫黑色固体变暗，产生无色气体使带火星木条复燃", "trap": "试管口必须放一团棉花，防止高锰酸钾粉末进入导管；勿漏 △ 和 ↑！", "nets": ["o2"]}, {"s": "KClO3", "t": "O2", "eq": "2KClO₃ =(MnO₂/△) 2KCl + 3O₂↑", "reagent": "MnO₂ + △", "rtype": "decomp", "phen": "产生使带火星木条复燃的无色气体", "trap": "条件必须同时写 MnO₂ 和 △，缺一扣分！", "nets": ["o2"]}, {"s": "H2O2", "t": "O2", "eq": "2H₂O₂ =(MnO₂) 2H₂O + O₂↑", "reagent": "MnO₂ 催化", "rtype": "decomp", "phen": "剧烈产生大量气泡，带火星木条复燃", "trap": "固液常温型制氧，MnO₂ 是催化剂（质量和化学性质不变）。", "nets": ["o2"]}, {"s": "H2O2", "t": "H2O", "eq": "2H₂O₂ =(MnO₂) 2H₂O + O₂↑", "reagent": "MnO₂ 催化", "rtype": "decomp", "phen": "分解同时生成水和氧气", "trap": "常考“氧水三角”：H₂O₂ 能一步制 H₂O 和 O₂，但 H₂O 不能一步变 H₂O₂！", "nets": ["o2"]}, {"s": "H2O", "t": "O2", "eq": "2H₂O =(通电) 2H₂↑ + O₂↑", "reagent": "通电", "rtype": "decomp", "phen": "正极产生O₂，负极产生H₂，体积比 1∶2（负氢正氧，氢二氧一）", "trap": "是“分解反应”不是化合反应；体积比 2∶1，质量比 1∶8！", "nets": ["o2"]}, {"s": "H2O", "t": "H2", "eq": "2H₂O =(通电) 2H₂↑ + O₂↑", "reagent": "通电", "rtype": "decomp", "phen": "负极产生能燃烧的氢气，体积是氧气的2倍", "trap": "口诀：负氢正氧，氢二氧一。", "nets": ["o2"]}, {"s": "O2", "t": "H2O", "eq": "2H₂ + O₂ =(点燃) 2H₂O", "reagent": "+ H₂ / 点燃", "rtype": "comb", "phen": "淡蓝色火焰，放热，干冷烧杯内壁有水雾", "trap": "点燃氢气前必须先验纯！", "nets": ["o2"]}, {"s": "H2", "t": "H2O", "eq": "2H₂ + O₂ =(点燃) 2H₂O", "reagent": "+ O₂ / 点燃", "rtype": "comb", "phen": "产生淡蓝色火焰，产物只有水（最清洁燃料）", "trap": "氢气热值高、无污染，是最理想清洁能源。", "nets": ["o2", "metal"]}, {"s": "C", "t": "CO2", "eq": "C + O₂ =(点燃) CO₂", "reagent": "充足O₂ / 点燃", "rtype": "comb", "phen": "在氧气中发出白光、放热，生成使澄清石灰水变浑浊的气体", "trap": "充分燃烧生成 CO₂；描述现象不能说“生成二氧化碳气体”！", "nets": ["carbon"]}, {"s": "C", "t": "CO", "eq": "2C + O₂ =(点燃) 2CO", "reagent": "O₂不足 / 点燃", "rtype": "comb", "phen": "碳不充分燃烧生成有毒的一氧化碳", "trap": "天津2021一模考题：审题抓“不充分燃烧”→ 生成 CO！", "nets": ["carbon"]}, {"s": "CO", "t": "CO2", "eq": "2CO + O₂ =(点燃) 2CO₂", "reagent": "+ O₂ / 点燃", "rtype": "comb", "phen": "产生蓝色火焰，放热，生成使石灰水变浑浊的气体", "trap": "CO 也可通过还原 CuO / Fe₂O₃ 变为 CO₂（非化合反应）。", "nets": ["carbon"]}, {"s": "CO2", "t": "CO", "eq": "CO₂ + C =(高温) 2CO", "reagent": "+ C / 高温", "rtype": "comb", "phen": "碳在高温下与二氧化碳反应（吸热反应！）", "trap": "初中少有的吸热化合反应！条件必须是“高温”，不能写点燃或△。", "nets": ["carbon"]}, {"s": "CH4", "t": "CO2", "eq": "CH₄ + 2O₂ =(点燃) CO₂ + 2H₂O", "reagent": "+ O₂ / 点燃", "rtype": "redox", "phen": "明亮蓝色火焰，放热，烧杯内壁有水珠，石灰水变浑浊", "trap": "最简单有机物，配平系数 1-2-1-2，既非化合也非复分解。", "nets": ["carbon"]}, {"s": "CO2", "t": "H2CO3", "eq": "CO₂ + H₂O = H₂CO₃", "reagent": "+ H₂O", "rtype": "comb", "phen": "通入紫色石蕊试液，溶液由紫变红", "trap": "使石蕊变红的是 H₂CO₃，不是 CO₂ 本身！", "nets": ["carbon"]}, {"s": "H2CO3", "t": "CO2", "eq": "H₂CO₃ = H₂O + CO₂↑", "reagent": "常温/加热", "rtype": "decomp", "phen": "加热变红的石蕊溶液，溶液重新变回紫色", "trap": "碳酸不稳定，常温即可缓慢分解，加热分解更快。", "nets": ["carbon"]}, {"s": "O2", "t": "CO2", "eq": "C + O₂ =(点燃) CO₂", "reagent": "+ C / 点燃", "rtype": "comb", "phen": "木炭在氧气中剧烈燃烧发白光", "trap": "O₂ 与 C、CO、CH₄ 燃烧均可一步生成 CO₂。", "nets": ["carbon", "o2"]}, {"s": "Mg", "t": "MgO", "eq": "2Mg + O₂ =(点燃) 2MgO", "reagent": "+ O₂ / 点燃", "rtype": "comb", "phen": "剧烈燃烧，发出耀眼白光，放热，生成白色固体", "trap": "现象是“白色固体/白烟”，切勿说成“白雾”！", "nets": ["metal"]}, {"s": "O2", "t": "Fe3O4", "eq": "3Fe + 2O₂ =(点燃) Fe₃O₄", "reagent": "+ Fe / 点燃", "rtype": "comb", "phen": "剧烈燃烧，火星四射，放热，生成黑色固体", "trap": "集气瓶底须放少量水或细沙，防止高温熔融物炸裂瓶底！", "nets": ["metal", "o2"]}, {"s": "Fe", "t": "Fe3O4", "eq": "3Fe + 2O₂ =(点燃) Fe₃O₄", "reagent": "+ O₂ / 点燃", "rtype": "comb", "phen": "火星四射，生成黑色固体 Fe₃O₄", "trap": "铁在纯氧中燃烧生成 Fe₃O₄，不是 Fe₂O₃！", "nets": ["metal"]}, {"s": "Fe2O3", "t": "Fe", "eq": "3CO + Fe₂O₃ =(高温) 2Fe + 3CO₂", "reagent": "+ CO / 高温", "rtype": "redox", "phen": "红棕色粉末逐渐变为黑色，澄清石灰水变浑浊", "trap": "工业炼铁核心反应！不属于四大基本反应类型；尾气须点燃或收集防 CO 中毒。", "nets": ["metal", "carbon"]}, {"s": "CO", "t": "Fe", "eq": "3CO + Fe₂O₃ =(高温) 2Fe + 3CO₂", "reagent": "+ Fe₂O₃ / 高温", "rtype": "redox", "phen": "红棕色氧化铁被还原为黑色铁粉", "trap": "实验口诀：一氧化碳早出晚归（先通气排空气，实验完继续通气防氧化），酒精喷灯迟到早退！", "nets": ["metal", "carbon"]}, {"s": "Fe", "t": "FeSO4", "eq": "Fe + H₂SO₄ = FeSO₄ + H₂↑", "reagent": "+ 稀H₂SO₄", "rtype": "disp", "phen": "有气泡产生，溶液由无色逐渐变为浅绿色", "trap": "铁与稀酸置换只能生成 +2 价亚铁盐（浅绿色），绝不生成 Fe³⁺！", "nets": ["metal", "acid"]}, {"s": "Fe", "t": "Cu", "eq": "Fe + CuSO₄ = FeSO₄ + Cu", "reagent": "+ CuSO₄溶液", "rtype": "disp", "phen": "铁表面析出紫红色固体，溶液由蓝色变为浅绿色", "trap": "湿法炼铜原理！溶液质量会减轻（每进入56份Fe，析出64份Cu）。", "nets": ["metal"]}, {"s": "CuSO4", "t": "Cu", "eq": "Fe + CuSO₄ = FeSO₄ + Cu", "reagent": "+ Fe / Zn", "rtype": "disp", "phen": "蓝色溶液逐渐变浅绿，析出紫红色铜", "trap": "不能用铁桶盛放波尔多液（含 CuSO₄），会发生置换腐蚀铁桶！", "nets": ["metal"]}, {"s": "CuSO4", "t": "FeSO4", "eq": "Fe + CuSO₄ = FeSO₄ + Cu", "reagent": "+ Fe", "rtype": "disp", "phen": "蓝色溶液变浅绿色溶液", "trap": "除 FeSO₄ 中少量 CuSO₄：加过量铁粉充分反应后过滤！", "nets": ["metal"]}, {"s": "Zn", "t": "H2", "eq": "Zn + H₂SO₄ = ZnSO₄ + H₂↑", "reagent": "+ 稀H₂SO₄", "rtype": "disp", "phen": "锌粒表面迅速产生大量无色气泡", "trap": "实验室制氢气首选锌和稀硫酸（反应速率适中、无 HCl 挥发杂质）。", "nets": ["metal", "o2"]}, {"s": "Fe2O3", "t": "FeCl3", "eq": "Fe₂O₃ + 6HCl = 2FeCl₃ + 3H₂O", "reagent": "+ 稀HCl", "rtype": "double", "phen": "红棕色铁锈逐渐溶解，溶液由无色变为黄色", "trap": "酸除铁锈！注意生成 +3 价黄色 FeCl₃（若酸过量继续与内层铁反应产生气泡）。", "nets": ["metal", "acid"]}, {"s": "HCl", "t": "FeCl3", "eq": "Fe₂O₃ + 6HCl = 2FeCl₃ + 3H₂O", "reagent": "+ Fe₂O₃", "rtype": "double", "phen": "溶液变为黄色", "trap": "金属氧化物 + 酸 = 盐 + 水，元素化合价不变（+3 仍为 +3）！", "nets": ["acid", "metal"]}, {"s": "Cu", "t": "CuO", "eq": "2Cu + O₂ =(△) 2CuO", "reagent": "+ O₂ / △", "rtype": "comb", "phen": "紫红色铜表面逐渐变为黑色", "trap": "铜在空气中加热生成黑色氧化铜，用于测定空气中氧气含量实验。", "nets": ["metal"]}, {"s": "CuO", "t": "Cu", "eq": "CO + CuO =(△) Cu + CO₂", "reagent": "+ CO/H₂/C", "rtype": "redox", "phen": "黑色粉末逐渐变为紫红色（若用C需高温；用CO/H₂用△）", "trap": "三大还原剂：H₂+CuO=(△)Cu+H₂O（置换）；C+2CuO=(高温)2Cu+CO₂↑（置换）；CO+CuO=(△)Cu+CO₂（非置换）！", "nets": ["metal", "carbon"]}, {"s": "C", "t": "Cu", "eq": "C + 2CuO =(高温) 2Cu + CO₂↑", "reagent": "+ CuO / 高温", "rtype": "disp", "phen": "黑色粉末变紫红色，澄清石灰水变浑浊", "trap": "碳还原氧化铜条件是“高温”（酒精灯加网罩），属于置换反应。", "nets": ["metal", "carbon"]}, {"s": "H2", "t": "Cu", "eq": "H₂ + CuO =(△) Cu + H₂O", "reagent": "+ CuO / △", "rtype": "disp", "phen": "黑色粉末变紫红色，试管口有水珠出现", "trap": "属于置换反应；实验前先通 H₂ 排空气防爆炸。", "nets": ["metal"]}, {"s": "CuO", "t": "CuSO4", "eq": "CuO + H₂SO₄ = CuSO₄ + H₂O", "reagent": "+ 稀H₂SO₄", "rtype": "double", "phen": "黑色固体逐渐溶解，溶液由无色变为蓝色", "trap": "天津2022/2025高频考点！Cu 不与稀硫酸反应，必须先变 CuO 再加稀硫酸！", "nets": ["metal", "acid"]}, {"s": "H2SO4", "t": "CuSO4", "eq": "CuO + H₂SO₄ = CuSO₄ + H₂O", "reagent": "+ CuO", "rtype": "double", "phen": "无色溶液变为蓝色", "trap": "记住：Cu + H₂SO₄ 不反应！", "nets": ["acid", "metal"]}, {"s": "CuSO4", "t": "CuOH2", "eq": "CuSO₄ + 2NaOH = Cu(OH)₂↓ + Na₂SO₄", "reagent": "+ NaOH", "rtype": "double", "phen": "蓝色溶液中产生蓝色絮状沉淀", "trap": "典型复分解反应，勿漏 ↓！", "nets": ["metal", "acid"]}, {"s": "CuOH2", "t": "CuSO4", "eq": "Cu(OH)₂ + H₂SO₄ = CuSO₄ + 2H₂O", "reagent": "+ 稀H₂SO₄", "rtype": "double", "phen": "蓝色沉淀溶解，得到蓝色溶液", "trap": "酸碱中和反应（放热），不溶性碱也能与酸反应！", "nets": ["metal", "acid"]}, {"s": "CuOH2", "t": "CuO", "eq": "Cu(OH)₂ =(△) CuO + H₂O", "reagent": "加热 △", "rtype": "decomp", "phen": "蓝色固体受热分解为黑色粉末", "trap": "不溶性碱受热分解生成金属氧化物和水。", "nets": ["metal"]}, {"s": "CaCO3", "t": "CaO", "eq": "CaCO₃ =(高温) CaO + CO₂↑", "reagent": "高温煅烧", "rtype": "decomp", "phen": "工业制生石灰和二氧化碳", "trap": "条件必须是“高温”（不是△！），勿漏 ↑！", "nets": ["ca", "carbon"]}, {"s": "CaCO3", "t": "CO2", "eq": "CaCO₃ + 2HCl = CaCl₂ + H₂O + CO₂↑", "reagent": "+ 稀HCl", "rtype": "double", "phen": "白色固体逐渐减少，产生大量气泡", "trap": "实验室制 CO₂ 唯一标准方程！不能用稀硫酸（生成微溶 CaSO₄ 覆盖表面阻止反应）。", "nets": ["ca", "carbon", "acid"]}, {"s": "CaO", "t": "CaOH2", "eq": "CaO + H₂O = Ca(OH)₂", "reagent": "+ H₂O", "rtype": "comb", "phen": "白色块状固体变成粉末，剧烈放热（可煮熟鸡蛋/自热火锅原理）", "trap": "框图推断超级题眼：“反应放热”+“干燥剂”→ CaO + H₂O！", "nets": ["ca"]}, {"s": "H2O", "t": "CaOH2", "eq": "CaO + H₂O = Ca(OH)₂", "reagent": "+ CaO", "rtype": "comb", "phen": "放出大量热", "trap": "CaO 吸收空气中水分变质的第一步。", "nets": ["ca"]}, {"s": "CaOH2", "t": "CaCO3", "eq": "CO₂ + Ca(OH)₂ = CaCO₃↓ + H₂O", "reagent": "+ CO₂ / Na₂CO₃", "rtype": "other", "phen": "澄清石灰水变浑浊（产生白色沉淀）", "trap": "检验 CO₂ 用澄清石灰水（现象明显）；注意 CO₂+碱 不是复分解反应！", "nets": ["ca", "carbon", "acid"]}, {"s": "CO2", "t": "CaCO3", "eq": "CO₂ + Ca(OH)₂ = CaCO₃↓ + H₂O", "reagent": "+ Ca(OH)₂", "rtype": "other", "phen": "产生白色沉淀，澄清石灰水变浑浊", "trap": "配平易错：无需加 2，1:1:1:1，勿漏 ↓！", "nets": ["ca", "carbon"]}, {"s": "CaCO3", "t": "CaCl2", "eq": "CaCO₃ + 2HCl = CaCl₂ + H₂O + CO₂↑", "reagent": "+ 稀HCl", "rtype": "double", "phen": "固体溶解，产生气泡", "trap": "CaCl₂ 中混有少量 HCl：加过量 CaCO₃ 过滤即可除杂！", "nets": ["ca", "salt", "acid"]}, {"s": "CaOH2", "t": "CaCl2", "eq": "Ca(OH)₂ + 2HCl = CaCl₂ + 2H₂O", "reagent": "+ 稀HCl", "rtype": "double", "phen": "酸碱中和放热（无明显外观变化，需指示剂判断）", "trap": "熟石灰改良酸性土壤原理。", "nets": ["ca", "acid"]}, {"s": "CaCl2", "t": "CaCO3", "eq": "CaCl₂ + Na₂CO₃ = CaCO₃↓ + 2NaCl", "reagent": "+ Na₂CO₃", "rtype": "double", "phen": "产生白色沉淀", "trap": "粗盐提纯除 Ca²⁺ 的核心反应！也用于检验 NaOH 是否变质。", "nets": ["ca", "salt", "acid"]}, {"s": "CO2", "t": "Na2CO3", "eq": "CO₂ + 2NaOH = Na₂CO₃ + H₂O", "reagent": "+ NaOH溶液", "rtype": "other", "phen": "无明显现象（需借助气压变小/加酸看气泡验证反应发生）", "trap": "吸收大量 CO₂ 用 NaOH（溶解度大）；NaOH 敞口变质原理！非复分解反应。", "nets": ["carbon", "acid"]}, {"s": "NaOH", "t": "Na2CO3", "eq": "CO₂ + 2NaOH = Na₂CO₃ + H₂O", "reagent": "+ CO₂", "rtype": "other", "phen": "氢氧化钠溶液吸收二氧化碳变质", "trap": "检验 NaOH 部分/完全变质：先加过量 CaCl₂/BaCl₂ 除尽 Na₂CO₃，再滴酚酞！", "nets": ["acid"]}, {"s": "Na2CO3", "t": "NaOH", "eq": "Na₂CO₃ + Ca(OH)₂ = CaCO₃↓ + 2NaOH", "reagent": "+ Ca(OH)₂", "rtype": "double", "phen": "产生白色沉淀", "trap": "工业制烧碱 & 除 NaOH 中少量 Na₂CO₃：加适量澄清石灰水过滤！", "nets": ["acid", "ca"]}, {"s": "CaOH2", "t": "NaOH", "eq": "Na₂CO₃ + Ca(OH)₂ = CaCO₃↓ + 2NaOH", "reagent": "+ Na₂CO₃", "rtype": "double", "phen": "产生白色沉淀 CaCO₃", "trap": "碱 + 盐 → 新碱 + 新盐（反应物须均可溶）。", "nets": ["acid", "ca"]}, {"s": "Na2CO3", "t": "CO2", "eq": "Na₂CO₃ + 2HCl = 2NaCl + H₂O + CO₂↑", "reagent": "+ 稀HCl", "rtype": "double", "phen": "迅速产生大量气泡", "trap": "粗盐提纯最后一步加过量稀盐酸除尽多余 Na₂CO₃！", "nets": ["acid", "carbon", "salt"]}, {"s": "Na2CO3", "t": "NaCl", "eq": "Na₂CO₃ + 2HCl = 2NaCl + H₂O + CO₂↑", "reagent": "+ 稀HCl", "rtype": "double", "phen": "产生气泡，蒸发结晶得纯净 NaCl", "trap": "HCl 易挥发，加过量稀盐酸后蒸发不会残留 HCl 杂质！", "nets": ["acid", "salt"]}, {"s": "Na2CO3", "t": "CaCO3", "eq": "Na₂CO₃ + CaCl₂ = CaCO₃↓ + 2NaCl", "reagent": "+ CaCl₂", "rtype": "double", "phen": "生成白色沉淀", "trap": "粗盐提纯中 Na₂CO₃ 必须在 BaCl₂ 之后加入（同时除去 Ca²⁺ 和过量 Ba²⁺）！", "nets": ["salt", "ca", "acid"]}, {"s": "NaHCO3", "t": "CO2", "eq": "NaHCO₃ + HCl = NaCl + H₂O + CO₂↑", "reagent": "+ 稀HCl", "rtype": "double", "phen": "剧烈产生大量气泡", "trap": "小苏打治疗胃酸过多 & 除 CO₂ 中 HCl 杂质（用饱和 NaHCO₃ 溶液）！", "nets": ["acid", "carbon"]}, {"s": "NaHCO3", "t": "Na2CO3", "eq": "2NaHCO₃ =(△) Na₂CO₃ + H₂O + CO₂↑", "reagent": "加热 △", "rtype": "decomp", "phen": "试管口有水珠，生成使石灰水变浑浊的气体", "trap": "小苏打作焙制糕点发酵粉的原理，也可用于鉴别纯碱与小苏打。", "nets": ["acid", "carbon"]}, {"s": "NaOH", "t": "NaCl", "eq": "NaOH + HCl = NaCl + H₂O", "reagent": "+ 稀HCl", "rtype": "double", "phen": "中和反应放热，滴有酚酞的 NaOH 溶液由红变无色", "trap": "粗盐提纯最后一步加稀盐酸同时除尽过量 NaOH 和 Na₂CO₃！", "nets": ["acid", "salt"]}, {"s": "HCl", "t": "NaCl", "eq": "NaOH + HCl = NaCl + H₂O", "reagent": "+ NaOH", "rtype": "double", "phen": "溶液 pH 由小于 7 升至 7（或由大于 7 降至 7）", "trap": "酸碱中和实质：H⁺ + OH⁻ = H₂O。", "nets": ["acid"]}, {"s": "HCl", "t": "CO2", "eq": "CaCO₃ + 2HCl = CaCl₂ + H₂O + CO₂↑", "reagent": "+ CaCO₃ / Na₂CO₃", "rtype": "double", "phen": "产生大量气泡", "trap": "酸 + 碳酸盐 → 盐 + H₂O + CO₂↑（检验 CO₃²⁻ 通法）。", "nets": ["acid", "carbon"]}, {"s": "HCl", "t": "AgNO3", "eq": "HCl + AgNO₃ = AgCl↓ + HNO₃", "reagent": "检验Cl⁻", "rtype": "double", "phen": "产生不溶于稀硝酸的白色沉淀 AgCl", "trap": "AgCl 和 BaSO₄ 是初中仅有的两种“不溶于稀硝酸”的白色沉淀！", "nets": ["acid"]}, {"s": "NaCl", "t": "AgNO3", "eq": "NaCl + AgNO₃ = AgCl↓ + NaNO₃", "reagent": "检验Cl⁻", "rtype": "double", "phen": "产生白色沉淀 AgCl", "trap": "AgNO₃ 可检验所有含 Cl⁻ 的溶液（如 HCl、NaCl、MgCl₂）。", "nets": ["acid"]}, {"s": "H2SO4", "t": "Na2SO4", "eq": "H₂SO₄ + 2NaOH = Na₂SO₄ + 2H₂O", "reagent": "+ NaOH", "rtype": "double", "phen": "酸碱中和放热", "trap": "配平注意 2NaOH 和 2H₂O！", "nets": ["acid"]}, {"s": "NaOH", "t": "Na2SO4", "eq": "2NaOH + H₂SO₄ = Na₂SO₄ + 2H₂O", "reagent": "+ 稀H₂SO₄", "rtype": "double", "phen": "酚酞由红变无色", "trap": "也可由 CuSO₄ + 2NaOH = Cu(OH)₂↓ + Na₂SO₄ 制得。", "nets": ["acid"]}, {"s": "NaOH", "t": "CuOH2", "eq": "2NaOH + CuSO₄ = Cu(OH)₂↓ + Na₂SO₄", "reagent": "+ CuSO₄", "rtype": "double", "phen": "产生蓝色絮状沉淀", "trap": "碱 + 盐生成蓝色沉淀是推断题经典突破口！", "nets": ["acid", "metal"]}, {"s": "Na2SO4", "t": "BaSO4", "eq": "Na₂SO₄ + BaCl₂ = BaSO₄↓ + 2NaCl", "reagent": "+ BaCl₂", "rtype": "double", "phen": "产生不溶于酸的白色沉淀 BaSO₄", "trap": "粗盐提纯第一步：加过量 BaCl₂ 除尽 SO₄²⁻！", "nets": ["salt", "acid"]}, {"s": "BaCl2", "t": "BaSO4", "eq": "BaCl₂ + Na₂SO₄ = BaSO₄↓ + 2NaCl", "reagent": "+ Na₂SO₄ / H₂SO₄", "rtype": "double", "phen": "产生不溶于稀硝酸的白色沉淀", "trap": "向 HCl 和 Na₂SO₄ 混合液加 Ba(OH)₂：沉淀从原点立即产生（BaSO₄ 不溶于酸）！", "nets": ["salt", "acid"]}, {"s": "H2SO4", "t": "BaSO4", "eq": "H₂SO₄ + BaCl₂ = BaSO₄↓ + 2HCl", "reagent": "+ BaCl₂", "rtype": "double", "phen": "产生白色沉淀 BaSO₄", "trap": "鉴别稀盐酸与稀硫酸：滴加 BaCl₂ 溶液，产生白色沉淀的是稀硫酸！", "nets": ["acid"]}, {"s": "BaCl2", "t": "NaCl", "eq": "BaCl₂ + Na₂CO₃ = BaCO₃↓ + 2NaCl", "reagent": "+ Na₂CO₃", "rtype": "double", "phen": "产生白色沉淀 BaCO₃（可溶于酸）", "trap": "粗盐提纯中用过量 Na₂CO₃ 同时除去 CaCl₂ 和过量的 BaCl₂，产生 CaCO₃ 和 BaCO₃ 双沉淀！", "nets": ["salt"]}, {"s": "Na2SO4", "t": "NaCl", "eq": "Na₂SO₄ + BaCl₂ = BaSO₄↓ + 2NaCl", "reagent": "+ BaCl₂", "rtype": "double", "phen": "生成白色沉淀 BaSO₄，滤液含 NaCl", "trap": "粗盐除杂原则：不增、不减、易分离，所以除 Na₂SO₄ 选 BaCl₂ 而不选 Ba(NO₃)₂！", "nets": ["salt"]}];
+
+const CAT_META = {
+  metal:    { label: "金属单质", fill: "#ea580c", stroke: "#fdba74" },
+  nonmetal: { label: "非金属单质", fill: "#0284c7", stroke: "#7dd3fc" },
+  oxide:    { label: "氧化物", fill: "#7e22ce", stroke: "#d8b4fe" },
+  acid:     { label: "酸", fill: "#dc2626", stroke: "#fca5a5" },
+  base:     { label: "碱", fill: "#16a34a", stroke: "#86efac" },
+  salt:     { label: "盐", fill: "#ca8a04", stroke: "#fde047" },
+  organic:  { label: "有机物", fill: "#0d9488", stroke: "#5eead4" }
+};
+
+const RTYPE_META = {
+  comb:   { label: "化合反应", color: "#38bdf8", bg: "rgba(56,189,248,0.18)" },
+  decomp: { label: "分解反应", color: "#f472b6", bg: "rgba(244,114,182,0.18)" },
+  disp:   { label: "置换反应", color: "#fb923c", bg: "rgba(251,146,60,0.18)" },
+  double: { label: "复分解反应", color: "#4ade80", bg: "rgba(74,222,128,0.18)" },
+  redox:  { label: "氧化还原", color: "#c084fc", bg: "rgba(192,132,252,0.18)" },
+  other:  { label: "非金属氧化物+碱", color: "#facc15", bg: "rgba(250,204,21,0.18)" }
+};
+
+// Index nodes & assign unique edge IDs
+const NODE_MAP = Object.fromEntries(NODES.map(n => [n.id, { ...n, ox: n.x, oy: n.y, vx: 0, vy: 0 }]));
+EDGES.forEach((e, i) => { e.id = 'e' + i; });
+
+// Detect bidirectional pairs so arrows curve apart cleanly
+const pairSet = new Set(EDGES.map(e => `${e.s}->${e.t}`));
+EDGES.forEach(e => {
+  e.bidir = pairSet.has(`${e.t}->${e.s}`);
+});
+
+const STORE_KEY = "tj_chem_net_progress_v1";
+let PROG = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); // edgeId -> 'ok' | 'bad'
+let currentNet = "all";
+let quizMode = false;
+let forceMode = false;
+let selectedNode = null;
+let selectedEdge = null;
+let pathResult = null; // { nodes: [...], edges: [...] }
+let revealedInQuiz = new Set();
+
+// Viewport transform
+let tf = { x: 0, y: 0, k: 1 };
+const svg = document.getElementById("graph");
+const vp = document.getElementById("viewport");
+const edgesLayer = document.getElementById("edgesLayer");
+const edgeLabelsLayer = document.getElementById("edgeLabelsLayer");
+const nodesLayer = document.getElementById("nodesLayer");
+
+function saveProg() { localStorage.setItem(STORE_KEY, JSON.stringify(PROG)); }
+
+// Build arrow markers per reaction type + gold path marker
+function buildDefs() {
+  const defs = document.getElementById("svgDefs");
+  let html = "";
+  for (const [k, m] of Object.entries(RTYPE_META)) {
+    html += `<marker id="arr-${k}" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="${m.color}"/>
+    </marker>`;
+  }
+  html += `<marker id="arr-gold" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 9.5 5 L 0 9 z" fill="#fbbf24"/>
+  </marker>`;
+  defs.innerHTML = html;
+}
+
+function populatePathSelects() {
+  const opts = NODES.map(n => `<option value="${n.id}">${n.formula}（${n.name}）</option>`).join("");
+  document.getElementById("pathStart").innerHTML = opts;
+  document.getElementById("pathEnd").innerHTML = opts;
+  document.getElementById("pathStart").value = "CaCO3";
+  document.getElementById("pathEnd").value = "NaOH";
+}
+
+function svgEl(tag, attrs = {}) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+const edgeEls = {}, edgeHitEls = {}, edgeLblEls = {}, nodeEls = {};
+
+function buildGraphDOM() {
+  edgesLayer.innerHTML = "";
+  edgeLabelsLayer.innerHTML = "";
+  nodesLayer.innerHTML = "";
+
+  EDGES.forEach(e => {
+    const m = RTYPE_META[e.rtype] || RTYPE_META.other;
+    const p = svgEl("path", {
+      class: "edge-path",
+      stroke: m.color,
+      "marker-end": `url(#arr-${e.rtype})`
+    });
+    const hit = svgEl("path", { class: "edge-hit" });
+    hit.addEventListener("click", ev => { ev.stopPropagation(); selectEdge(e.id); });
+    p.addEventListener("click", ev => { ev.stopPropagation(); selectEdge(e.id); });
+
+    const lbl = svgEl("text", { class: "edge-lbl" });
+    lbl.textContent = e.reagent;
+
+    edgesLayer.appendChild(p);
+    edgesLayer.appendChild(hit);
+    edgeLabelsLayer.appendChild(lbl);
+    edgeEls[e.id] = p;
+    edgeHitEls[e.id] = hit;
+    edgeLblEls[e.id] = lbl;
+  });
+
+  NODES.forEach(n => {
+    const cm = CAT_META[n.cat] || CAT_META.salt;
+    const g = svgEl("g", { class: "node-g", "data-id": n.id });
+    const r = ["O2","H2O","CO2","HCl","H2SO4","NaOH","Na2CO3","CaCO3","Fe","Cu"].includes(n.id) ? 26 : 22;
+    const c = svgEl("circle", { class: "node-circle", r, fill: cm.fill, stroke: cm.stroke });
+    const t1 = svgEl("text", { class: "node-formula", y: 0 });
+    t1.textContent = n.formula;
+    const t2 = svgEl("text", { class: "node-sub", y: r + 13 });
+    t2.textContent = n.name;
+
+    g.appendChild(c);
+    g.appendChild(t1);
+    g.appendChild(t2);
+    nodesLayer.appendChild(g);
+    nodeEls[n.id] = g;
+
+    // Node drag + click
+    let dragStart = null, moved = false;
+    g.addEventListener("pointerdown", ev => {
+      ev.stopPropagation();
+      g.setPointerCapture(ev.pointerId);
+      const pt = screenToSvg(ev.clientX, ev.clientY);
+      const nd = NODE_MAP[n.id];
+      dragStart = { dx: nd.x - pt.x, dy: nd.y - pt.y, sx: ev.clientX, sy: ev.clientY };
+      moved = false;
+    });
+    g.addEventListener("pointermove", ev => {
+      if (!dragStart) return;
+      if (Math.hypot(ev.clientX - dragStart.sx, ev.clientY - dragStart.sy) > 4) moved = true;
+      if (moved) {
+        const pt = screenToSvg(ev.clientX, ev.clientY);
+        NODE_MAP[n.id].x = pt.x + dragStart.dx;
+        NODE_MAP[n.id].y = pt.y + dragStart.dy;
+        updatePositions();
+      }
+    });
+    g.addEventListener("pointerup", ev => {
+      if (!dragStart) return;
+      dragStart = null;
+      if (!moved) selectNode(n.id);
+    });
+  });
+
+  updatePositions();
+}
+
+function edgeCurve(e) {
+  const a = NODE_MAP[e.s], b = NODE_MAP[e.t];
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const dist = Math.hypot(dx, dy) || 1;
+  const curveOffset = e.bidir ? 28 : 12;
+  const mx = (a.x + b.x) / 2 - (dy / dist) * curveOffset;
+  const my = (a.y + b.y) / 2 + (dx / dist) * curveOffset;
+  return {
+    d: `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`,
+    lx: (a.x + 2 * mx + b.x) / 4,
+    ly: (a.y + 2 * my + b.y) / 4
+  };
+}
+
+function updatePositions() {
+  NODES.forEach(n => {
+    const nd = NODE_MAP[n.id];
+    nodeEls[n.id].setAttribute("transform", `translate(${nd.x.toFixed(1)},${nd.y.toFixed(1)})`);
+  });
+  EDGES.forEach(e => {
+    const c = edgeCurve(e);
+    edgeEls[e.id].setAttribute("d", c.d);
+    edgeHitEls[e.id].setAttribute("d", c.d);
+    edgeLblEls[e.id].setAttribute("x", c.lx.toFixed(1));
+    edgeLblEls[e.id].setAttribute("y", (c.ly - 4).toFixed(1));
+  });
+}
+
+// Pan & Zoom
+function applyTransform() {
+  vp.setAttribute("transform", `translate(${tf.x.toFixed(1)},${tf.y.toFixed(1)}) scale(${tf.k.toFixed(3)})`);
+}
+function screenToSvg(cx, cy) {
+  const pt = svg.createSVGPoint();
+  pt.x = cx; pt.y = cy;
+  const inv = vp.getScreenCTM().inverse();
+  return pt.matrixTransform(inv);
+}
+
+let panning = null;
+svg.addEventListener("pointerdown", ev => {
+  if (ev.target === svg) {
+    panning = { sx: ev.clientX, sy: ev.clientY, ox: tf.x, oy: tf.y, moved: false };
+  }
+});
+window.addEventListener("pointermove", ev => {
+  if (!panning) return;
+  const dx = ev.clientX - panning.sx, dy = ev.clientY - panning.sy;
+  if (Math.hypot(dx, dy) > 4) panning.moved = true;
+  tf.x = panning.ox + dx;
+  tf.y = panning.oy + dy;
+  applyTransform();
+});
+window.addEventListener("pointerup", () => {
+  if (panning && !panning.moved) clearSelection();
+  panning = null;
+});
+svg.addEventListener("wheel", ev => {
+  ev.preventDefault();
+  const factor = ev.deltaY < 0 ? 1.12 : 0.89;
+  zoomBy(factor);
+}, { passive: false });
+
+function zoomBy(factor) {
+  const nk = Math.max(0.45, Math.min(2.6, tf.k * factor));
+  const cx = 700, cy = 440;
+  tf.x = cx - (cx - tf.x) * (nk / tf.k);
+  tf.y = cy - (cy - tf.y) * (nk / tf.k);
+  tf.k = nk;
+  applyTransform();
+}
+function resetView() {
+  tf = { x: 0, y: 0, k: 1 };
+  applyTransform();
+}
+
+// Force-directed layout toggle
+let forceTimer = null;
+function toggleLayout() {
+  forceMode = !forceMode;
+  const btn = document.getElementById("layoutBtn");
+  if (forceMode) {
+    btn.classList.add("active");
+    btn.textContent = "📐 切回分区网状布局";
+    runForce(160);
+  } else {
+    btn.classList.remove("active");
+    btn.textContent = "⚡ 切换力导向布局";
+    if (forceTimer) cancelAnimationFrame(forceTimer);
+    NODES.forEach(n => { NODE_MAP[n.id].x = NODE_MAP[n.id].ox; NODE_MAP[n.id].y = NODE_MAP[n.id].oy; });
+    updatePositions();
+  }
+}
+
+function runForce(steps) {
+  if (forceTimer) cancelAnimationFrame(forceTimer);
+  let iter = 0;
+  function tick() {
+    if (!forceMode || iter++ >= steps) return;
+    const ns = Object.values(NODE_MAP);
+    ns.forEach(n => { n.fx = 0; n.fy = 0; });
+    // Repulsion
+    for (let i = 0; i < ns.length; i++) {
+      for (let j = i + 1; j < ns.length; j++) {
+        const a = ns[i], b = ns[j];
+        let dx = b.x - a.x, dy = b.y - a.y;
+        let d2 = dx*dx + dy*dy + 1;
+        let f = 19000 / d2;
+        let d = Math.sqrt(d2);
+        a.fx -= (dx/d)*f; a.fy -= (dy/d)*f;
+        b.fx += (dx/d)*f; b.fy += (dy/d)*f;
+      }
+    }
+    // Attraction along edges
+    EDGES.forEach(e => {
+      const a = NODE_MAP[e.s], b = NODE_MAP[e.t];
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const d = Math.hypot(dx, dy) || 1;
+      const f = (d - 165) * 0.022;
+      a.fx += (dx/d)*f; a.fy += (dy/d)*f;
+      b.fx -= (dx/d)*f; b.fy -= (dy/d)*f;
+    });
+    // Center gravity
+    ns.forEach(n => {
+      n.fx += (700 - n.x) * 0.008;
+      n.fy += (440 - n.y) * 0.008;
+      n.x = Math.max(70, Math.min(1330, n.x + Math.max(-18, Math.min(18, n.fx))));
+      n.y = Math.max(60, Math.min(820, n.y + Math.max(-18, Math.min(18, n.fy))));
+    });
+    updatePositions();
+    forceTimer = requestAnimationFrame(tick);
+  }
+  forceTimer = requestAnimationFrame(tick);
+}
+
+// Filtering & Highlighting
+function setNet(net, btn) {
+  currentNet = net;
+  document.querySelectorAll("#netPills .pbtn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  pathResult = null;
+  applyFilters();
+}
+
+function applyFilters() {
+  const rtype = document.getElementById("rtypeFilter").value;
+  const q = document.getElementById("searchBox").value.trim().toLowerCase();
+
+  const activeNodes = new Set();
+  const activeEdges = new Set();
+
+  if (pathResult) {
+    pathResult.nodes.forEach(id => activeNodes.add(id));
+    pathResult.edges.forEach(id => activeEdges.add(id));
+  } else if (selectedNode) {
+    activeNodes.add(selectedNode);
+    EDGES.forEach(e => {
+      if ((e.s === selectedNode || e.t === selectedNode) && (rtype === "all" || e.rtype === rtype)) {
+        activeEdges.add(e.id);
+        activeNodes.add(e.s);
+        activeNodes.add(e.t);
+      }
+    });
+  } else if (selectedEdge) {
+    const e = EDGES.find(x => x.id === selectedEdge);
+    if (e) {
+      activeEdges.add(e.id);
+      activeNodes.add(e.s);
+      activeNodes.add(e.t);
+    }
+  } else {
+    NODES.forEach(n => {
+      const netOk = currentNet === "all" || n.nets.includes(currentNet);
+      const qOk = !q || [n.formula, n.name, n.alias, n.color, n.id].some(s => s.toLowerCase().includes(q));
+      if (netOk && qOk) activeNodes.add(n.id);
+    });
+    EDGES.forEach(e => {
+      const netOk = currentNet === "all" || e.nets.includes(currentNet);
+      const rtOk = rtype === "all" || e.rtype === rtype;
+      const qOk = !q || activeNodes.has(e.s) || activeNodes.has(e.t) || e.eq.toLowerCase().includes(q) || e.phen.toLowerCase().includes(q);
+      if (netOk && rtOk && qOk) {
+        activeEdges.add(e.id);
+        if (q) { activeNodes.add(e.s); activeNodes.add(e.t); }
+      }
+    });
+  }
+
+  const hasFocus = Boolean(pathResult || selectedNode || selectedEdge || currentNet !== "all" || rtype !== "all" || q);
+
+  NODES.forEach(n => {
+    const g = nodeEls[n.id];
+    g.classList.toggle("dim", hasFocus && !activeNodes.has(n.id));
+    g.classList.toggle("selected", n.id === selectedNode);
+    g.classList.toggle("path-node", Boolean(pathResult && pathResult.nodes.includes(n.id)));
+  });
+
+  EDGES.forEach(e => {
+    const p = edgeEls[e.id];
+    const lbl = edgeLblEls[e.id];
+    const isPath = Boolean(pathResult && pathResult.edges.includes(e.id));
+    const isSel = e.id === selectedEdge;
+    const isAct = activeEdges.has(e.id);
+    p.classList.toggle("dim", hasFocus && !isAct);
+    p.classList.toggle("hl", isSel || (Boolean(selectedNode) && isAct));
+    p.classList.toggle("path-hl", isPath);
+    p.setAttribute("marker-end", isPath ? "url(#arr-gold)" : `url(#arr-${e.rtype})`);
+    lbl.classList.toggle("show", isPath || isSel || (Boolean(selectedNode) && isAct));
+  });
+
+  if (!selectedNode && !selectedEdge && !pathResult) renderOverview();
+}
+
+function selectNode(id) {
+  selectedNode = id;
+  selectedEdge = null;
+  pathResult = null;
+  applyFilters();
+  renderNodeInspector(id);
+}
+
+function selectEdge(id) {
+  selectedEdge = id;
+  selectedNode = null;
+  pathResult = null;
+  applyFilters();
+  renderEdgeInspector(id);
+}
+
+function clearSelection() {
+  selectedNode = null;
+  selectedEdge = null;
+  pathResult = null;
+  document.getElementById("searchBox").value = "";
+  document.getElementById("rtypeFilter").value = "all";
+  applyFilters();
+  renderOverview();
+}
+
+function toggleQuiz() {
+  quizMode = !quizMode;
+  revealedInQuiz.clear();
+  const btn = document.getElementById("quizBtn");
+  btn.classList.toggle("quiz-on", quizMode);
+  btn.textContent = quizMode ? "🧠 默写自测：开" : "🧠 默写自测：关";
+  refreshInspector();
+}
+
+function revealEq(eid, ev) {
+  ev.stopPropagation();
+  revealedInQuiz.add(eid);
+  refreshInspector();
+}
+
+function markEdge(eid, status, ev) {
+  ev.stopPropagation();
+  PROG[eid] = PROG[eid] === status ? "" : status;
+  if (!PROG[eid]) delete PROG[eid];
+  saveProg();
+  refreshInspector();
+}
+
+function refreshInspector() {
+  if (pathResult) renderPathInspector();
+  else if (selectedNode) renderNodeInspector(selectedNode);
+  else if (selectedEdge) renderEdgeInspector(selectedEdge);
+  else renderOverview();
+}
+
+function findPath() {
+  const s = document.getElementById("pathStart").value;
+  const t = document.getElementById("pathEnd").value;
+  if (s === t) { selectNode(s); return; }
+  // BFS shortest path
+  const q = [[s, []]];
+  const vis = new Set([s]);
+  let found = null;
+  while (q.length) {
+    const [u, path] = q.shift();
+    for (const e of EDGES) {
+      if (e.s !== u) continue;
+      if (e.t === t) { found = [...path, e]; break; }
+      if (!vis.has(e.t)) {
+        vis.add(e.t);
+        q.push([e.t, [...path, e]]);
+      }
+    }
+    if (found) break;
+  }
+  selectedNode = null;
+  selectedEdge = null;
+  if (!found) {
+    pathResult = null;
+    applyFilters();
+    document.getElementById("insTitle").textContent = "🔍 未找到直接转化路径";
+    document.getElementById("insBody").innerHTML = `<div class="eq-card">当前知识网中暂未收录 <b>${NODE_MAP[s].formula} → ${NODE_MAP[t].formula}</b> 的定向转化路径，可尝试更换中间枢纽（如先转为氧化物或酸/碱/盐）。</div>`;
+    return;
+  }
+  const pNodes = [s, ...found.map(e => e.t)];
+  pathResult = { nodes: pNodes, edges: found.map(e => e.id), edgeObjs: found };
+  applyFilters();
+  renderPathInspector();
+}
+
+function renderEqCard(e, showDir = true) {
+  const rm = RTYPE_META[e.rtype] || RTYPE_META.other;
+  const st = PROG[e.id] || "";
+  const isMasked = quizMode && !revealedInQuiz.has(e.id);
+  const formulaHtml = isMasked
+    ? `<div class="eq-formula masked" onclick="revealEq('${e.id}', event)">🙈 默写模式：先自己写出 ${NODE_MAP[e.s].formula} → ${NODE_MAP[e.t].formula}，点击核对答案</div>`
+    : `<div class="eq-formula">${e.eq}</div>`;
+  return `<div class="eq-card ${e.id===selectedEdge?'selected':''}" onclick="selectEdge('${e.id}')">
+    <div class="eq-top">
+      <span class="eq-dir">${showDir ? `${NODE_MAP[e.s].formula} → ${NODE_MAP[e.t].formula}（${e.reagent}）` : e.reagent}</span>
+      <span class="rtype-pill" style="color:${rm.color};background:${rm.bg};">${rm.label}</span>
+    </div>
+    ${formulaHtml}
+    <div class="eq-info"><b>现象/要点：</b>${e.phen}</div>
+    <div class="eq-trap">⚠️ <b>易错避坑：</b>${e.trap}</div>
+    <div class="eq-actions">
+      <button class="mbtn ${st==='ok'?'ok':''}" onclick="markEdge('${e.id}','ok',event)">✓ 已背熟</button>
+      <button class="mbtn ${st==='bad'?'bad':''}" onclick="markEdge('${e.id}','bad',event)">★ 易错待复习</button>
+    </div>
+  </div>`;
+}
+
+function quickSearch(kw) {
+  clearSelection();
+  document.getElementById("searchBox").value = kw;
+  applyFilters();
+}
+
+function renderOverview() {
+  document.getElementById("insTitle").textContent = "📊 网状图总览与高频题眼";
+  const okCnt = Object.values(PROG).filter(v => v === "ok").length;
+  const badCnt = Object.values(PROG).filter(v => v === "bad").length;
+  const badEdges = EDGES.filter(e => PROG[e.id] === "bad");
+  document.getElementById("insBody").innerHTML = `
+    <div class="stat-row">
+      <div class="stat-card"><div class="v">${EDGES.length}</div><div class="l">核心方程式</div></div>
+      <div class="stat-card"><div class="v" style="color:#4ade80;">${okCnt}</div><div class="l">已背熟</div></div>
+      <div class="stat-card"><div class="v" style="color:#f87171;">${badCnt}</div><div class="l">易错待复习</div></div>
+    </div>
+    <div class="sec-h">🎨 中考推断题“颜色/俗名题眼”一键高亮</div>
+    <div class="clue-grid">
+      <button class="clue-chip" onclick="quickSearch('蓝色')">🔵 蓝色溶液/沉淀</button>
+      <button class="clue-chip" onclick="quickSearch('浅绿色')">🟢 浅绿色溶液(Fe²⁺)</button>
+      <button class="clue-chip" onclick="quickSearch('黄色')">🟡 黄色溶液(Fe³⁺)</button>
+      <button class="clue-chip" onclick="quickSearch('红棕色')">🟤 红棕色(Fe₂O₃)</button>
+      <button class="clue-chip" onclick="quickSearch('黑色')">⚫ 黑色固体(CuO/C/Fe₃O₄)</button>
+      <button class="clue-chip" onclick="quickSearch('紫红色')">🟣 紫红色金属(Cu)</button>
+      <button class="clue-chip" onclick="quickSearch('不溶于')">⚪ 不溶于酸沉淀</button>
+      <button class="clue-chip" onclick="quickSearch('纯碱')">🧂 纯碱/小苏打</button>
+      <button class="clue-chip" onclick="quickSearch('石灰')">🪨 生/熟石灰</button>
+    </div>
+    <div class="sec-h">💡 提分用法建议</div>
+    <div class="eq-card" style="cursor:default;line-height:1.65;">
+      1. <b>攻克框图推断（T21）</b>：用上方「转化路径查找」，输入任意两种物质，立刻看到 1–3 步转化链。<br>
+      2. <b>攻克一步转化（T15）</b>：点击任意物质节点，右侧直接分栏列出“如何制得它”和“它能变什么”。<br>
+      3. <b>考前默写过关</b>：点右上角「🧠 默写自测」，遮盖方程式自己写一遍再点开核对，把写错的标为「★ 易错」。
+    </div>
+    ${badEdges.length ? `<div class="sec-h">★ 我的易错方程式 (${badEdges.length})</div>` + badEdges.map(e => renderEqCard(e)).join("") : ""}
+  `;
+}
+
+function renderNodeInspector(id) {
+  const n = NODE_MAP[id];
+  const cm = CAT_META[n.cat] || CAT_META.salt;
+  const inc = EDGES.filter(e => e.t === id);
+  const out = EDGES.filter(e => e.s === id);
+  document.getElementById("insTitle").textContent = `物质枢纽：${n.formula}（${n.name}）`;
+  document.getElementById("insBody").innerHTML = `
+    <div class="node-banner">
+      <div class="nb-top">
+        <span class="nb-formula">${n.formula}</span>
+        <span class="nb-name">${n.name}</span>
+        <span class="nb-cat" style="background:${cm.fill};color:#fff;">${cm.label}</span>
+      </div>
+      <div class="nb-meta">
+        <b>俗名/用途：</b>${n.alias}<br>
+        <b>外观题眼：</b>${n.color}
+      </div>
+    </div>
+    <div class="sec-h"><span>➡️ 它能转化为哪些物质（出边）</span><span>${out.length} 条</span></div>
+    ${out.length ? out.map(e => renderEqCard(e)).join("") : '<div style="color:#64748b;font-size:12px;">暂无出边反应</div>'}
+    <div class="sec-h"><span>⬅️ 如何制得它（入边）</span><span>${inc.length} 条</span></div>
+    ${inc.length ? inc.map(e => renderEqCard(e)).join("") : '<div style="color:#64748b;font-size:12px;">暂无入边反应</div>'}
+  `;
+}
+
+function renderEdgeInspector(id) {
+  const e = EDGES.find(x => x.id === id);
+  if (!e) return;
+  document.getElementById("insTitle").textContent = `反应详情：${NODE_MAP[e.s].formula} → ${NODE_MAP[e.t].formula}`;
+  document.getElementById("insBody").innerHTML = renderEqCard(e) + `
+    <div class="sec-h">🔗 快速跳转两端物质</div>
+    <div style="display:flex;gap:8px;">
+      <button class="pbtn" onclick="selectNode('${e.s}')">查看起点：${NODE_MAP[e.s].formula}（${NODE_MAP[e.s].name}）</button>
+      <button class="pbtn" onclick="selectNode('${e.t}')">查看终点：${NODE_MAP[e.t].formula}（${NODE_MAP[e.t].name}）</button>
+    </div>
+  `;
+}
+
+function renderPathInspector() {
+  const p = pathResult;
+  const chain = p.nodes.map(id => NODE_MAP[id].formula).join(" → ");
+  document.getElementById("insTitle").textContent = `🔍 最短转化链（共 ${p.edgeObjs.length} 步）`;
+  document.getElementById("insBody").innerHTML = `
+    <div class="node-banner">
+      <div style="font-size:12px;color:#fbbf24;font-weight:700;margin-bottom:4px;">最短转化路径（已在网状图中金色脉冲高亮）</div>
+      <div style="font-size:16px;font-weight:800;color:#fff;">${chain}</div>
+    </div>
+    ${p.edgeObjs.map((e, i) => `<div class="sec-h">第 ${i+1} 步：${NODE_MAP[e.s].formula} → ${NODE_MAP[e.t].formula}</div>` + renderEqCard(e, false)).join("")}
+  `;
+}
+
+buildDefs();
+populatePathSelects();
+buildGraphDOM();
+renderOverview();
+</script>
+</body>
+</html>
