@@ -234,6 +234,28 @@ details.stats-box summary {
 .plink:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
 .plink.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
 .plink.primary:hover { opacity: 0.9; }
+/* Rich inline SVG/image formulas & diagrams */
+.qstem svg.lx-math, .opt svg.lx-math, .ans-box svg.lx-math {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+}
+.qstem p { margin: 0 0 6px; }
+.qstem p:last-child { margin-bottom: 0; }
+.qstem .q-stem { margin: 0; }
+.qstem .q-fig, .qstem figure, .ans-rich .q-fig, .qblock img, .qstem img, .ans-rich img, .opt img {
+  max-width: 100%;
+  height: auto;
+}
+.qstem .q-fig, .qstem figure, .ans-rich .q-fig {
+  margin: 8px 0;
+  overflow-x: auto;
+}
+.qblock { line-height: 1.75; overflow-x: auto; }
+.qblock .q-num, .qblock .q-score, .qblock .sol-box, .qblock .ans-block { display: none; }
+.ans-rich { line-height: 1.75; overflow-x: auto; }
+.ans-rich .sol-header, .ans-rich .sol-ans-row { display: none; }
+.ans-rich .q-body, .ans-rich .sol-body { margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -479,12 +501,34 @@ function applyFilter() {
   renderList();
 }
 
+const RICH_CACHE = {};
+const RICH_LOADING = {};
+function ensureRichFor(slice) {
+  const needed = [...new Set(slice.map(q => q.district))].filter(d => !RICH_CACHE[d] && !RICH_LOADING[d]);
+  if (!needed.length) return;
+  needed.forEach(d => {
+    RICH_LOADING[d] = true;
+    fetch("rich_phys/" + encodeURIComponent(d) + ".json")
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(data => {
+        RICH_CACHE[d] = data;
+        delete RICH_LOADING[d];
+        renderList();
+      })
+      .catch(() => {
+        RICH_CACHE[d] = {};
+        delete RICH_LOADING[d];
+      });
+  });
+}
+
 function renderList() {
   const total = filtered.length;
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   if (page > pages) page = pages;
   const start = (page - 1) * PAGE_SIZE;
   const slice = filtered.slice(start, start + PAGE_SIZE);
+  ensureRichFor(slice);
   document.getElementById("resInfo").textContent = drillIds
     ? `🎲 随机刷题模式：${total} 题`
     : `共匹配 ${total} 题（第 ${page}/${pages} 页）`;
@@ -499,6 +543,8 @@ function renderList() {
   listEl.innerHTML = slice.map(q => {
     const [fg, bg] = DIST_COLORS[q.district] || ["#1d4ed8", "#eff6ff"];
     const st = stateMap[q.uid] || "";
+    const rkey = q.district + "|" + q.year + "|" + q.qnum;
+    const rich = (RICH_CACHE[q.district] && RICH_CACHE[q.district][rkey]) || null;
     const links = [];
     if (q.paper_rel) links.push(`<a href="${encHref(q.paper_rel)}" target="_blank">📄 交互试卷</a>`);
     if (q.paper_pdf_rel) links.push(`<a href="${encHref(q.paper_pdf_rel)}" target="_blank">🖨️ PDF</a>`);
@@ -506,12 +552,25 @@ function renderList() {
     if (q.scan_rel) links.push(`<a href="${encHref(q.scan_rel)}" target="_blank">📷 扫描版</a>`);
     if (q.qbank_rel) links.push(`<a href="${encHref(q.qbank_rel)}" target="_blank">📚 区题库</a>`);
 
-    const optsHtml = (q.options && q.options.length)
-      ? `<div class="opts">${q.options.map((o, i) => {
-          const letter = String.fromCharCode(65 + i);
-          return `<div class="opt" onclick="checkOpt(this,'${esc(q.uid)}','${letter}')">${esc(o)}</div>`;
-        }).join("")}</div>`
-      : "";
+    let bodyHtml = "";
+    if (rich && rich.block) {
+      bodyHtml = `<div class="qstem qblock">${rich.block}</div>`;
+    } else {
+      const optsHtml = (q.options && q.options.length)
+        ? `<div class="opts">${q.options.map((o, i) => {
+            const letter = String.fromCharCode(65 + i);
+            const content = (rich && rich.opts && rich.opts[i]) ? rich.opts[i] : esc(o);
+            return `<div class="opt" onclick="checkOpt(this,'${esc(q.uid)}','${letter}')">${content}</div>`;
+          }).join("")}</div>`
+        : "";
+      const stemHtml = (rich && rich.stem) ? rich.stem : esc(q.stem);
+      bodyHtml = `<div class="qstem">${stemHtml}</div>${optsHtml}`;
+    }
+
+    const ansHtml = (rich && rich.ans) ? rich.ans : esc(q.answer || '见原卷解析');
+    const expHtml = (rich && rich.sol)
+      ? `<div class="ans-text ans-rich">${rich.sol}</div>`
+      : (q.explanation ? `<div class="ans-text">${esc(q.explanation)}</div>` : "");
 
     const typeLbl = q.type === "single" ? "单选" : (q.type === "multi" ? "多选" : "非选择/解答");
     return `<div class="qcard" id="card_${esc(q.uid)}">
@@ -522,16 +581,15 @@ function renderList() {
         ${q.tag ? `<span class="qtag" onclick="pickTag('${esc(q.tag)}')">#${esc(q.tag)}</span>` : ""}
         <div class="qlinks">${links.join("")}</div>
       </div>
-      <div class="qstem">${esc(q.stem)}</div>
-      ${optsHtml}
+      ${bodyHtml}
       <div class="qfoot">
         <button class="btn" onclick="toggleAns('${esc(q.uid)}')">👁️ 答案与解析</button>
         <button class="btn ${st==='master'?'ok-active':''}" onclick="markState('${esc(q.uid)}','master')">✓ 已掌握</button>
         <button class="btn ${st==='wrong'?'err-active':''}" onclick="markState('${esc(q.uid)}','wrong')">✗ 加入错题本</button>
       </div>
       <div class="ans-box${allOpen?' open':''}" id="ans_${esc(q.uid)}">
-        <div class="ans-pill">参考答案：${esc(q.answer || '见原卷解析')}</div>
-        ${q.explanation ? `<div class="ans-text">${esc(q.explanation)}</div>` : ""}
+        <div class="ans-pill">参考答案：${ansHtml}</div>
+        ${expHtml}
         ${q.trap ? `<div class="trap-note">⚠️ 易错提醒：${esc(q.trap)}</div>` : ""}
       </div>
     </div>`;
